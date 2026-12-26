@@ -4,7 +4,7 @@ Un ambiente per gestire i propri progetti 3D con un agente AI. Descrivi il pezzo
 
 ## Stato
 
-In sviluppo verso la v0.1.0: per ora il repository contiene requisiti, design, backlog e la struttura Python di base. Le funzioni descritte qui sotto non sono ancora disponibili.
+In sviluppo verso la v0.1.0: per ora gli agenti possono comandare SolidCraft nella cartella di un progetto. Le funzioni descritte qui sotto non sono ancora disponibili.
 
 ## Che cosa farà la v0.1.0
 
@@ -20,7 +20,7 @@ Slicing, stampa, disegni 2D, assiemi e un'interfaccia grafica propria non fanno 
 - Linux
 - [uv](https://docs.astral.sh/uv/) e Python 3.12 (se manca, lo scarica uv)
 - Claude Code o pi
-- SolidCraft: versione e installazione sono ancora da definire
+- SolidCraft 0.73.0, l'unica versione supportata: si installa come descritto sotto
 
 ## Preparazione
 
@@ -37,7 +37,51 @@ uv run pytest -m "not integration"   # test unitari
 uv run pytest -m integration         # test di integrazione
 ```
 
-I comandi d'uso saranno aggiunti insieme alle funzioni.
+### SolidCraft
+
+Basta la riga di comando, che si installa nella home senza sudo:
+
+```bash
+V=0.73.0; B=https://github.com/tangency-labs/solidcraft/releases/download/v$V; O=~/.local/opt/solidcraft-$V
+cd "$(mktemp -d)"
+curl -fLO $B/solidcraft-cli-$V-linux-x86_64.tar.gz
+curl -fLO $B/SHA256SUMS.txt && sha256sum --ignore-missing -c SHA256SUMS.txt
+mkdir -p $O/cli ~/.local/bin
+tar xzf solidcraft-cli-$V-linux-x86_64.tar.gz -C $O/cli --strip-components=1
+ln -sfn $O/cli/solidcraft-cli ~/.local/bin/solidcraft-cli
+```
+
+`~/.local/bin` deve essere nel `PATH`. Dalla cartella del repository, controlla l'installazione:
+
+```bash
+uv run agent-3d check-cad
+```
+
+Il comando segnala se SolidCraft manca o ha una versione diversa.
+
+## Uso con un agente
+
+L'agente può scrivere con SolidCraft solo nella cartella del progetto attivo, che va scelto prima di aprirlo. Per una prova:
+
+```bash
+mkdir -p projects/prova
+uv run agent-3d use prova
+```
+
+Poi apri l'agente dalla cartella del repository:
+
+- **Claude Code:** `claude`, e approva il server MCP `solidcraft` quando lo chiede. `/mcp` ne mostra lo stato.
+- **pi:** `pi --approve`, che considera attendibile la configurazione del repository.
+
+Chiedi per esempio: «Con SolidCraft crea un cubo di 10 mm, misurane il volume e salvalo in `projects/prova/cubo.sc`». Il volume atteso è 1000 mm³.
+
+Per cambiare progetto esegui di nuovo `uv run agent-3d use <nome>` e riconnetti il server MCP (in Claude Code da `/mcp`), oppure riapri l'agente. Se il server non parte, `uv run agent-3d mcp` mostra il motivo.
+
+Facoltativo, per vedere in `git diff` le modifiche ai file `.sc` come testo:
+
+```bash
+git config diff.solidcraft.textconv "solidcraft-cli textconv"
+```
 
 ## Documentazione
 

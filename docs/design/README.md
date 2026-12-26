@@ -21,7 +21,6 @@ Add a topic by copying `_TEMPLATE.md` to `<topic>.md` (lowercase kebab-case); sp
 
 Decisions still to be closed and the backlog items that will close them:
 
-- Configurazione MCP versionata e scelta della cartella del progetto attivo — `TEC-003`
 - Formato delle specifiche e struttura della cartella di progetto — `US-001`
 - Rappresentazione dello stato di un progetto — `US-002`
 - Controlli da applicare e formato del rapporto di verifica — `US-005`

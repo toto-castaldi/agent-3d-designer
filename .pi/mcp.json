@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "solidcraft": {
+      "command": "uv",
+      "args": ["run", "--quiet", "agent-3d", "mcp"],
+      "exposure": "direct"
+    }
+  }
+}
