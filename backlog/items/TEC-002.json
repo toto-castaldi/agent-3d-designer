@@ -1,0 +1,25 @@
+{
+  "id": "TEC-002",
+  "title": "Scaffold Python del repository",
+  "version": "v0.1.0",
+  "epic": "EPIC-001",
+  "type": "Task",
+  "priority": "P0",
+  "status": "Todo",
+  "dependencies": [
+    "TEC-001"
+  ],
+  "design_references": [
+    "design/configuration",
+    "design/test-strategy",
+    "AGENTS §6"
+  ],
+  "description": "Struttura Python gestita con uv per gli script di supporto, con i comandi del gate di qualità funzionanti.",
+  "acceptance_criteria": [
+    "`uv sync` prepara l'ambiente da un clone pulito con Python 3.12 e versioni bloccate in `uv.lock`.",
+    "I comandi del gate di `AGENTS.md` §6 (ruff, mypy, pytest unitari, `uv build`) terminano con successo.",
+    "I test di integrazione sono marcati `integration`, esclusi dal gate ed eseguibili con un comando separato.",
+    "Esiste almeno un test unitario eseguito in memoria, senza processi, filesystem o rete.",
+    "`README.md` riporta prerequisiti e comandi di preparazione."
+  ]
+}
