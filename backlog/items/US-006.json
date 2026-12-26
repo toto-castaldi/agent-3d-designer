@@ -30,6 +30,7 @@
   "manual_checks": [
     "Aprire nello slicer staffa.stl e staffa.3mf da tmp/US-006/copy/projects/staffa/exports/ nel clone US-006: si vede una staffa a L con due fori sulla base, di 60 x 30 x 40 mm, senza errori o richieste di riparazione della mesh"
   ],
+  "manual_check_result": "L'utente ha aperto staffa.stl e staffa.3mf in Bambu Studio: controllo superato, misure corrette. All'apertura del 3MF compare l'avviso «The 3mf file has invalid config, load geometry data only», accettato dall'utente e spiegato nel README.",
   "changelog": "Added: export del modello verificato in STL, 3MF e STEP, con confronto delle dimensioni con il modello",
   "closed_at": "2026-12-27"
 }
