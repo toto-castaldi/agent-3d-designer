@@ -53,7 +53,7 @@ Dettagli in `docs/design/invariants.md`.
 
 ## 6. Quality gate
 
-Closing gate (`docs/PROCESS.md` §6); i comandi diventano eseguibili con `TEC-002`, fino ad allora si esegue solo `python3 .agents/tools/backlog.py check`:
+Closing gate (`docs/PROCESS.md` §6):
 
 ```bash
 uv run ruff check . && uv run ruff format --check .
