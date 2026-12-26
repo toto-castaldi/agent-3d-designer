@@ -1,0 +1,27 @@
+{
+  "id": "US-003",
+  "title": "Raccogliere le specifiche del pezzo",
+  "version": "v0.1.0",
+  "epic": "EPIC-002",
+  "type": "User Story",
+  "priority": "P1",
+  "status": "Todo",
+  "dependencies": [
+    "US-001"
+  ],
+  "requirements": [
+    "REQ-DES-001",
+    "REQ-NFR-003"
+  ],
+  "design_references": [
+    "design/context",
+    "design/invariants"
+  ],
+  "description": "Come maker voglio che l'agente mi chieda le misure che mancano, per non ottenere un pezzo basato su valori inventati.",
+  "acceptance_criteria": [
+    "Partendo da una descrizione incompleta, l'agente chiede ogni misura necessaria mancante e non ne inserisce di non fornite.",
+    "Le assunzioni accettate sono registrate nelle specifiche, distinte dalle misure fornite.",
+    "Un controllo automatico segnala le specifiche incomplete e quelle non ancora confermate.",
+    "Le specifiche contengono criteri di verifica misurabili."
+  ]
+}
