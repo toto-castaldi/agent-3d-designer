@@ -4,7 +4,7 @@ Un ambiente per gestire i propri progetti 3D con un agente AI. Descrivi il pezzo
 
 ## Stato
 
-In sviluppo verso la v0.1.0: per ora si possono creare ed elencare i progetti 3D, raccoglierne e confermarne le specifiche, modellarli in SolidCraft con l'agente e verificarli; l'export non è ancora disponibile.
+In sviluppo verso la v0.1.0: per ora si possono creare ed elencare i progetti 3D, raccoglierne e confermarne le specifiche, modellarli in SolidCraft con l'agente, verificarli ed esportarli.
 
 ## Che cosa farà la v0.1.0
 
@@ -107,6 +107,18 @@ uv run agent-3d review-renders staffa-mensola --passed --reason "staffa a L con 
 ```
 
 La verifica è superata solo se lo sono tutti i controlli: uno non eseguito la blocca. Decade se cambiano le specifiche o il modello.
+
+## Esportare
+
+Chiedi all'agente «esporta staffa-mensola», oppure usa il comando:
+
+```bash
+uv run agent-3d export staffa-mensola
+```
+
+Crea in `projects/staffa-mensola/exports/` i file `staffa-mensola.stl`, `.3mf` e `.step`, in millimetri; se il modello ha più corpi, un file per corpo in ogni formato (`staffa-mensola-base.stl`). Serve una verifica valida e superata: altrimenti il comando rifiuta e dice il motivo. Prima di pubblicarli, rilegge i file e li confronta con il modello.
+
+Gli export non sono in git: in un clone pulito si rigenerano con lo stesso comando.
 
 ## Uso con un agente
 

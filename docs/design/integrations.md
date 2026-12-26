@@ -7,7 +7,7 @@ Unica integrazione della v0.1.0. La versione supportata è la 0.73.0, installata
 | Chi | Come | Limite ai file |
 | --- | --- | --- |
 | Claude Code e pi | server MCP su stdio: `solidcraft-cli mcp --headless --allow-path <progetto> --require-allow-path` | applicato dal server |
-| Script Python | CLI: `run`, `eval`, `exec`, `snapshot`; oggi `exec parameters.list` e `run` per `check-model`, `run` e `snapshot` per `render`, `eval` ed `exec` di `model.faces`, `inspect.holes` e `inspect.thickness` per `verify` | nessuno nella CLI: lo applica l'adattatore |
+| Script Python | CLI: `run`, `eval`, `exec`, `snapshot`; oggi `exec parameters.list` e `run` per `check-model`, `run` e `snapshot` per `render`, `eval` ed `exec` di `model.faces`, `inspect.holes` e `inspect.thickness` per `verify`, `eval` ed `exec` di `file.export` per `export` | nessuno nella CLI: lo applica l'adattatore |
 
 ### Avvio dagli agenti
 
@@ -29,7 +29,7 @@ L'applicazione con finestra è facoltativa e serve al maker per vedere il modell
 - **Un comando riuscito non prova che il pezzo sia corretto:** la CLI può uscire con 0 ed esportare anche una superficie aperta o fori fuori posto. La correttezza si stabilisce solo confrontando le misure con le specifiche.
 - **Render:** `snapshot` esce con 0 anche se una feature è in errore o non ci sono corpi; per questo l'adattatore ricostruisce prima il modello con `run --in`, che fallisce, e conta i corpi.
 - **Parametri:** `parameters.list` dà valore in millimetri, unità, espressione e `used_by`, che comprende anche le posizioni delle feature.
-- **Export:** a parità di versione, sorgente e nome del file sono identici; il nome è scritto dentro STEP e STL, quindi è fisso. STEP e 3MF dichiarano i millimetri, STL non ha unità e contiene coordinate in millimetri.
+- **Export:** a parità di versione, sorgente e nome del file sono identici; il nome è scritto dentro STEP e STL, quindi è fisso. STEP e 3MF dichiarano i millimetri, STL non ha unità e contiene coordinate in millimetri. `eval` rilegge tutti e tre i formati e ne misura ingombro e volume. `curved_faces: chord` riduce molto i tempi delle mesh a parità di precisione.
 
 Regole valide in ogni caso:
 

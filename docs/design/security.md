@@ -1,7 +1,7 @@
 # Security and observability
 
 - L'ambiente è locale e per un solo utente: nessuna autenticazione e nessun servizio esposto in rete.
-- Il CAD comandato dall'agente scrive solo nella cartella del progetto attivo. Il server MCP lo garantisce con `--allow-path` e `--require-allow-path`; la CLI diretta non ha limiti, quindi gli script controllano i percorsi e rifiutano un `renders/` che sia un collegamento simbolico. L'avviatore `agent-3d mcp` è l'unico modo in cui la configurazione degli agenti avvia SolidCraft; accetta solo una cartella reale di `projects/` con un nome valido (`docs/design/data-model.md`), mai un percorso o un collegamento simbolico.
+- Il CAD comandato dall'agente scrive solo nella cartella del progetto attivo. Il server MCP lo garantisce con `--allow-path` e `--require-allow-path`; la CLI diretta non ha limiti, quindi gli script controllano i percorsi e rifiutano `renders/` ed `exports/` che siano collegamenti simbolici. L'avviatore `agent-3d mcp` è l'unico modo in cui la configurazione degli agenti avvia SolidCraft; accetta solo una cartella reale di `projects/` con un nome valido (`docs/design/data-model.md`), mai un percorso o un collegamento simbolico.
 - Il limite riguarda gli strumenti MCP: un agente con una shell può comunque scrivere altrove, entro i permessi che l'utente gli concede.
 - Un eventuale canale di controllo dell'applicazione resta su `127.0.0.1`.
 - Nessun segreto nel repository, nelle configurazioni MCP o nei log.

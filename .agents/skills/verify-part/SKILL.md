@@ -64,4 +64,4 @@ Usa `--failed` con il motivo se qualcosa non corrisponde o non si capisce. Se no
 
 ## 5. Riferire
 
-Mostra al maker, per ogni misura, valore atteso, tolleranza, valore misurato ed esito, poi solidità e render. Di' che la verifica è superata solo se `review-renders` lo dice; altrimenti elenca che cosa la blocca. Dopo ogni modifica a specifiche o modello la verifica decade e va ripetuta dal punto 1.
+Mostra al maker, per ogni misura, valore atteso, tolleranza, valore misurato ed esito, poi solidità e render. Di' che la verifica è superata solo se `review-renders` lo dice; altrimenti elenca che cosa la blocca. Se è superata e il maker vuole i file, prosegui con la skill `export-part`. Dopo ogni modifica a specifiche o modello la verifica decade e va ripetuta dal punto 1.
