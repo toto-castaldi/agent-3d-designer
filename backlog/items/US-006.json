@@ -5,7 +5,8 @@
   "epic": "EPIC-004",
   "type": "User Story",
   "priority": "P1",
-  "status": "Todo",
+  "status": "In Progress",
+  "branch": "us/US-006-esportare-stl-3mf-step",
   "dependencies": [
     "US-005"
   ],
