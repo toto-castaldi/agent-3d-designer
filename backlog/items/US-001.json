@@ -5,7 +5,8 @@
   "epic": "EPIC-003",
   "type": "User Story",
   "priority": "P0",
-  "status": "Todo",
+  "status": "In Progress",
+  "branch": "us/US-001-creare-progetto-3d",
   "dependencies": [
     "TEC-002",
     "SPIKE-001"
