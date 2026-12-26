@@ -73,6 +73,7 @@ def test_correction_of_a_measure_reaches_specs_model_and_renders(project: Path) 
 
     rendered = run(root, "render", "piastra")
     assert rendered.returncode == 0, rendered.stderr
+    assert "modello in lavorazione (da verificare)" in run(root, "list").stdout
     images = {path.name: path.read_bytes() for path in (project / "renders").iterdir()}
     assert set(images) == VIEWS
     for name, content in images.items():
@@ -80,7 +81,9 @@ def test_correction_of_a_measure_reaches_specs_model_and_renders(project: Path) 
         assert str(project / "renders" / name) in rendered.stdout
 
     (project / "specs.toml").write_text(SPECS.replace("60", "90"), encoding="utf-8")
+    assert "(da confermare, modello presente)" in run(root, "list").stdout
     assert run(root, "confirm-specs", "piastra").returncode == 0
+    assert "modello in lavorazione (da verificare)" in run(root, "list").stdout
     different = run(root, "check-model", "piastra")
     assert different.returncode == 1
     assert "nel modello è 60 mm, nelle specifiche 90 mm" in different.stderr

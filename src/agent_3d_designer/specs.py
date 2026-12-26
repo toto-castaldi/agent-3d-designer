@@ -123,7 +123,7 @@ def check_project(project: Path) -> date:
 
 def confirmed_measures(project: Path) -> dict[str, float]:
     """Return the value of every measure and assumption, or fail if they are not confirmed."""
-    specs = parse(_read(project / SPECS_FILE))
+    specs = load_project(project)
     check(specs)
     return {
         name: float(entry["value"])
