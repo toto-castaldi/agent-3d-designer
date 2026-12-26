@@ -9,3 +9,4 @@ A spike is a backlog item of type `Spike` (`SPIKE-NNN`) that answers explicit qu
 
 | Spike | Title | Outcome |
 | ----- | ----- | ------- |
+| SPIKE-001 | [SolidCraft comandato da agente](SPIKE-001-solidcraft-comandato-da-agente.md) | Positive: si adotta SolidCraft 0.73.0 |

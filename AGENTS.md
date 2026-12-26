@@ -35,7 +35,7 @@ Unless a different decision is recorded in the backlog and in the technical desi
 
 - Python 3.12, gestito con uv
 - ruff (lint e formato), mypy, pytest
-- SolidCraft come CAD, da confermare con `SPIKE-001`
+- SolidCraft 0.73.0 come CAD (`docs/adr/ADR-001-solidcraft-come-cad.md`)
 - Dati su file in `projects/<nome>/`, nessun database
 - Esecuzione locale, senza container
 - Agenti supportati: Claude Code e pi, con skill condivise in `.agents/skills/`
