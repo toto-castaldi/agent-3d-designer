@@ -5,7 +5,8 @@
   "epic": "EPIC-003",
   "type": "Task",
   "priority": "P1",
-  "status": "Todo",
+  "status": "In Progress",
+  "branch": "task/TEC-004-codice-comune-progetti",
   "dependencies": [
     "US-001",
     "TEC-003"
