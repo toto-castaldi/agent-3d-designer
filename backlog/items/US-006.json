@@ -1,0 +1,28 @@
+{
+  "id": "US-006",
+  "title": "Esportare in STL, 3MF e STEP",
+  "version": "v0.1.0",
+  "epic": "EPIC-004",
+  "type": "User Story",
+  "priority": "P1",
+  "status": "Todo",
+  "dependencies": [
+    "US-005"
+  ],
+  "requirements": [
+    "REQ-EXP-001",
+    "REQ-NFR-003",
+    "REQ-NFR-004"
+  ],
+  "design_references": [
+    "design/data-model",
+    "design/invariants"
+  ],
+  "description": "Come maker voglio esportare il modello verificato, per passarlo al mio slicer o a un altro CAD.",
+  "acceptance_criteria": [
+    "Da un modello verificato vengono prodotti file STL, 3MF e STEP nella cartella di export del progetto.",
+    "Senza una verifica valida e superata l'export è rifiutato e ne viene spiegato il motivo.",
+    "Le dimensioni dei file esportati coincidono in millimetri con quelle del modello entro la tolleranza definita.",
+    "Gli export sono ignorati da git e si rigenerano da un clone pulito con lo stesso comando."
+  ]
+}
