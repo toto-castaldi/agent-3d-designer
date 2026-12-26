@@ -1,0 +1,26 @@
+{
+  "id": "SPIKE-001",
+  "title": "SolidCraft comandato da agente",
+  "version": "v0.1.0",
+  "epic": "EPIC-002",
+  "type": "Spike",
+  "priority": "P0",
+  "status": "Todo",
+  "dependencies": [
+    "TEC-001"
+  ],
+  "design_references": [
+    "design/integrations"
+  ],
+  "description": "Verifica pratica, con SolidCraft installato, delle capacità da cui dipende il progetto. Quanto noto finora viene dalla documentazione pubblica e non è stato provato.",
+  "acceptance_criteria": [
+    "Il report dice come installare SolidCraft e la sua CLI su Linux e come fissarne la versione.",
+    "Il report dice se e come Claude Code e pi possono comandarlo (MCP, estensione o CLI), con una prova per ciascun agente.",
+    "Il report dice che cosa funziona senza finestra e che cosa richiede l'applicazione aperta.",
+    "Il report dice se il file `.sc` è testuale e confrontabile in git, e come espone i parametri.",
+    "Il report dice quali misure, controlli di solidità e render sono ottenibili in modo automatico.",
+    "Il report dice se gli export STL, 3MF e STEP sono riproducibili dallo stesso sorgente e in quali unità.",
+    "Il report dice come limitare l'accesso ai file alla cartella del progetto.",
+    "Un pezzo parametrico di prova è creato, misurato, modificato ed esportato dall'agente; il report conclude se adottare SolidCraft o valutare un'alternativa."
+  ]
+}
