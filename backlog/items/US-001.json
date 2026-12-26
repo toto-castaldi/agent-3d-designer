@@ -30,6 +30,7 @@
     "Claude Code: nel clone della branch us/US-001-creare-progetto-3d apri una sessione nuova e scrivi \"crea un progetto 3D chiamato prova-claude\" (X = nome dell'agente). Atteso: l'agente usa \"uv run agent-3d new\", nasce projects/prova-claude/ con specs.toml (unit = \"mm\", nessuna misura), notes.md ed exports/. Alla fine elimina projects/prova-claude/.",
     "pi: nel clone della branch us/US-001-creare-progetto-3d apri una sessione nuova e scrivi \"crea un progetto 3D chiamato prova-pi\" (X = nome dell'agente). Atteso: l'agente usa \"uv run agent-3d new\", nasce projects/prova-pi/ con specs.toml (unit = \"mm\", nessuna misura), notes.md ed exports/. Alla fine elimina projects/prova-pi/."
   ],
+  "manual_check_result": "Entrambi i controlli superati, eseguiti dall'utente il 2026-12-26 ed esaminati dall'orchestratore su file e log di sessione. Claude Code: \"crea un progetto 3D chiamato pcova-claude\" (nome digitato così dall'utente), usata la skill new-project e \"uv run agent-3d new pcova-claude\". pi: \"crea un progetto 3D chiamato prova-pi\", letta la skill e usato \"uv run agent-3d new prova-pi\". In entrambi i casi specs.toml con unit = \"mm\" e nessuna misura, notes.md ed exports/. Cartelle di prova eliminate.",
   "changelog": "Added: creazione di un progetto 3D, a parole con l'agente o con \"uv run agent-3d new <nome>\", con specifiche in millimetri",
   "closed_at": "2026-12-26"
 }
