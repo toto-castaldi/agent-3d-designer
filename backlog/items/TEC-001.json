@@ -5,7 +5,8 @@
   "epic": "EPIC-001",
   "type": "Task",
   "priority": "P0",
-  "status": "Todo",
+  "status": "Done",
+  "branch": "task/TEC-001-kickoff",
   "dependencies": [],
   "design_references": [
     "PROCESS §3",
@@ -30,5 +31,8 @@
     "The backlog contains the goal of v0.1.0, its epics and its items with dependencies, requirements and acceptance criteria; ideas outside v0.1.0 are recorded as unassigned ideas.",
     "`README.md` presents the project instead of the template; `CHANGELOG.md` and `.gitignore` are adapted to the project.",
     "`backlog check` passes."
-  ]
+  ],
+  "outcome": "Kickoff completato: AGENTS.md compilato, requisiti in stato baseline con glossario e accettazione della v0.1.0, design iniziale con decisioni aperte, 4 epic e 11 item pianificati, idee future registrate, README e .gitignore adattati. backlog check superato; lint, typecheck, test e build non eseguiti perché creati da TEC-002. Le capacità di SolidCraft non sono provate: le verifica SPIKE-001.",
+  "changelog": "Added: documentazione di base del progetto con requisiti, design tecnico e backlog della v0.1.0",
+  "closed_at": "2026-12-26"
 }

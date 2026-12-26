@@ -1,5 +1,5 @@
 {
   "id": "v0.1.0",
-  "goal": "<one or two sentences describing what v0.1.0 delivers; defined during the kickoff>",
+  "goal": "Progettare con un agente AI un pezzo reale in SolidCraft, dalla descrizione a parole al modello parametrico verificato ed esportato in STL, 3MF e STEP, gestendo i progetti 3D nel repository.",
   "state": "Open"
 }

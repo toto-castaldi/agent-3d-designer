@@ -1,3 +1,27 @@
 # Context and main flows
 
-`<System context, external actors and systems, main flows. Diagrams in Mermaid are welcome.>`
+Il maker dialoga con un agente (Claude Code o pi) aperto nella propria copia del repository. L'agente segue le skill di progettazione, usa gli script di supporto per le operazioni ripetibili e comanda SolidCraft per la geometria.
+
+```mermaid
+flowchart LR
+  Maker <--> Agente
+  Agente --> Script[Script Python]
+  Agente --> CAD[SolidCraft]
+  Script --> CAD
+  Script --> Progetti[(projects/)]
+  CAD --> Progetti
+```
+
+## Flusso principale
+
+1. Creazione del progetto 3D.
+2. Raccolta delle specifiche e conferma del maker.
+3. Modellazione parametrica, render e correzioni; una correzione di misura aggiorna anche le specifiche.
+4. Verifica rispetto alle specifiche confermate.
+5. Export in STL, 3MF e STEP.
+
+Una modifica a specifiche o sorgente riporta il progetto prima della verifica.
+
+## Confini
+
+L'agente gestisce dialogo e modellazione. Gli script Python gestiscono ciò che deve essere deterministico: struttura, stato, controlli ed export. Il lavoro termina con i file esportati: slicing e stampa sono esterni.

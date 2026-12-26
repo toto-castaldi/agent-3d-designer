@@ -1,8 +1,8 @@
-# Requirements — `<project-name>`
+# Requirements — agent-3d-designer
 
 **Target version:** v0.1.0
 
-**State:** `<draft | baseline>`
+**State:** baseline
 
 The *what* of the project, one file per requirement (`docs/process/docs.md` §1). The *how* is in `docs/design/`. Every change of scope or behavior is recorded here before updating backlog and implementation (`docs/PROCESS.md` §3, `docs/process/docs.md`). List the requirements with `python3 .agents/tools/backlog.py docs`; read only the files you need.
 
@@ -15,23 +15,33 @@ The *what* of the project, one file per requirement (`docs/process/docs.md` §1)
 
 ## Goal
 
-`<What problem the project solves, for whom, and what success looks like for v0.1.0.>`
+agent-3d-designer è un ambiente per gestire i propri progetti 3D con l'aiuto di un agente AI. Il maker descrive il pezzo a parole; l'agente raccoglie le misure, lo modella in SolidCraft, lo verifica e lo esporta per la stampa 3D. Progetti e strumenti vivono nello stesso repository.
+
+La v0.1.0 è riuscita se un supporto per un oggetto reale viene progettato, verificato ed esportato con questo flusso, senza misure inventate.
 
 ## Actors
 
-- **`<Actor>`:** `<who they are, what they can do>`
+- **Maker:** possiede la propria copia del repository, descrive i pezzi, fornisce le misure, conferma le specifiche e chiede le correzioni.
+- **Agente:** Claude Code o pi; raccoglie le specifiche, comanda il CAD, verifica ed esporta seguendo le istruzioni del repository.
 
 ## Scope
 
 ### In scope for v0.1.0
 
-- `<capability>`
+- Gestione dei progetti 3D: creazione con struttura standard, elenco con stato.
+- Progettazione agentica: raccolta delle specifiche, modellazione in SolidCraft, iterazione sulle correzioni.
+- Verifica del modello rispetto alle specifiche.
+- Export riproducibile in STL, 3MF e STEP.
+- Uso dell'ambiente da parte di altri maker in una propria copia (fork o template).
 
 ### Out of scope for v0.1.0
 
 Do not introduce these without first updating the requirements and the backlog:
 
-- `<excluded capability>`
+- Interfaccia grafica propria, web o desktop.
+- Slicing, G-code e invio alla stampante.
+- Disegni 2D e tavole quotate con CADCraft.
+- Assiemi complessi, cinematica e simulazioni strutturali.
 
 ## Areas
 
@@ -39,5 +49,8 @@ Functional requirement IDs: `REQ-<AREA>-NNN`; non-functional: `REQ-NFR-NNN`. Are
 
 | Area | Meaning |
 | ---- | ------- |
-| `<AREA>` | `<functional area>` |
+| `PRJ` | gestione dei progetti 3D |
+| `DES` | progettazione agentica |
+| `VER` | verifica del modello |
+| `EXP` | export |
 | `NFR` | non-functional requirements |
