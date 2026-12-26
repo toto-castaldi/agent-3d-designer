@@ -32,7 +32,7 @@ La v0.1.0 è riuscita se un supporto per un oggetto reale viene progettato, veri
 - Progettazione agentica: raccolta delle specifiche, modellazione in SolidCraft, iterazione sulle correzioni.
 - Verifica del modello rispetto alle specifiche.
 - Export riproducibile in STL, 3MF e STEP.
-- Uso dell'ambiente da parte di altri maker in una propria copia (fork o template).
+- Uso dell'ambiente da parte di altri maker in una propria copia: un clone pubblicato su un proprio repository, che riceve gli aggiornamenti dall'originale.
 
 ### Out of scope for v0.1.0
 

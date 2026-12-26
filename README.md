@@ -24,6 +24,8 @@ Slicing, stampa, disegni 2D, assiemi e un'interfaccia grafica propria non fanno 
 
 ## Preparazione
 
+Per usare l'ambiente con i tuoi progetti segui la [guida per usare una propria copia](docs/guide.md): dalla creazione della copia al primo pezzo esportato, fino agli aggiornamenti. Le sezioni che seguono sono il riferimento dei comandi.
+
 Da un clone del repository:
 
 ```bash
@@ -148,6 +150,7 @@ git config diff.solidcraft.textconv "solidcraft-cli textconv"
 
 ## Documentazione
 
+- [Guida per usare una propria copia](docs/guide.md)
 - [Requisiti](docs/requirements/README.md)
 - [Design tecnico](docs/design/README.md)
 - [Changelog](CHANGELOG.md)

@@ -11,3 +11,12 @@
 - Nessuna variabile d'ambiente è richiesta. Se ne serve una, si aggiunge `.env.example`.
 
 I comandi del gate sono in `AGENTS.md` §6.
+
+## Copia del maker
+
+La procedura per il maker è in `docs/guide.md`.
+
+- `origin` è il repository del maker, `upstream` l'originale; gli aggiornamenti arrivano con `git merge upstream/main`.
+- Strumenti e progetti sono separati per cartella: il maker scrive solo in `projects/<nome>/` dei propri progetti, e i comandi `agent-3d` non modificano altri file versionati. Un nuovo strumento non deve scrivere altrove file versionati, per esempio un indice dei progetti: ogni aggiornamento andrebbe in conflitto.
+- I progetti di esempio stanno in `projects/` come gli altri. Il maker evita nomi uguali con un proprio prefisso.
+- Un esempio si rimuove con `git sparse-checkout`, non con `git rm`: una cancellazione versionata va in conflitto quando l'originale modifica l'esempio. La scelta vale per il singolo clone.
