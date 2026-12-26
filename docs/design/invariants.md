@@ -1,3 +1,13 @@
 # Invariants and consistency
 
-`<Rules that must always hold and where they are enforced (domain, database, transactions).>`
+| Invariante | Dove è applicata |
+| --- | --- |
+| La geometria si modifica solo nel sorgente parametrico; gli export non si modificano mai a mano | skill di progettazione, script di export |
+| Nessuna misura inventata: ogni valore è fornito dal maker o è un'assunzione accettata e registrata | skill di progettazione, controllo delle specifiche |
+| La modellazione definitiva richiede specifiche confermate | skill di progettazione, controllo delle specifiche |
+| La verifica vale solo per le versioni di specifiche e sorgente esaminate | script di verifica, calcolo dello stato |
+| Un controllo non eseguito non è mai un controllo superato | script di verifica |
+| Nessun export senza verifica valida e superata | script di export |
+| Tutte le misure sono in millimetri | specifiche, parametri, verifica, export |
+
+Quando possibile l'invariante è applicata dagli script; le istruzioni dell'agente da sole non bastano.

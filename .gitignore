@@ -21,4 +21,21 @@ Thumbs.db
 .idea/
 .vscode/
 
-# Stack-specific ignores are added during the kickoff
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Generated 3D exports: regenerated from the parametric source
+projects/**/*.stl
+projects/**/*.3mf
+projects/**/*.step
+projects/**/*.stp
