@@ -56,13 +56,18 @@ def check_project(project: Path) -> dict[str, float]:
     return measures
 
 
+def render_paths(project: Path) -> list[Path]:
+    """Return where the images of the source are, whether or not they exist."""
+    return [project / RENDERS_DIR / f"{view}.png" for view in RENDER_VIEWS]
+
+
 def render_project(project: Path) -> list[Path]:
     """Draw the saved source and return the images, replacing those of the previous version."""
     folder = project / RENDERS_DIR
     # The CLI writes anywhere: refuse a link that would lead it out of the project.
     if folder.is_symlink():
         raise Agent3dError(f"{folder} è un collegamento a un'altra cartella.")
-    images = [folder / f"{view}.png" for view in RENDER_VIEWS]
+    images = render_paths(project)
     try:
         folder.mkdir(exist_ok=True)
         # Removed first: after a failure no old image can be taken for the current model.
@@ -79,6 +84,23 @@ def render_project(project: Path) -> list[Path]:
     return images
 
 
+def find_source(project: Path) -> Path:
+    """Return the saved source, or fail if the project has none."""
+    source = project / SOURCE_FILE
+    if source.is_symlink() or not source.is_file():
+        raise Agent3dError(f"manca il sorgente {source}: il modello non è ancora stato salvato.")
+    return source
+
+
+def _usable_source(project: Path) -> Path:
+    """Return the source, after checking that the supported CAD rebuilds it into a body."""
+    source = find_source(project)
+    solidcraft.check_version()
+    if solidcraft.count_bodies(source) == 0:
+        raise Agent3dError(f"{source} non contiene alcun corpo.")
+    return source
+
+
 def _drives_geometry(name: str, user: Mapping[str, Parameter]) -> bool:
     """Tell whether a feature uses the parameter, directly or through other user parameters."""
     seen: set[str] = set()
@@ -91,14 +113,3 @@ def _drives_geometry(name: str, user: Mapping[str, Parameter]) -> bool:
             seen.add(current)
             pending += user[current].used_by
     return False
-
-
-def _usable_source(project: Path) -> Path:
-    """Return the source, after checking that the supported CAD rebuilds it into a body."""
-    source = project / SOURCE_FILE
-    if source.is_symlink() or not source.is_file():
-        raise Agent3dError(f"manca il sorgente {source}: il modello non è ancora stato salvato.")
-    solidcraft.check_version()
-    if solidcraft.count_bodies(source) == 0:
-        raise Agent3dError(f"{source} non contiene alcun corpo.")
-    return source

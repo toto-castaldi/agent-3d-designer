@@ -1,6 +1,6 @@
 # Data model
 
-Modello concettuale. I controlli del rapporto di verifica sono definiti da `US-005`.
+Modello concettuale.
 
 - **Progetto 3D:** nome univoco, descrizione, stato. Corrisponde a `projects/<nome>/`.
 - **Specifiche:** una per progetto; misure in millimetri con tolleranza, assunzioni accettate, vincoli, criteri di verifica, conferma del maker.
@@ -19,7 +19,8 @@ projects/<nome>/
 ├── exports/     STL, 3MF e STEP rigenerabili; in git resta solo .gitkeep
 ├── model.sc     sorgente SolidCraft, creato dalla modellazione e non da `new`
 ├── renders/     immagini PNG del sorgente, create da `render` e ignorate da git
-└── verification.toml  esito della verifica, creato dalla verifica e non da `new`
+├── checks.toml  interrogazioni che misurano i criteri, scritte dall'agente e non da `new`
+└── verification.toml  rapporto della verifica, scritto da `verify` e non da `new`
 ```
 
 - **Nome:** solo kebab-case, cioè lettere minuscole senza accenti, cifre e trattini singoli tra le parole (`staffa-mensola`). Ogni altro nome è rifiutato con la proposta della forma corretta, se esiste, senza conversione automatica. La regola è la stessa per `new` e `use`.
@@ -63,19 +64,62 @@ Il comando non vede i numeri scritti direttamente nelle feature e non misura la 
 
 `uv run agent-3d render <nome>` disegna il sorgente salvato in `renders/`: `iso.png`, `front.png`, `top.png` e `right.png`. Le immagini precedenti sono eliminate prima di iniziare, così dopo un errore non restano render di una versione vecchia. Non richiede specifiche confermate.
 
-## Verifica (`verification.toml`)
+## Interrogazioni (`checks.toml`)
 
-Contenuto minimo, da cui dipende lo stato del progetto:
+Dice come si misura sul modello ogni criterio delle specifiche. Lo scrive l'agente; non contiene mai un valore misurato, che viene sempre da SolidCraft.
 
 ```toml
-passed = true
+[[checks]]
+measure = "spessore"
+check = "spessore della base"
+query = "distance"
+faces = ["F1:-z", "F1:+z"]
+```
+
+`measure` e `check` sono uguali a quelli del criterio. Un file malformato, una voce che non corrisponde a un criterio o un criterio ripetuto sono errori. `body`, il nome di un corpo, è facoltativo in ogni interrogazione e obbligatorio con `faces` se i corpi sono più di uno.
+
+| `query` | Chiavi | Valore in millimetri |
+| --- | --- | --- |
+| `size` | `axis`: `x`, `y` o `z` | ingombro lungo l'asse |
+| `distance` | `faces`: due facce | distanza tra piani paralleli, tra un piano e un asse parallelo o tra due assi paralleli, lungo la normale e senza limitarsi al contorno delle facce |
+| `diameter`, `radius` | `faces`: una o più facce cilindriche | diametro o raggio |
+| `hole_diameter` | `features`: feature che creano i fori; `count`: numero di fori attesi | diametro dei fori, nel punto più stretto |
+| `min_thickness` | nessuna | spessore minimo di parete, stimato da SolidCraft su punti campione |
+
+Le facce si indicano con il nome di `model.faces`, che resta lo stesso quando cambiano i parametri; cambia se cambia la forma attorno alla faccia.
+
+## Verifica (`verification.toml`)
+
+`uv run agent-3d verify <nome>` richiede specifiche confermate e `model.sc`. Elimina il rapporto precedente, misura il sorgente salvato, rigenera i render e scrive il rapporto:
+
+```toml
+passed = false
 
 [fingerprints]
 specs = "sha256:…"
 source = "sha256:…"
+
+[[checks]]
+name = "spessore"
+description = "spessore della base"
+outcome = "superato"
+expected = 4.0
+tolerance = 0.1
+measured = 4.0
+query = "distance faces=['F1:-z', 'F1:+z']"
 ```
 
-- **`passed`:** `true` solo se la verifica è superata.
+| Controllo | Superato se |
+| --- | --- |
+| `solido` | il modello si ricostruisce, ha almeno un corpo e sono tutti chiusi |
+| uno per criterio, con il nome della misura | il valore misurato differisce da quello atteso al massimo della tolleranza, estremi compresi; se i valori sono più di uno conta il più lontano, che è quello riportato |
+| `render` | l'agente ha guardato i render e registrato esito positivo e motivo |
+
+- **`outcome`:** `superato`, `non superato` o `non eseguito`; `reason` dice il motivo. Sono «non eseguiti» una misura senza criterio, un criterio senza interrogazione, un'interrogazione che SolidCraft non può eseguire e i render non ancora guardati. Non ci sono deroghe.
+- **Render:** `uv run agent-3d review-renders <nome> --passed|--failed --reason "…"` registra l'esito nel rapporto, solo se è ancora valido e i render esistono. Ripetere `verify` richiede di guardarli di nuovo.
+- **Uscita:** `verify` esce con 0 se manca solo l'esame dei render, che non è ancora una verifica superata; `review-renders` esce con 0 solo se la verifica è superata.
+
+- **`passed`:** `true` solo se tutti i controlli sono superati.
 - **`fingerprints`:** ciò che è stato esaminato. `specs` è la stessa impronta della conferma, quindi commenti e impaginazione non contano; `source` è lo SHA-256 dei byte di `model.sc`.
 - **Valida:** entrambe le impronte sono uguali a quelle attuali. Un file senza queste chiavi o non leggibile equivale a nessuna verifica; le altre chiavi sono ignorate nel calcolo dello stato.
 

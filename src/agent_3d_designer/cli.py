@@ -6,7 +6,15 @@ from collections.abc import Sequence
 from datetime import date
 from pathlib import Path
 
-from agent_3d_designer import active_project, model, projects, solidcraft, specs, status
+from agent_3d_designer import (
+    active_project,
+    model,
+    projects,
+    solidcraft,
+    specs,
+    status,
+    verification,
+)
 from agent_3d_designer.errors import Agent3dError
 
 
@@ -68,6 +76,39 @@ def _render(args: argparse.Namespace) -> None:
         print(f"- {image}")
 
 
+def _verify(args: argparse.Namespace) -> None:
+    root = projects.find_repository(Path.cwd())
+    project = active_project.project_folder(root, args.name)
+    report = verification.verify_project(project)
+    _print_report(report, project)
+    if not report.only_renders_missing:
+        raise Agent3dError("verifica non superata.")
+    print("Verifica non ancora superata: guarda i render e registra l'esito con review-renders:")
+    for image in model.render_paths(project):
+        print(f"- {image}")
+
+
+def _review_renders(args: argparse.Namespace) -> None:
+    root = projects.find_repository(Path.cwd())
+    project = active_project.project_folder(root, args.name)
+    report = verification.review_renders(project, args.passed, args.reason)
+    _print_report(report, project)
+    if not report.passed:
+        raise Agent3dError("verifica non superata.")
+    print("Verifica superata. Decade se cambiano specifiche o modello.")
+
+
+def _print_report(report: verification.Report, project: Path) -> None:
+    print(f"Rapporto in {project / verification.VERIFICATION_FILE}:")
+    for item in report.checks:
+        line = f"- {item.name}: {item.outcome}"
+        if item.expected is not None:
+            measured = "nessuno" if item.measured is None else f"{item.measured:.6g} mm"
+            line += f" — atteso {item.expected:g} ± {item.tolerance:g} mm, misurato {measured}"
+        details = "; ".join(filter(None, (item.description, item.query, item.reason)))
+        print(f"{line} ({details})")
+
+
 def _check_cad(args: argparse.Namespace) -> None:
     print(f"SolidCraft {solidcraft.check_version()}: versione supportata.")
 
@@ -117,6 +158,26 @@ def build_parser() -> argparse.ArgumentParser:
     render = commands.add_parser("render", help="crea le immagini PNG del modello salvato")
     render.add_argument("name", metavar="nome", help="nome della cartella in projects/")
     render.set_defaults(run=_render)
+
+    verify = commands.add_parser(
+        "verify", help="misura il modello, lo confronta con le specifiche e scrive il rapporto"
+    )
+    verify.add_argument("name", metavar="nome", help="nome della cartella in projects/")
+    verify.set_defaults(run=_verify)
+
+    review = commands.add_parser(
+        "review-renders", help="registra nel rapporto l'esito dell'esame dei render"
+    )
+    review.add_argument("name", metavar="nome", help="nome della cartella in projects/")
+    outcome = review.add_mutually_exclusive_group(required=True)
+    outcome.add_argument(
+        "--passed", action="store_true", help="i render mostrano il pezzo descritto"
+    )
+    outcome.add_argument(
+        "--failed", dest="passed", action="store_false", help="qualcosa non corrisponde"
+    )
+    review.add_argument("--reason", required=True, metavar="motivo", help="che cosa si vede")
+    review.set_defaults(run=_review_renders)
 
     check_cad = commands.add_parser("check-cad", help="controlla la versione di SolidCraft")
     check_cad.set_defaults(run=_check_cad)
