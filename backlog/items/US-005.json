@@ -1,0 +1,28 @@
+{
+  "id": "US-005",
+  "title": "Verificare il modello rispetto alle specifiche",
+  "version": "v0.1.0",
+  "epic": "EPIC-004",
+  "type": "User Story",
+  "priority": "P1",
+  "status": "Todo",
+  "dependencies": [
+    "US-004"
+  ],
+  "requirements": [
+    "REQ-VER-001",
+    "REQ-NFR-003"
+  ],
+  "design_references": [
+    "design/invariants",
+    "design/test-strategy"
+  ],
+  "description": "Come maker voglio sapere se il modello rispetta le misure richieste, per non scoprire gli errori dopo la stampa.",
+  "acceptance_criteria": [
+    "Il rapporto elenca per ogni misura valore atteso, tolleranza, valore misurato ed esito.",
+    "Un modello con una misura fuori tolleranza o una geometria non solida non supera la verifica.",
+    "Un controllo non eseguibile è riportato come non eseguito e impedisce l'esito positivo.",
+    "Una modifica al sorgente o alle specifiche invalida la verifica precedente.",
+    "Un test di integrazione copre un modello corretto e uno errato con SolidCraft reale."
+  ]
+}
