@@ -1,0 +1,28 @@
+{
+  "id": "TEC-004",
+  "title": "Codice comune per cartella, nomi ed errori dei progetti",
+  "version": "v0.1.0",
+  "epic": "EPIC-003",
+  "type": "Task",
+  "priority": "P1",
+  "status": "Todo",
+  "dependencies": [
+    "US-001",
+    "TEC-003"
+  ],
+  "requirements": [
+    "REQ-PRJ-001",
+    "REQ-NFR-002"
+  ],
+  "design_references": [
+    "design/data-model",
+    "design/security"
+  ],
+  "description": "US-001 e TEC-003, sviluppati in parallelo, hanno introdotto due volte la ricerca della cartella del repository e la classe degli errori mostrati all'utente, e due regole diverse per i nomi di progetto: new accetta solo il kebab-case, use qualsiasi nome di cartella. Riordino da fare prima di US-002, che usa lo stesso codice.",
+  "acceptance_criteria": [
+    "In src/ esistono una sola funzione che trova la cartella del repository, una sola classe base degli errori mostrati all'utente e una sola definizione della cartella projects/, usate da tutti i sottocomandi di agent-3d.",
+    "agent-3d new e agent-3d use applicano la stessa regola sui nomi (design/data-model): un nome non valido è rifiutato da entrambi con la proposta della forma corretta, se esiste, e senza modificare file.",
+    "Restano rifiutati un progetto attivo inesistente e uno che è un collegamento a un'altra cartella; il comportamento per i nomi validi non cambia.",
+    "I test unitari e di integrazione esistenti passano, adattati solo dove cambiano nomi interni o la regola sui nomi di use, e un test copre la regola comune per entrambi i comandi."
+  ]
+}
