@@ -6,7 +6,7 @@ from collections.abc import Sequence
 from datetime import date
 from pathlib import Path
 
-from agent_3d_designer import active_project, model, projects, solidcraft, specs
+from agent_3d_designer import active_project, model, projects, solidcraft, specs, status
 from agent_3d_designer.errors import Agent3dError
 
 
@@ -16,6 +16,22 @@ def _new(args: argparse.Namespace) -> None:
     project = projects.create_project(repository, args.name)
     print(f"Creato il progetto {args.name} in {project}")
     print(f"Specifiche da compilare, in millimetri: {project / projects.SPECS_FILE}")
+
+
+def _list(args: argparse.Namespace) -> None:
+    found = status.list_projects(projects.find_repository(Path.cwd()))
+    if not found:
+        print(f"Nessun progetto in {projects.PROJECTS_DIR}/. Creane uno con: agent-3d new <nome>")
+    unreadable = []
+    for item in found:
+        if isinstance(item, status.Unreadable):
+            unreadable.append(f"{item.name}: {item.problem}")
+            continue
+        reason = f" ({item.status.reason})" if item.status.reason else ""
+        print(f"{item.name} — {item.description or 'senza descrizione'}")
+        print(f"  {item.status.state}{reason}")
+    if unreadable:
+        raise Agent3dError("\n- ".join(["progetti illeggibili:", *unreadable]))
 
 
 def _use(args: argparse.Namespace) -> None:
@@ -72,6 +88,9 @@ def build_parser() -> argparse.ArgumentParser:
     new = commands.add_parser("new", help="crea un progetto 3D in projects/<nome>/")
     new.add_argument("name", metavar="nome", help="per esempio staffa-mensola")
     new.set_defaults(run=_new)
+
+    list_ = commands.add_parser("list", help="elenca i progetti 3D con il loro stato")
+    list_.set_defaults(run=_list)
 
     use = commands.add_parser("use", help="imposta il progetto 3D attivo")
     use.add_argument("name", metavar="nome", help="nome della cartella in projects/")

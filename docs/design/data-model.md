@@ -1,6 +1,6 @@
 # Data model
 
-Modello concettuale. Lo stato è definito da `US-002`, il rapporto di verifica da `US-005`.
+Modello concettuale. I controlli del rapporto di verifica sono definiti da `US-005`.
 
 - **Progetto 3D:** nome univoco, descrizione, stato. Corrisponde a `projects/<nome>/`.
 - **Specifiche:** una per progetto; misure in millimetri con tolleranza, assunzioni accettate, vincoli, criteri di verifica, conferma del maker.
@@ -18,7 +18,8 @@ projects/<nome>/
 ├── notes.md     note libere del maker e dell'agente
 ├── exports/     STL, 3MF e STEP rigenerabili; in git resta solo .gitkeep
 ├── model.sc     sorgente SolidCraft, creato dalla modellazione e non da `new`
-└── renders/     immagini PNG del sorgente, create da `render` e ignorate da git
+├── renders/     immagini PNG del sorgente, create da `render` e ignorate da git
+└── verification.toml  esito della verifica, creato dalla verifica e non da `new`
 ```
 
 - **Nome:** solo kebab-case, cioè lettere minuscole senza accenti, cifre e trattini singoli tra le parole (`staffa-mensola`). Ogni altro nome è rifiutato con la proposta della forma corretta, se esiste, senza conversione automatica. La regola è la stessa per `new` e `use`.
@@ -61,3 +62,32 @@ Ogni misura e ogni assunzione delle specifiche è un parametro utente del sorgen
 Il comando non vede i numeri scritti direttamente nelle feature e non misura la geometria: lo fa la verifica.
 
 `uv run agent-3d render <nome>` disegna il sorgente salvato in `renders/`: `iso.png`, `front.png`, `top.png` e `right.png`. Le immagini precedenti sono eliminate prima di iniziare, così dopo un errore non restano render di una versione vecchia. Non richiede specifiche confermate.
+
+## Verifica (`verification.toml`)
+
+Contenuto minimo, da cui dipende lo stato del progetto:
+
+```toml
+passed = true
+
+[fingerprints]
+specs = "sha256:…"
+source = "sha256:…"
+```
+
+- **`passed`:** `true` solo se la verifica è superata.
+- **`fingerprints`:** ciò che è stato esaminato. `specs` è la stessa impronta della conferma, quindi commenti e impaginazione non contano; `source` è lo SHA-256 dei byte di `model.sc`.
+- **Valida:** entrambe le impronte sono uguali a quelle attuali. Un file senza queste chiavi o non leggibile equivale a nessuna verifica; le altre chiavi sono ignorate nel calcolo dello stato.
+
+## Stato del progetto
+
+Lo stato non è salvato: si ricava dai file a ogni lettura. Vale la prima riga che corrisponde, cioè il passo più arretrato:
+
+| Stato | Condizione | Motivo mostrato |
+| --- | --- | --- |
+| specifiche da completare | specifiche incomplete o non confermate, anche se `model.sc` esiste | punti da sistemare, da confermare o da riconfermare; «modello presente» se c'è `model.sc` |
+| specifiche confermate | `model.sc` non esiste | nessuno |
+| modello in lavorazione | verifica assente, non leggibile, non più valida o non superata | quale dei casi |
+| modello verificato | verifica valida e superata | nessuno |
+
+`uv run agent-3d list` elenca in ordine alfabetico le cartelle di `projects/`, escluse quelle nascoste. Un progetto è illeggibile se il nome non è valido, la cartella è un collegamento, `specs.toml` manca o non ha la struttura prevista, o un file non si può leggere: gli altri sono elencati comunque, poi il comando segnala quelli illeggibili su standard error ed esce con 1.

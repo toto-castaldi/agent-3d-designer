@@ -4,7 +4,7 @@ Un ambiente per gestire i propri progetti 3D con un agente AI. Descrivi il pezzo
 
 ## Stato
 
-In sviluppo verso la v0.1.0: per ora si può creare un progetto 3D, raccoglierne e confermarne le specifiche e modellarlo in SolidCraft con l'agente; le altre funzioni descritte qui sotto non sono ancora disponibili.
+In sviluppo verso la v0.1.0: per ora si possono creare ed elencare i progetti 3D, raccoglierne e confermarne le specifiche e modellarli in SolidCraft con l'agente; le altre funzioni descritte qui sotto non sono ancora disponibili.
 
 ## Che cosa farà la v0.1.0
 
@@ -69,6 +69,14 @@ uv run agent-3d new staffa-mensola
 
 Il comando crea `projects/staffa-mensola/` con le specifiche da compilare (`specs.toml`, in millimetri), le note (`notes.md`) e la cartella degli export. Il nome ammette solo lettere minuscole senza accenti, cifre e trattini.
 
+## Elencare i progetti
+
+```bash
+uv run agent-3d list
+```
+
+Per ogni progetto mostra descrizione e stato: specifiche da completare, specifiche confermate, modello in lavorazione o modello verificato, con il motivo tra parentesi quando qualcosa è da fare. I progetti illeggibili sono segnalati in fondo.
+
 ## Raccogliere le specifiche
 
 Descrivi il pezzo all'agente, per esempio «raccogli le specifiche di staffa-mensola: una staffa a L per una mensola da 20 cm». L'agente chiede le misure che mancano, propone eventuali assunzioni e scrive tutto in `projects/staffa-mensola/specs.toml`. Quando approvi il riepilogo registra la tua conferma, che decade se le specifiche cambiano.
@@ -94,7 +102,7 @@ uv run agent-3d render staffa-mensola        # rigenera le immagini del modello 
 L'agente può scrivere con SolidCraft solo nella cartella del progetto attivo, che va scelto prima di aprirlo. Per una prova:
 
 ```bash
-mkdir -p projects/prova
+uv run agent-3d new prova
 uv run agent-3d use prova
 ```
 
