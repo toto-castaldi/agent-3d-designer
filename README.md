@@ -4,7 +4,7 @@ Un ambiente per gestire i propri progetti 3D con un agente AI. Descrivi il pezzo
 
 ## Stato
 
-In sviluppo verso la v0.1.0: per ora il repository contiene requisiti, design e backlog. Le funzioni descritte qui sotto non sono ancora disponibili.
+In sviluppo verso la v0.1.0: per ora il repository contiene requisiti, design, backlog e la struttura Python di base. Le funzioni descritte qui sotto non sono ancora disponibili.
 
 ## Che cosa farà la v0.1.0
 
@@ -18,11 +18,26 @@ Slicing, stampa, disegni 2D, assiemi e un'interfaccia grafica propria non fanno 
 ## Prerequisiti
 
 - Linux
-- Python 3.12 e [uv](https://docs.astral.sh/uv/)
+- [uv](https://docs.astral.sh/uv/) e Python 3.12 (se manca, lo scarica uv)
 - Claude Code o pi
 - SolidCraft: versione e installazione sono ancora da definire
 
-I comandi di installazione e uso saranno aggiunti insieme alle funzioni.
+## Preparazione
+
+Da un clone del repository:
+
+```bash
+uv sync
+```
+
+Il comando crea l'ambiente in `.venv/` con le versioni bloccate in `uv.lock`. Per controllare che funzioni:
+
+```bash
+uv run pytest -m "not integration"   # test unitari
+uv run pytest -m integration         # test di integrazione
+```
+
+I comandi d'uso saranno aggiunti insieme alle funzioni.
 
 ## Documentazione
 

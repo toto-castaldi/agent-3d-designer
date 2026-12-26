@@ -5,7 +5,8 @@
   "epic": "EPIC-001",
   "type": "Task",
   "priority": "P0",
-  "status": "Todo",
+  "status": "Done",
+  "branch": "task/TEC-002-scaffold-python-del-repository",
   "dependencies": [
     "TEC-001"
   ],
@@ -21,5 +22,7 @@
     "I test di integrazione sono marcati `integration`, esclusi dal gate ed eseguibili con un comando separato.",
     "Esiste almeno un test unitario eseguito in memoria, senza processi, filesystem o rete.",
     "`README.md` riporta prerequisiti e comandi di preparazione."
-  ]
+  ],
+  "outcome": "Scaffold uv con pacchetto src/agent_3d_designer (build hatchling, versione solo in __version__), ruff, mypy strict su src e tests, pytest con test in tests/unit e tests/integration. In una copia pulita del clone: uv sync --locked con Python 3.12.3, ruff, mypy, 1 test unitario in memoria e uv build superati; il test integration è escluso dal gate e passa con uv run pytest -m integration. README con prerequisiti e preparazione; design/configuration e design/test-strategy aggiornati.",
+  "closed_at": "2026-12-26"
 }
