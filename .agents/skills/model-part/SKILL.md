@@ -41,7 +41,7 @@ uv run agent-3d render <nome>
 - `check-model` elenca le differenze tra parametri e specifiche. Correggi il modello e ripeti finché passa; non cambiare le specifiche per farlo passare.
 - `render` crea le immagini in `projects/<nome>/renders/` e ne stampa i percorsi. Guardale tu per primo: se la forma non è quella descritta, correggi prima di mostrarla.
 
-Poi scrivi al maker: che cosa hai fatto, le misure principali, i percorsi dei render da aprire (almeno `iso.png`), e chiedi che cosa correggere. Non dire che il pezzo è verificato o pronto per la stampa: la verifica è un passo successivo.
+Poi scrivi al maker: che cosa hai fatto, le misure principali, i percorsi dei render da aprire (almeno `iso.png`), e chiedi che cosa correggere. Non dire che il pezzo è verificato o pronto per la stampa: quando il maker è soddisfatto, prosegui con la skill `verify-part`.
 
 ## 5. Correggere
 

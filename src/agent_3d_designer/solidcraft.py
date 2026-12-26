@@ -6,6 +6,7 @@ import re
 import subprocess
 from collections.abc import Callable
 from dataclasses import dataclass
+from functools import cached_property
 from pathlib import Path
 from typing import Any, NoReturn
 
@@ -15,6 +16,8 @@ SUPPORTED_VERSION = "0.73.0"
 EXECUTABLE = "solidcraft-cli"
 VERSION_TIMEOUT_SECONDS = 30
 COMMAND_TIMEOUT_SECONDS = 300
+
+type Vector = tuple[float, float, float]
 
 INSTALL_HINT = f"Installa SolidCraft {SUPPORTED_VERSION} come indicato in README.md."
 
@@ -32,6 +35,107 @@ class Parameter:
     is_user: bool = True
     uses: tuple[str, ...] = ()
     used_by: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class Body:
+    """A body of a rebuilt model; an open one is a surface, not a solid."""
+
+    name: str
+    closed: bool
+    minimum: Vector
+    maximum: Vector
+
+
+@dataclass(frozen=True)
+class Face:
+    """A face, by the name that it keeps when the parameters change.
+
+    A plane has a normal; a cylinder has a radius and the direction of its axis, and `point` is
+    on the axis.
+    """
+
+    name: str
+    point: Vector
+    normal: Vector | None = None
+    axis: Vector | None = None
+    radius: float | None = None
+
+
+@dataclass(frozen=True)
+class Hole:
+    """A hole, with the timeline feature that made it."""
+
+    body: str
+    feature: str
+    diameter: float
+
+
+class Geometry:
+    """The measurements of a saved source model, all taken by SolidCraft."""
+
+    def __init__(self, source: Path) -> None:
+        self._source = source
+        self._faces: dict[str, list[Face]] = {}
+
+    @cached_property
+    def bodies(self) -> list[Body]:
+        """Rebuild the model and return its bodies; a feature that fails is an error."""
+        reply = _run_json("eval", "--in", str(self._source))
+        try:
+            return [
+                Body(
+                    item["name"],
+                    item["closed"] is True,
+                    _vector(item["bbox"]["min"]),
+                    _vector(item["bbox"]["max"]),
+                )
+                for item in reply["bodies"]
+            ]
+        except (KeyError, TypeError, ValueError) as error:
+            raise Agent3dError(f"Corpi di {self._source} non leggibili: {error!r}.") from error
+
+    def faces(self, body: str) -> list[Face]:
+        """Return the faces of a body."""
+        if body not in self._faces:
+            reply = self._exec("model.faces", {"body": body})
+            try:
+                self._faces[body] = [_face(item) for item in reply["faces"]]
+            except (KeyError, TypeError, ValueError) as error:
+                raise Agent3dError(f"Facce di {body} non leggibili: {error!r}.") from error
+        return self._faces[body]
+
+    @cached_property
+    def holes(self) -> list[Hole]:
+        """Return the holes of every body."""
+        reply = self._exec("inspect.holes", {})
+        try:
+            if reply["unchecked"]:
+                raise Agent3dError("SolidCraft non ha potuto cercare i fori in tutto il modello.")
+            return [
+                Hole(
+                    item["body"],
+                    (item.get("source_feature") or {}).get("name", ""),
+                    float(item["diameter"]),
+                )
+                for item in reply["holes"]
+            ]
+        except (AttributeError, KeyError, TypeError, ValueError) as error:
+            raise Agent3dError(f"Fori di {self._source} non leggibili: {error!r}.") from error
+
+    @cached_property
+    def thinnest(self) -> dict[str, float]:
+        """Return the smallest wall thickness found in each body."""
+        reply = self._exec("inspect.thickness", {})
+        try:
+            if reply["complete"] is not True:
+                raise Agent3dError("SolidCraft non ha potuto misurare lo spessore ovunque.")
+            return {item["body"]: float(item["thinnest"]["thickness"]) for item in reply["bodies"]}
+        except (KeyError, TypeError, ValueError) as error:
+            raise Agent3dError(f"Spessori di {self._source} non leggibili: {error!r}.") from error
+
+    def _exec(self, command: str, params: dict[str, Any]) -> dict[str, Any]:
+        return _run_json("exec", "--in", str(self._source), command, json.dumps(params))
 
 
 def read_version_output() -> str:
@@ -107,6 +211,24 @@ def count_bodies(source: Path) -> int:
 def render(source: Path, image: Path, view: str) -> None:
     """Draw a view of a source model. SolidCraft also draws broken models: check them before."""
     _run("snapshot", "--in", str(source), "--out", str(image), "--view", view)
+
+
+def _vector(value: Any) -> Vector:
+    x, y, z = value
+    return float(x), float(y), float(z)
+
+
+def _face(item: dict[str, Any]) -> Face:
+    cylinder = item.get("cylinder")
+    if cylinder:
+        return Face(
+            item["name"],
+            _vector(cylinder["origin"]),
+            axis=_vector(cylinder["axis"]),
+            radius=float(cylinder["radius"]),
+        )
+    normal = item.get("plane_normal")
+    return Face(item["name"], _vector(item["point"]), normal=_vector(normal) if normal else None)
 
 
 def _run(*args: str, timeout: int = COMMAND_TIMEOUT_SECONDS, hint: str = "") -> str:

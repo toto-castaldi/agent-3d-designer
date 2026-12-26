@@ -4,7 +4,7 @@ Un ambiente per gestire i propri progetti 3D con un agente AI. Descrivi il pezzo
 
 ## Stato
 
-In sviluppo verso la v0.1.0: per ora si possono creare ed elencare i progetti 3D, raccoglierne e confermarne le specifiche e modellarli in SolidCraft con l'agente; le altre funzioni descritte qui sotto non sono ancora disponibili.
+In sviluppo verso la v0.1.0: per ora si possono creare ed elencare i progetti 3D, raccoglierne e confermarne le specifiche, modellarli in SolidCraft con l'agente e verificarli; l'export non è ancora disponibile.
 
 ## Che cosa farà la v0.1.0
 
@@ -96,6 +96,17 @@ L'agente salva il modello in `projects/staffa-mensola/model.sc` e a ogni iterazi
 uv run agent-3d check-model staffa-mensola   # differenze tra parametri del modello e specifiche
 uv run agent-3d render staffa-mensola        # rigenera le immagini del modello salvato
 ```
+
+## Verificare
+
+Chiedi all'agente «verifica staffa-mensola». L'agente indica in `projects/staffa-mensola/checks.toml` come misurare ogni criterio delle specifiche; il comando misura il modello con SolidCraft, controlla che sia un solido chiuso e scrive il rapporto in `projects/staffa-mensola/verification.toml`, con valore atteso, tolleranza, valore misurato ed esito. L'agente guarda poi i render e ne registra l'esito.
+
+```bash
+uv run agent-3d verify staffa-mensola
+uv run agent-3d review-renders staffa-mensola --passed --reason "staffa a L con due fori sulla base"
+```
+
+La verifica è superata solo se lo sono tutti i controlli: uno non eseguito la blocca. Decade se cambiano le specifiche o il modello.
 
 ## Uso con un agente
 

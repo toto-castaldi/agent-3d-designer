@@ -17,7 +17,7 @@ flowchart LR
 1. Creazione del progetto 3D.
 2. Raccolta delle specifiche e conferma del maker.
 3. Modellazione parametrica, render e correzioni; una correzione di misura aggiorna anche le specifiche.
-4. Verifica rispetto alle specifiche confermate.
+4. Verifica rispetto alle specifiche confermate: l'agente sceglie come misurare ogni criterio, lo script misura con SolidCraft, l'agente guarda i render.
 5. Export in STL, 3MF e STEP.
 
 Una modifica a specifiche o sorgente riporta il progetto prima della verifica.
