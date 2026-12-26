@@ -1,0 +1,32 @@
+{
+  "id": "US-004",
+  "title": "Modellare e iterare con l'agente",
+  "version": "v0.1.0",
+  "epic": "EPIC-002",
+  "type": "User Story",
+  "priority": "P1",
+  "status": "Todo",
+  "dependencies": [
+    "TEC-003",
+    "US-003"
+  ],
+  "requirements": [
+    "REQ-DES-002",
+    "REQ-NFR-001",
+    "REQ-NFR-003"
+  ],
+  "design_references": [
+    "design/context",
+    "design/integrations",
+    "design/invariants"
+  ],
+  "description": "Come maker voglio descrivere il pezzo e correggerlo a parole, per ottenere un modello parametrico senza usare direttamente il CAD.",
+  "acceptance_criteria": [
+    "Da specifiche confermate l'agente produce un file sorgente SolidCraft nella cartella del progetto.",
+    "Le misure delle specifiche corrispondono a parametri con nome del modello.",
+    "L'utente riceve almeno un render del modello a ogni iterazione.",
+    "Una correzione di misura aggiorna specifiche e modello agendo sul parametro.",
+    "Con specifiche non confermate l'agente si ferma e lo segnala.",
+    "Il flusso è provato con Claude Code e con pi."
+  ]
+}
