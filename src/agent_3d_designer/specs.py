@@ -111,9 +111,14 @@ def confirm(text: str, today: date) -> str:
     return confirmed
 
 
+def load_project(project: Path) -> Specs:
+    """Read the specs of a project folder, whether or not they are complete."""
+    return parse(_read(project / SPECS_FILE))
+
+
 def check_project(project: Path) -> date:
     """Check the specs of a project folder."""
-    return check(parse(_read(project / SPECS_FILE)))
+    return check(load_project(project))
 
 
 def confirm_project(project: Path, today: date) -> None:

@@ -14,6 +14,7 @@ Add a topic by copying `_TEMPLATE.md` to `<topic>.md` (lowercase kebab-case); sp
 | CAD | SolidCraft 0.73.0, via MCP per gli agenti e CLI per gli script (`ADR-001`) | CAD 3D parametrico open source, provato senza finestra con Claude Code e pi; CADCraft è orientato al 2D |
 | Posizione dei progetti | `projects/<nome>/` nello stesso repository | Progetti e strumenti versionati insieme; ogni maker ha la propria copia |
 | Specifiche | Un solo file `specs.toml` per progetto (`design/data-model`) | Leggibile dal maker e dagli script senza dipendenze aggiuntive |
+| Stato di un progetto | Ricavato dai file a ogni lettura, mai salvato (`design/data-model`) | Non può restare indietro rispetto a specifiche e sorgente |
 | Script di supporto | Python 3.12 con uv, un solo comando `agent-3d` con sottocomandi | Coerente con la CLI del backlog, ambiente riproducibile |
 | Agenti | Claude Code e pi, skill condivise in `.agents/skills/` | Una sola versione delle istruzioni |
 | Export | Non versionati | Si rigenerano dal sorgente; niente file disallineati |
@@ -22,7 +23,6 @@ Add a topic by copying `_TEMPLATE.md` to `<topic>.md` (lowercase kebab-case); sp
 
 Decisions still to be closed and the backlog items that will close them:
 
-- Rappresentazione dello stato di un progetto — `US-002`
 - Controlli da applicare e formato del rapporto di verifica — `US-005`
 - Tolleranza di confronto degli export rigenerati — `US-006`
 - Separazione tra strumenti aggiornabili e progetti propri nelle copie — `US-007`
