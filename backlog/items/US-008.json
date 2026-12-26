@@ -1,0 +1,32 @@
+{
+  "id": "US-008",
+  "title": "Progetto pilota: supporto per un vecchio gioco elettronico",
+  "version": "v0.1.0",
+  "epic": "EPIC-004",
+  "type": "User Story",
+  "priority": "P1",
+  "status": "Todo",
+  "dependencies": [
+    "US-002",
+    "US-006"
+  ],
+  "requirements": [
+    "REQ-PRJ-001",
+    "REQ-PRJ-002",
+    "REQ-DES-001",
+    "REQ-DES-002",
+    "REQ-VER-001",
+    "REQ-EXP-001"
+  ],
+  "design_references": [
+    "requirements/acceptance"
+  ],
+  "description": "Come maker voglio un supporto per un mio vecchio gioco elettronico, per provare l'intero flusso su un oggetto reale. Il modello del gioco e le sue misure si raccolgono all'avvio dell'item.",
+  "acceptance_criteria": [
+    "Il progetto è in `projects/` e le sue specifiche contengono le misure dell'oggetto rilevate dall'utente.",
+    "Il modello è realizzato dall'agente in SolidCraft, con almeno una correzione richiesta dall'utente.",
+    "La verifica è superata e gli export STL, 3MF e STEP sono generati.",
+    "L'elenco dei progetti lo mostra come verificato.",
+    "L'utente conferma che il file esportato si apre nel proprio slicer con le dimensioni attese."
+  ]
+}
