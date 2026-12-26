@@ -4,11 +4,11 @@ import pytest
 
 from agent_3d_designer.active_project import (
     ACTIVE_PROJECT_FILE,
-    find_repository_root,
     get_active_project,
     set_active_project,
 )
 from agent_3d_designer.errors import Agent3dError
+from agent_3d_designer.projects import find_repository
 
 pytestmark = pytest.mark.integration
 
@@ -68,7 +68,7 @@ def test_link_to_another_folder_cannot_be_active(repository: Path, tmp_path: Pat
 
 
 def test_root_is_found_from_a_subfolder_only_inside_the_repository(repository: Path) -> None:
-    assert find_repository_root(repository / "projects" / "staffa") == repository
+    assert find_repository(repository / "projects" / "staffa") == repository
 
     with pytest.raises(Agent3dError, match="non è dentro una copia"):
-        find_repository_root(repository.parent)
+        find_repository(repository.parent)

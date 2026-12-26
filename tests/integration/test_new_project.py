@@ -5,7 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from agent_3d_designer.projects import ProjectError, create_project
+from agent_3d_designer.errors import Agent3dError
+from agent_3d_designer.projects import create_project
 
 pytestmark = pytest.mark.integration
 
@@ -16,7 +17,7 @@ COMMAND = Path(sys.executable).with_name("agent-3d")
 def repository(tmp_path: Path) -> Path:
     root = tmp_path / "repository"
     (root / "src/agent_3d_designer").mkdir(parents=True)
-    (root / "pyproject.toml").touch()
+    (root / "pyproject.toml").write_text('[project]\nname = "agent-3d-designer"\n')
     return root
 
 
@@ -80,7 +81,7 @@ def test_failed_write_leaves_no_partial_project(
 
     monkeypatch.setattr(Path, "write_text", fail)
 
-    with pytest.raises(ProjectError, match="No space left"):
+    with pytest.raises(Agent3dError, match="No space left"):
         create_project(repository, "staffa")
 
     assert list((repository / "projects").iterdir()) == []

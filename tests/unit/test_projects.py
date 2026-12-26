@@ -3,7 +3,8 @@ import tomllib
 import pytest
 
 from agent_3d_designer.cli import main
-from agent_3d_designer.projects import ProjectError, project_files, suggest_name, validate_name
+from agent_3d_designer.errors import Agent3dError
+from agent_3d_designer.projects import project_files, suggest_name, validate_name
 
 
 @pytest.mark.parametrize("name", ["staffa", "staffa-mensola", "vite-m3", "3d-test", "7"])
@@ -25,7 +26,7 @@ def test_kebab_case_names_are_valid(name: str) -> None:
     ],
 )
 def test_invalid_names_are_rejected_with_a_valid_suggestion(name: str, suggestion: str) -> None:
-    with pytest.raises(ProjectError, match=f"Forma corretta: {suggestion}$"):
+    with pytest.raises(Agent3dError, match=f"Forma corretta: {suggestion}$"):
         validate_name(name)
 
     validate_name(suggestion)
@@ -34,7 +35,7 @@ def test_invalid_names_are_rejected_with_a_valid_suggestion(name: str, suggestio
 @pytest.mark.parametrize("name", ["", "..", "---", "日本"])
 def test_names_without_usable_characters_have_no_suggestion(name: str) -> None:
     assert suggest_name(name) is None
-    with pytest.raises(ProjectError) as error:
+    with pytest.raises(Agent3dError) as error:
         validate_name(name)
     assert "Forma corretta" not in str(error.value)
 
