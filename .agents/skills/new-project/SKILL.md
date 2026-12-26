@@ -18,4 +18,4 @@ Un progetto 3D non è un item del backlog: non servono branch, item o commit.
    ```
 
    Non creare la struttura a mano. Se il comando fallisce, riporta l'errore all'utente e chiedi come procedere: non cancellare né sovrascrivere un progetto esistente.
-3. **Esito.** Comunica la cartella creata e che `specs.toml` è da compilare, in millimetri. Non inserire misure che l'utente non ha fornito.
+3. **Esito.** Comunica la cartella creata e che `specs.toml` è da compilare, in millimetri. Non inserire misure che l'utente non ha fornito. Per compilarlo si usa la skill `collect-specs`: se l'utente ha già descritto il pezzo, prosegui con quella.

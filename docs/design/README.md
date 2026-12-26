@@ -22,7 +22,6 @@ Add a topic by copying `_TEMPLATE.md` to `<topic>.md` (lowercase kebab-case); sp
 
 Decisions still to be closed and the backlog items that will close them:
 
-- Vincoli, criteri di verifica e conferma del maker nelle specifiche — `US-003`
 - Rappresentazione dello stato di un progetto — `US-002`
 - Controlli da applicare e formato del rapporto di verifica — `US-005`
 - Tolleranza di confronto degli export rigenerati — `US-006`

@@ -3,9 +3,10 @@
 import argparse
 import sys
 from collections.abc import Sequence
+from datetime import date
 from pathlib import Path
 
-from agent_3d_designer import active_project, projects, solidcraft
+from agent_3d_designer import active_project, projects, solidcraft, specs
 from agent_3d_designer.errors import Agent3dError
 
 
@@ -21,6 +22,18 @@ def _use(args: argparse.Namespace) -> None:
     root = active_project.find_repository_root(Path.cwd())
     active_project.set_active_project(root, args.name)
     print(f"Progetto attivo: {args.name}. Se un agente è aperto, riconnetti il server MCP.")
+
+
+def _check_specs(args: argparse.Namespace) -> None:
+    root = active_project.find_repository_root(Path.cwd())
+    confirmed_on = specs.check_project(active_project.project_folder(root, args.name))
+    print(f"Specifiche di {args.name} complete e confermate il {confirmed_on}.")
+
+
+def _confirm_specs(args: argparse.Namespace) -> None:
+    root = active_project.find_repository_root(Path.cwd())
+    specs.confirm_project(active_project.project_folder(root, args.name), date.today())
+    print(f"Conferma registrata nelle specifiche di {args.name}. Decade se cambiano.")
 
 
 def _check_cad(args: argparse.Namespace) -> None:
@@ -47,6 +60,18 @@ def build_parser() -> argparse.ArgumentParser:
     use = commands.add_parser("use", help="imposta il progetto 3D attivo")
     use.add_argument("name", metavar="nome", help="nome della cartella in projects/")
     use.set_defaults(run=_use)
+
+    check_specs = commands.add_parser(
+        "check-specs", help="controlla che le specifiche siano complete e confermate"
+    )
+    check_specs.add_argument("name", metavar="nome", help="nome della cartella in projects/")
+    check_specs.set_defaults(run=_check_specs)
+
+    confirm_specs = commands.add_parser(
+        "confirm-specs", help="registra la conferma del maker su specifiche complete"
+    )
+    confirm_specs.add_argument("name", metavar="nome", help="nome della cartella in projects/")
+    confirm_specs.set_defaults(run=_confirm_specs)
 
     check_cad = commands.add_parser("check-cad", help="controlla la versione di SolidCraft")
     check_cad.set_defaults(run=_check_cad)
