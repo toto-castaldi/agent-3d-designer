@@ -1,0 +1,26 @@
+{
+  "id": "US-002",
+  "title": "Elencare i progetti con il loro stato",
+  "version": "v0.1.0",
+  "epic": "EPIC-003",
+  "type": "User Story",
+  "priority": "P1",
+  "status": "Todo",
+  "dependencies": [
+    "US-001"
+  ],
+  "requirements": [
+    "REQ-PRJ-002"
+  ],
+  "design_references": [
+    "design/data-model"
+  ],
+  "description": "Come maker voglio vedere tutti i miei progetti e a che punto sono, per decidere su quale lavorare.",
+  "acceptance_criteria": [
+    "L'elenco mostra nome, descrizione e stato di ogni progetto in `projects/`.",
+    "Ogni stato previsto da REQ-PRJ-002 è coperto da un test.",
+    "Un progetto con sorgente o specifiche modificati dopo la verifica non risulta verificato.",
+    "Un progetto illeggibile è segnalato e gli altri sono comunque elencati.",
+    "Senza progetti l'elenco lo dice esplicitamente."
+  ]
+}
