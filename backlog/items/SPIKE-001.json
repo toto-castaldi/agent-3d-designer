@@ -5,7 +5,8 @@
   "epic": "EPIC-002",
   "type": "Spike",
   "priority": "P0",
-  "status": "Todo",
+  "status": "In Progress",
+  "branch": "spike/SPIKE-001-solidcraft-comandato-da-agente",
   "dependencies": [
     "TEC-001"
   ],
