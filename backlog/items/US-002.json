@@ -5,7 +5,7 @@
   "epic": "EPIC-003",
   "type": "User Story",
   "priority": "P1",
-  "status": "In Progress",
+  "status": "Done",
   "branch": "us/US-002-elencare-i-progetti-con-il-loro-stato",
   "dependencies": [
     "US-001",
@@ -24,5 +24,8 @@
     "Un progetto con sorgente o specifiche modificati dopo la verifica non risulta verificato.",
     "Un progetto illeggibile è segnalato e gli altri sono comunque elencati.",
     "Senza progetti l'elenco lo dice esplicitamente."
-  ]
+  ],
+  "outcome": "Comando 'agent-3d list' con nome, descrizione e stato di ogni progetto; stato ricavato dai file (specs.toml, model.sc, verification.toml) e mai salvato, con il passo più arretrato che vince e il motivo accanto. Definiti formato minimo, lettura e regola di validità di verification.toml, che US-005 scriverà ed estenderà. Progetti illeggibili segnalati su standard error con uscita 1, dopo gli altri; elenco vuoto dichiarato. Verificato con test unitari per ogni stato e di integrazione su filesystem reale; nessuna skill aggiunta, quindi nessuna prova con agenti.",
+  "changelog": "Added: comando agent-3d list, che elenca i progetti 3D con descrizione e stato di avanzamento",
+  "closed_at": "2026-12-26"
 }
