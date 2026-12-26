@@ -1,0 +1,25 @@
+{
+  "id": "US-007",
+  "title": "Guida per usare una propria copia",
+  "version": "v0.1.0",
+  "epic": "EPIC-003",
+  "type": "User Story",
+  "priority": "P2",
+  "status": "Todo",
+  "dependencies": [
+    "US-006"
+  ],
+  "requirements": [
+    "REQ-PRJ-003"
+  ],
+  "design_references": [
+    "design/configuration"
+  ],
+  "description": "Come maker voglio una guida per creare la mia copia dell'ambiente, per gestire i miei progetti in autonomia.",
+  "acceptance_criteria": [
+    "La guida copre prerequisiti, installazione, creazione della copia, primo progetto e aggiornamento degli strumenti.",
+    "Seguendo solo la guida, da una copia pulita si arriva all'export di un pezzo semplice.",
+    "La guida spiega come rimuovere o tenere i progetti di esempio.",
+    "I progetti propri non creano conflitti quando si ricevono aggiornamenti degli strumenti."
+  ]
+}
