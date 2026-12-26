@@ -1,10 +1,14 @@
-"""Creation of 3D projects: naming rule, standard structure and files on disk."""
+"""3D projects: repository folder, naming rule, standard structure and creation on disk."""
 
 import re
 import shutil
+import tomllib
 import unicodedata
 from pathlib import Path
 
+from agent_3d_designer.errors import Agent3dError
+
+DISTRIBUTION_NAME = "agent-3d-designer"
 PROJECTS_DIR = "projects"
 SPECS_FILE = "specs.toml"
 NOTES_FILE = "notes.md"
@@ -46,10 +50,6 @@ no_constraints = false
 """
 
 
-class ProjectError(Exception):
-    """A project operation that cannot be done; the message is meant for the user."""
-
-
 def suggest_name(name: str) -> str | None:
     """Return the closest valid name, or None if nothing usable is left."""
     decomposed = unicodedata.normalize("NFKD", name)
@@ -58,7 +58,7 @@ def suggest_name(name: str) -> str | None:
 
 
 def validate_name(name: str) -> None:
-    """Raise ProjectError, with the correct form if there is one, unless the name is valid."""
+    """Raise Agent3dError, with the correct form if there is one, unless the name is valid."""
     if _NAME_PATTERN.fullmatch(name):
         return
     message = (
@@ -68,7 +68,7 @@ def validate_name(name: str) -> None:
     suggestion = suggest_name(name)
     if suggestion:
         message += f" Forma corretta: {suggestion}"
-    raise ProjectError(message)
+    raise Agent3dError(message)
 
 
 def project_files(name: str) -> dict[str, str]:
@@ -82,11 +82,16 @@ def project_files(name: str) -> dict[str, str]:
 
 
 def find_repository(start: Path) -> Path:
-    """Return the repository that contains the start folder."""
+    """Return the closest folder, from `start` upwards, that holds this repository."""
     for folder in (start, *start.parents):
-        if (folder / "pyproject.toml").is_file() and (folder / "src/agent_3d_designer").is_dir():
+        try:
+            data = tomllib.loads((folder / "pyproject.toml").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        project = data.get("project")
+        if isinstance(project, dict) and project.get("name") == DISTRIBUTION_NAME:
             return folder
-    raise ProjectError(f"{start} non è dentro una copia del repository agent-3d-designer.")
+    raise Agent3dError(f"{start} non è dentro una copia del repository {DISTRIBUTION_NAME}.")
 
 
 def create_project(repository: Path, name: str) -> Path:
@@ -99,10 +104,10 @@ def create_project(repository: Path, name: str) -> Path:
         project.mkdir()
     except FileExistsError as error:
         if project.parent.is_dir():
-            raise ProjectError(f"il progetto {name!r} esiste già in {project}.") from error
-        raise ProjectError(f"{project.parent} esiste ma non è una cartella.") from error
+            raise Agent3dError(f"il progetto {name!r} esiste già in {project}.") from error
+        raise Agent3dError(f"{project.parent} esiste ma non è una cartella.") from error
     except OSError as error:
-        raise ProjectError(f"impossibile creare {project}: {error.strerror}.") from error
+        raise Agent3dError(f"impossibile creare {project}: {error.strerror}.") from error
 
     try:
         for relative_path, content in project_files(name).items():
@@ -112,6 +117,6 @@ def create_project(repository: Path, name: str) -> Path:
     except BaseException as error:
         shutil.rmtree(project, ignore_errors=True)
         if isinstance(error, OSError):
-            raise ProjectError(f"impossibile creare {project}: {error.strerror}.") from error
+            raise Agent3dError(f"impossibile creare {project}: {error.strerror}.") from error
         raise
     return project

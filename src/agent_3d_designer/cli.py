@@ -19,19 +19,19 @@ def _new(args: argparse.Namespace) -> None:
 
 
 def _use(args: argparse.Namespace) -> None:
-    root = active_project.find_repository_root(Path.cwd())
+    root = projects.find_repository(Path.cwd())
     active_project.set_active_project(root, args.name)
     print(f"Progetto attivo: {args.name}. Se un agente è aperto, riconnetti il server MCP.")
 
 
 def _check_specs(args: argparse.Namespace) -> None:
-    root = active_project.find_repository_root(Path.cwd())
+    root = projects.find_repository(Path.cwd())
     confirmed_on = specs.check_project(active_project.project_folder(root, args.name))
     print(f"Specifiche di {args.name} complete e confermate il {confirmed_on}.")
 
 
 def _confirm_specs(args: argparse.Namespace) -> None:
-    root = active_project.find_repository_root(Path.cwd())
+    root = projects.find_repository(Path.cwd())
     specs.confirm_project(active_project.project_folder(root, args.name), date.today())
     print(f"Conferma registrata nelle specifiche di {args.name}. Decade se cambiano.")
 
@@ -41,7 +41,7 @@ def _check_cad(args: argparse.Namespace) -> None:
 
 
 def _mcp(args: argparse.Namespace) -> None:
-    root = active_project.find_repository_root(Path.cwd())
+    root = projects.find_repository(Path.cwd())
     project = active_project.get_active_project(root)
     solidcraft.check_version()
     solidcraft.run_mcp_server(project, root)
@@ -87,7 +87,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         args.run(args)
-    except (Agent3dError, projects.ProjectError) as error:
+    except Agent3dError as error:
         print(f"Errore: {error}", file=sys.stderr)
         return 1
     return 0

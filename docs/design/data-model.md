@@ -20,7 +20,7 @@ projects/<nome>/
 └── model.sc     sorgente SolidCraft, creato dalla modellazione e non da `new`
 ```
 
-- **Nome:** solo kebab-case, cioè lettere minuscole senza accenti, cifre e trattini singoli tra le parole (`staffa-mensola`). Ogni altro nome è rifiutato con la proposta della forma corretta, senza conversione automatica.
+- **Nome:** solo kebab-case, cioè lettere minuscole senza accenti, cifre e trattini singoli tra le parole (`staffa-mensola`). Ogni altro nome è rifiutato con la proposta della forma corretta, se esiste, senza conversione automatica. La regola è la stessa per `new` e `use`.
 - **Creazione:** un nome non valido o già presente in `projects/` è un errore e non modifica nulla; se la scrittura fallisce a metà, la cartella parziale viene rimossa.
 
 ## Specifiche (`specs.toml`)
