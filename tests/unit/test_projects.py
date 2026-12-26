@@ -44,8 +44,10 @@ def test_new_specs_declare_millimetres_and_contain_no_measures() -> None:
     assert tomllib.loads(project_files("staffa")["specs.toml"]) == {
         "unit": "mm",
         "description": "",
+        "missing": {},
         "measures": {},
         "assumptions": {},
+        "printing": {"constraints": [], "no_constraints": False},
     }
 
 

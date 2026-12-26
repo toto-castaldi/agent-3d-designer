@@ -23,13 +23,30 @@ _SPECS_TEMPLATE = """\
 unit = "mm"
 description = ""
 
+# Misure necessarie ancora da chiedere al maker: che cosa serve sapere, mai un valore.
+# Esempio: diametro_fori = "diametro delle viti da usare"
+[missing]
+
 # Misure fornite dal maker, una riga per misura; tolerance è lo scarto ammesso (±).
+# tolerance_reason si aggiunge solo se la tolleranza è proposta dall'agente e accettata dal maker.
 # Esempio: larghezza = { value = 80.0, tolerance = 0.2 }
 [measures]
 
 # Misure proposte dall'agente e accettate dal maker, con il motivo.
 # Esempio: spessore = { value = 4.0, tolerance = 0.2, reason = "rigidità della staffa" }
 [assumptions]
+
+# Vincoli di stampa. Se il maker dice di non averne: no_constraints = true
+# Esempio: constraints = ["senza supporti", "piano di stampa 220 x 220 mm"]
+[printing]
+constraints = []
+no_constraints = false
+
+# Criteri di verifica: che cosa si misura sul modello e la misura o assunzione a cui rimanda,
+# da cui vengono valore atteso e tolleranza. Una sezione [[criteria]] per criterio. Esempio:
+# [[criteria]]
+# check = "larghezza esterna lungo X"
+# measure = "larghezza"
 """
 
 

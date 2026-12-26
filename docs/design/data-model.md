@@ -31,7 +31,18 @@ Un solo file TOML, leggibile con `tomllib` della libreria standard:
 | --- | --- |
 | `unit` | sempre `"mm"` |
 | `description` | breve descrizione del pezzo |
-| `[measures]` | misure fornite dal maker: `nome = { value = …, tolerance = … }`, con la tolleranza come scarto ammesso (±) |
-| `[assumptions]` | misure proposte dall'agente e accettate dal maker: stessi campi più `reason`, il motivo |
+| `[missing]` | misure necessarie ancora da chiedere: `nome = "che cosa serve sapere"`, senza valore |
+| `[measures]` | misure fornite dal maker: `nome = { value = …, tolerance = … }`, con la tolleranza come scarto ammesso (±); `tolerance_reason`, il motivo, solo se la tolleranza è proposta dall'agente e accettata |
+| `[assumptions]` | misure proposte dall'agente e accettate dal maker: `value`, `tolerance` e `reason`, il motivo |
+| `[printing]` | `constraints`, elenco dei vincoli di stampa, oppure `no_constraints = true` se il maker dichiara di non averne |
+| `[[criteria]]` | un criterio di verifica: `check`, che cosa si misura sul modello, e `measure`, il nome della misura o assunzione da cui prende valore atteso e tolleranza |
+| `[confirmation]` | conferma del maker: `date` e `fingerprint`; la scrive solo `agent-3d confirm-specs` |
 
-Un progetto nuovo non contiene misure: gli esempi sono solo nei commenti. La rappresentazione di vincoli, criteri di verifica e conferma del maker è definita da `US-003`.
+Un progetto nuovo non contiene misure: gli esempi sono solo nei commenti.
+
+- **Nomi delle misure:** minuscole senza accenti, cifre e `_`, iniziando con una lettera, perché diventano parametri usati nelle espressioni di SolidCraft. Un nome compare in una sola sezione tra `missing`, `measures` e `assumptions`.
+- **Valori:** `value` e `tolerance` sono numeri maggiori di zero.
+- **Complete:** nessuna voce in `[missing]`, `description` compilata, almeno una misura o assunzione, vincoli di stampa dichiarati (anche come assenti), almeno un criterio, nessuna voce malformata o chiave sconosciuta.
+- **Confermate:** complete e con `fingerprint` uguale all'impronta attuale, uno SHA-256 del contenuto senza `[confirmation]`. Commenti e impaginazione non contano; ogni altra modifica fa decadere la conferma.
+
+`uv run agent-3d check-specs <nome>` esce con 0 solo se le specifiche sono confermate, altrimenti con 1 e il motivo: incomplete, con l'elenco di ciò che manca, non confermate o cambiate dopo la conferma. `uv run agent-3d confirm-specs <nome>` rifiuta specifiche incomplete e non modifica altro nel file.
