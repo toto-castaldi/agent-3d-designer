@@ -5,7 +5,7 @@
   "epic": "EPIC-002",
   "type": "Spike",
   "priority": "P0",
-  "status": "In Progress",
+  "status": "Done",
   "branch": "spike/SPIKE-001-solidcraft-comandato-da-agente",
   "dependencies": [
     "TEC-001"
@@ -23,5 +23,7 @@
     "Il report dice se gli export STL, 3MF e STEP sono riproducibili dallo stesso sorgente e in quali unità.",
     "Il report dice come limitare l'accesso ai file alla cartella del progetto.",
     "Un pezzo parametrico di prova è creato, misurato, modificato ed esportato dall'agente; il report conclude se adottare SolidCraft o valutare un'alternativa."
-  ]
+  ],
+  "outcome": "Adottato SolidCraft 0.73.0 (ADR-001). Report con risposta a tutti i criteri: Claude Code e pi, via MCP headless, hanno creato, misurato, modificato ed esportato la stessa staffa parametrica con volumi uguali al calcolo analitico; export identici a parità di nome; scritture fuori cartella rifiutate. Limiti: il confinamento vale solo per il server MCP e un export riuscito non garantisce un pezzo corretto. Gate Python non ancora disponibile (TEC-002): eseguito solo backlog check.",
+  "closed_at": "2026-12-26"
 }
