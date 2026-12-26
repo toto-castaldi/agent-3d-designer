@@ -5,7 +5,7 @@
   "epic": "EPIC-004",
   "type": "User Story",
   "priority": "P1",
-  "status": "In Progress",
+  "status": "Done",
   "branch": "us/US-005-verificare-modello-specifiche",
   "dependencies": [
     "US-004"
@@ -25,5 +25,8 @@
     "Un controllo non eseguibile è riportato come non eseguito e impedisce l'esito positivo.",
     "Una modifica al sorgente o alle specifiche invalida la verifica precedente.",
     "Un test di integrazione copre un modello corretto e uno errato con SolidCraft reale."
-  ]
+  ],
+  "outcome": "Comandi agent-3d verify e review-renders e skill verify-part. L'agente associa ogni criterio a un'interrogazione in checks.toml (size, distance, diameter, radius, hole_diameter, min_thickness); verify misura model.sc con SolidCraft, confronta con valore atteso e tolleranza, controlla che i corpi siano chiusi, rigenera i render e scrive verification.toml; review-renders registra esito e motivo dei render. Una misura senza criterio, senza interrogazione o non misurabile è «non eseguito» e blocca la verifica, senza deroghe; il cambio di specifiche o sorgente la invalida. Gate superato (158 test unitari) e 58 test di integrazione superati con SolidCraft 0.73.0 reale: modello corretto, misure fuori tolleranza, superficie aperta, feature in errore, controlli non eseguibili, invalidazione. Passi della skill eseguiti il 2026-12-26 da Claude Code, nella sessione di sviluppo, su una staffa a L già modellata in una copia temporanea: nomi letti dal server MCP, 9 criteri misurati, quattro render guardati, stato «modello verificato». Non provati: la skill con pi, la sua attivazione in una sessione nuova di Claude Code, il dialogo con un maker reale, pezzi con più corpi in SolidCraft reale (solo test unitari). Limiti: le interrogazioni coprono facce piane e cilindriche; la scelta dell'interrogazione giusta resta all'agente ed è scritta nel rapporto.",
+  "changelog": "Added: verifica del modello rispetto alle specifiche, con rapporto di misure, solidità e render",
+  "closed_at": "2026-12-26"
 }
