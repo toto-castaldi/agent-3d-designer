@@ -4,7 +4,7 @@ Un ambiente per gestire i propri progetti 3D con un agente AI. Descrivi il pezzo
 
 ## Stato
 
-In sviluppo verso la v0.1.0: per ora il repository contiene requisiti, design, backlog e la struttura Python di base. Le funzioni descritte qui sotto non sono ancora disponibili.
+In sviluppo verso la v0.1.0: per ora si può creare un progetto 3D; le altre funzioni descritte qui sotto non sono ancora disponibili.
 
 ## Che cosa farà la v0.1.0
 
@@ -37,7 +37,15 @@ uv run pytest -m "not integration"   # test unitari
 uv run pytest -m integration         # test di integrazione
 ```
 
-I comandi d'uso saranno aggiunti insieme alle funzioni.
+## Creare un progetto 3D
+
+Chiedilo all'agente a parole, per esempio «crea un progetto per una staffa da mensola», oppure usa il comando:
+
+```bash
+uv run agent-3d new staffa-mensola
+```
+
+Il comando crea `projects/staffa-mensola/` con le specifiche da compilare (`specs.toml`, in millimetri), le note (`notes.md`) e la cartella degli export. Il nome ammette solo lettere minuscole senza accenti, cifre e trattini.
 
 ## Documentazione
 

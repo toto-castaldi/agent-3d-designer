@@ -5,7 +5,7 @@
   "epic": "EPIC-003",
   "type": "User Story",
   "priority": "P0",
-  "status": "In Progress",
+  "status": "Done",
   "branch": "us/US-001-creare-progetto-3d",
   "dependencies": [
     "TEC-002",
@@ -24,5 +24,12 @@
     "Un nome non valido o già esistente produce un errore chiaro e nessuna modifica ai file.",
     "Le specifiche generate dichiarano i millimetri come unità.",
     "La creazione è richiedibile all'agente in linguaggio naturale, con Claude Code e con pi."
-  ]
+  ],
+  "outcome": "Comando \"agent-3d new <nome>\" (entry point src/agent_3d_designer/cli.py, logica in projects.py) che crea projects/<nome>/ con specs.toml in millimetri, notes.md ed exports/, come documentato in design/data-model; model.sc nasce con la modellazione. Nomi non kebab-case rifiutati con la forma corretta, nomi esistenti rifiutati senza modifiche. Skill condivisa new-project per la richiesta a parole. Verificato con gate, test di integrazione su filesystem reale e prova del comando; la richiesta in linguaggio naturale con Claude Code e pi non è stata provata dal worker ed è un controllo manuale.",
+  "manual_checks": [
+    "Claude Code: nel clone della branch us/US-001-creare-progetto-3d apri una sessione nuova e scrivi \"crea un progetto 3D chiamato prova-claude\" (X = nome dell'agente). Atteso: l'agente usa \"uv run agent-3d new\", nasce projects/prova-claude/ con specs.toml (unit = \"mm\", nessuna misura), notes.md ed exports/. Alla fine elimina projects/prova-claude/.",
+    "pi: nel clone della branch us/US-001-creare-progetto-3d apri una sessione nuova e scrivi \"crea un progetto 3D chiamato prova-pi\" (X = nome dell'agente). Atteso: l'agente usa \"uv run agent-3d new\", nasce projects/prova-pi/ con specs.toml (unit = \"mm\", nessuna misura), notes.md ed exports/. Alla fine elimina projects/prova-pi/."
+  ],
+  "changelog": "Added: creazione di un progetto 3D, a parole con l'agente o con \"uv run agent-3d new <nome>\", con specifiche in millimetri",
+  "closed_at": "2026-12-26"
 }
