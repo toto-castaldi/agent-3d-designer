@@ -1,9 +1,13 @@
-# Local agent state and credentials (project pi extensions are tracked)
+# Local agent state and credentials (project pi extensions and MCP servers are tracked)
 .pi/*
 !.pi/extensions/
+!.pi/mcp.json
 .claude/settings.local.json
 # Type declarations Claude Code writes beside the plugins it loads
 .agents/skills/*/.claude-plugin/types/
+
+# Active 3D project, chosen with "agent-3d use"
+/.active-project
 
 # Local configuration and secrets
 .env
@@ -39,3 +43,7 @@ projects/**/*.stl
 projects/**/*.3mf
 projects/**/*.step
 projects/**/*.stp
+
+# SolidCraft backup and lock files
+*.sc.bak
+.~*.lock

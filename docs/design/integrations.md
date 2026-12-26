@@ -2,14 +2,25 @@
 
 ## SolidCraft
 
-Unica integrazione della v0.1.0. La versione supportata è la 0.73.0, installata nella home dagli archivi della release; la procedura è nel report `docs/spikes/SPIKE-001-solidcraft-comandato-da-agente.md`, la scelta in `docs/adr/ADR-001-solidcraft-come-cad.md`.
+Unica integrazione della v0.1.0. La versione supportata è la 0.73.0, installata nella home dagli archivi della release; la procedura è in `README.md`, la scelta in `docs/adr/ADR-001-solidcraft-come-cad.md`. Nel codice è dichiarata solo in `SUPPORTED_VERSION` di `src/agent_3d_designer/solidcraft.py`, l'unico adattatore.
 
 | Chi | Come | Limite ai file |
 | --- | --- | --- |
 | Claude Code e pi | server MCP su stdio: `solidcraft-cli mcp --headless --allow-path <progetto> --require-allow-path` | applicato dal server |
 | Script Python | CLI: `run`, `eval`, `exec`, `snapshot` | nessuno nella CLI: lo applica l'adattatore |
 
-La configurazione versionata per i due agenti è definita da `TEC-003`. L'applicazione con finestra è facoltativa e serve al maker per vedere il modello.
+### Avvio dagli agenti
+
+`.mcp.json` (Claude Code) e `.pi/mcp.json` (pi) definiscono lo stesso server `solidcraft`, che esegue `uv run --quiet agent-3d mcp`. Questo avviatore:
+
+1. legge il progetto attivo da `.active-project`, scritto da `agent-3d use <nome>`;
+2. controlla che la cartella esista in `projects/` e non sia un collegamento simbolico;
+3. controlla che la versione di SolidCraft sia quella supportata (`agent-3d check-cad` fa lo stesso controllo da solo);
+4. si sostituisce con il server MCP, limitato a quella cartella.
+
+Se un passo fallisce il server non parte e il motivo è su standard error. Il server parte dalla radice del repository, quindi i percorsi sono relativi a essa: `projects/<nome>/…`. Il progetto è fissato all'avvio: per cambiarlo si esegue `use` e si riconnette il server MCP.
+
+L'applicazione con finestra è facoltativa e serve al maker per vedere il modello.
 
 - **Sorgente:** `.sc` è un archivio ZIP; `solidcraft-cli textconv` lo mostra come testo in `git diff`.
 - **Misure e controlli:** `eval` dà volume, ingombro e `closed`; `inspect.holes`, `inspect.thickness` e `inspect.overhang.report` danno fori, spessori e sbalzi.
