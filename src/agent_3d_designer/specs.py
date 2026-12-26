@@ -116,6 +116,17 @@ def check_project(project: Path) -> date:
     return check(parse(_read(project / SPECS_FILE)))
 
 
+def confirmed_measures(project: Path) -> dict[str, float]:
+    """Return the value of every measure and assumption, or fail if they are not confirmed."""
+    specs = parse(_read(project / SPECS_FILE))
+    check(specs)
+    return {
+        name: float(entry["value"])
+        for table in ("measures", "assumptions")
+        for name, entry in specs.get(table, {}).items()
+    }
+
+
 def confirm_project(project: Path, today: date) -> None:
     """Write the maker's confirmation in the specs of a project folder."""
     path = project / SPECS_FILE
