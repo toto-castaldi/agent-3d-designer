@@ -8,6 +8,7 @@ from pathlib import Path
 
 from agent_3d_designer import (
     active_project,
+    exports,
     model,
     projects,
     solidcraft,
@@ -98,6 +99,16 @@ def _review_renders(args: argparse.Namespace) -> None:
     print("Verifica superata. Decade se cambiano specifiche o modello.")
 
 
+def _export(args: argparse.Namespace) -> None:
+    root = projects.find_repository(Path.cwd())
+    project = active_project.project_folder(root, args.name)
+    exported = exports.export_project(project)
+    print("File esportati dal modello verificato, riletti e confrontati con il modello:")
+    for item in exported:
+        size = " x ".join(f"{value:.6g}" for value in item.size)
+        print(f"- {item.path} ({item.body}: {size} mm, {item.volume:.6g} mm³)")
+
+
 def _print_report(report: verification.Report, project: Path) -> None:
     print(f"Rapporto in {project / verification.VERIFICATION_FILE}:")
     for item in report.checks:
@@ -178,6 +189,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     review.add_argument("--reason", required=True, metavar="motivo", help="che cosa si vede")
     review.set_defaults(run=_review_renders)
+
+    export = commands.add_parser(
+        "export", help="esporta il modello verificato in STL, 3MF e STEP nella cartella exports/"
+    )
+    export.add_argument("name", metavar="nome", help="nome della cartella in projects/")
+    export.set_defaults(run=_export)
 
     check_cad = commands.add_parser("check-cad", help="controlla la versione di SolidCraft")
     check_cad.set_defaults(run=_check_cad)

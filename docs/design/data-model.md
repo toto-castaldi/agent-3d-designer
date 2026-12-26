@@ -123,6 +123,15 @@ query = "distance faces=['F1:-z', 'F1:+z']"
 - **`fingerprints`:** ciò che è stato esaminato. `specs` è la stessa impronta della conferma, quindi commenti e impaginazione non contano; `source` è lo SHA-256 dei byte di `model.sc`.
 - **Valida:** entrambe le impronte sono uguali a quelle attuali. Un file senza queste chiavi o non leggibile equivale a nessuna verifica; le altre chiavi sono ignorate nel calcolo dello stato.
 
+## Export (`exports/`)
+
+`uv run agent-3d export <nome>` richiede lo stato «modello verificato»; altrimenti rifiuta con lo stato e il motivo, senza toccare i file, e segnala se in `exports/` ne restano di un export precedente.
+
+- **File:** `<nome>.stl`, `<nome>.3mf` e `<nome>.step`. Se i corpi sono più di uno, ogni corpo ha i suoi: `<nome>-<corpo>.<estensione>`, con il nome del corpo ridotto a kebab-case (`Body1` diventa `body1`). Due corpi che darebbero lo stesso file, o un nome senza lettere né cifre, sono un errore.
+- **Confronto:** ogni file è riletto con SolidCraft e confrontato con il suo corpo nel modello. L'ingombro può differire al massimo di 0,01 mm per asse, il volume dello 0,1%; il contenuto deve essere chiuso. Le stesse tolleranze valgono tra due export rigenerati.
+- **Triangoli di STL e 3MF:** la distanza massima dalla superficie è 0,001 × volume / area del corpo, tra 0,001 mm, il minimo di SolidCraft, e 0,005 mm. Così la perdita di volume resta entro la tolleranza, tranne in corpi curvi molto sottili (circa sotto 3 mm), che il confronto può rifiutare.
+- **Pubblicazione:** i file del progetto già presenti sono eliminati prima di iniziare, quelli con altri nomi restano. I nuovi sono scritti in una cartella temporanea dentro `exports/` e spostati solo se tutti superano il confronto e la verifica è ancora valida: dopo un errore non resta alcun export.
+
 ## Stato del progetto
 
 Lo stato non è salvato: si ricava dai file a ogni lettura. Vale la prima riga che corrisponde, cioè il passo più arretrato:

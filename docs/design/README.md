@@ -24,5 +24,4 @@ Add a topic by copying `_TEMPLATE.md` to `<topic>.md` (lowercase kebab-case); sp
 Decisions still to be closed and the backlog items that will close them:
 
 - Controlli da applicare e formato del rapporto di verifica — `US-005`
-- Tolleranza di confronto degli export rigenerati — `US-006`
 - Separazione tra strumenti aggiornabili e progetti propri nelle copie — `US-007`

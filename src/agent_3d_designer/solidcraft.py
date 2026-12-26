@@ -16,6 +16,8 @@ SUPPORTED_VERSION = "0.73.0"
 EXECUTABLE = "solidcraft-cli"
 VERSION_TIMEOUT_SECONDS = 30
 COMMAND_TIMEOUT_SECONDS = 300
+# The finest mesh that the CLI accepts to write.
+MIN_CHORD_MM = 0.001
 
 type Vector = tuple[float, float, float]
 
@@ -45,6 +47,9 @@ class Body:
     closed: bool
     minimum: Vector
     maximum: Vector
+    # In mm³ and mm²; SolidCraft gives no volume for an open body.
+    volume: float | None = None
+    area: float | None = None
 
 
 @dataclass(frozen=True)
@@ -72,7 +77,7 @@ class Hole:
 
 
 class Geometry:
-    """The measurements of a saved source model, all taken by SolidCraft."""
+    """The measurements of a saved source model or of an export, all taken by SolidCraft."""
 
     def __init__(self, source: Path) -> None:
         self._source = source
@@ -89,6 +94,8 @@ class Geometry:
                     item["closed"] is True,
                     _vector(item["bbox"]["min"]),
                     _vector(item["bbox"]["max"]),
+                    _optional_float(item.get("volume_mm3")),
+                    _optional_float(item.get("area_mm2")),
                 )
                 for item in reply["bodies"]
             ]
@@ -211,6 +218,19 @@ def count_bodies(source: Path) -> int:
 def render(source: Path, image: Path, view: str) -> None:
     """Draw a view of a source model. SolidCraft also draws broken models: check them before."""
     _run("snapshot", "--in", str(source), "--out", str(image), "--view", view)
+
+
+def export_body(source: Path, body: str, file: Path, chord: float | None) -> None:
+    """Write a body in the format of the extension; `chord`, in millimetres, is for meshes."""
+    params: dict[str, Any] = {"path": str(file), "bodies": [body]}
+    if chord is not None:
+        # Shaping the triangles too would take much longer, for the same accuracy.
+        params |= {"chord": chord, "curved_faces": "chord"}
+    _run_json("exec", "--in", str(source), "file.export", json.dumps(params))
+
+
+def _optional_float(value: Any) -> float | None:
+    return None if value is None else float(value)
 
 
 def _vector(value: Any) -> Vector:

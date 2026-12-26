@@ -5,7 +5,8 @@
   "epic": "EPIC-004",
   "type": "User Story",
   "priority": "P1",
-  "status": "Todo",
+  "status": "Done",
+  "branch": "us/US-006-esportare-stl-3mf-step",
   "dependencies": [
     "US-005"
   ],
@@ -24,5 +25,12 @@
     "Senza una verifica valida e superata l'export è rifiutato e ne viene spiegato il motivo.",
     "Le dimensioni dei file esportati coincidono in millimetri con quelle del modello entro la tolleranza definita.",
     "Gli export sono ignorati da git e si rigenerano da un clone pulito con lo stesso comando."
-  ]
+  ],
+  "outcome": "Comando agent-3d export e skill export-part. Il comando rifiuta, con stato e motivo, un progetto senza verifica valida e superata; altrimenti esporta ogni corpo in STL, 3MF e STEP con il nome del progetto (più quello del corpo, in kebab-case, se i corpi sono più di uno), rilegge ogni file con SolidCraft e ne confronta ingombro (0,01 mm per asse) e volume (0,1%) con il corpo del modello, e pubblica i file solo se tutti corrispondono e la verifica è ancora valida. Gate superato (181 test unitari) e 65 test di integrazione superati con SolidCraft 0.73.0 reale: rifiuti, dimensioni e volume di STL e 3MF ricalcolati anche con un lettore indipendente, unità dichiarate in 3MF e STEP, più corpi, mesh troppo grossolana rifiutata, modello cambiato durante l'export, collegamento simbolico, export ignorati da git e rigenerati da un clone pulito. Passi della skill eseguiti da Claude Code, nella sessione di sviluppo, su una staffa a L in una copia temporanea. Non provati: la skill con pi e la sua attivazione in una sessione nuova di Claude Code. Limite: i corpi curvi molto sottili (circa sotto 3 mm) possono essere rifiutati, perché SolidCraft non scrive mesh più fini di 0,001 mm.",
+  "manual_checks": [
+    "Aprire nello slicer staffa.stl e staffa.3mf da tmp/US-006/copy/projects/staffa/exports/ nel clone US-006: si vede una staffa a L con due fori sulla base, di 60 x 30 x 40 mm, senza errori o richieste di riparazione della mesh"
+  ],
+  "manual_check_result": "L'utente ha aperto staffa.stl e staffa.3mf in Bambu Studio: controllo superato, misure corrette. All'apertura del 3MF compare l'avviso «The 3mf file has invalid config, load geometry data only», accettato dall'utente e spiegato nel README.",
+  "changelog": "Added: export del modello verificato in STL, 3MF e STEP, con confronto delle dimensioni con il modello",
+  "closed_at": "2026-12-27"
 }

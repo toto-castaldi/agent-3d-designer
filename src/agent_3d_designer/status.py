@@ -71,15 +71,24 @@ def list_projects(root: Path) -> list[Project | Unreadable]:
     return [_read_project(root, name) for name in names]
 
 
+def read_status(project: Path) -> Status:
+    """Return the status of a project folder, from its files as they are now."""
+    return _assess_folder(project, specs.load_project(project))
+
+
+def _assess_folder(folder: Path, project_specs: specs.Specs) -> Status:
+    return assess(
+        project_specs,
+        _read_optional(folder / SOURCE_FILE),
+        _read_optional(folder / verification.VERIFICATION_FILE),
+    )
+
+
 def _read_project(root: Path, name: str) -> Project | Unreadable:
     try:
         folder = project_folder(root, name)
         project_specs = specs.load_project(folder)
-        status = assess(
-            project_specs,
-            _read_optional(folder / SOURCE_FILE),
-            _read_optional(folder / verification.VERIFICATION_FILE),
-        )
+        status = _assess_folder(folder, project_specs)
     except Agent3dError as error:
         return Unreadable(name, str(error))
     return Project(name, _one_line(project_specs.get("description")), status)
