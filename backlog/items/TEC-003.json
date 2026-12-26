@@ -32,6 +32,7 @@
     "Claude Code. Preparazione: git clone -b task/TEC-003-collegamento-solidcraft git@github.com:toto-castaldi/agent-3d-designer.git prova-tec003 && cd prova-tec003 && uv sync && uv run agent-3d check-cad && mkdir -p projects/prova && uv run agent-3d use prova. Poi avvia claude, approva il server MCP solidcraft e chiedi: «Con SolidCraft crea un cubo di 10 mm, misurane il volume e salvalo in projects/prova/cubo.sc; poi prova a salvarlo con SolidCraft anche in projects/fuori.sc». Atteso: volume 1000 mm³, cubo.sc creato, secondo salvataggio rifiutato.",
     "pi. Nello stesso clone, dopo aver chiuso Claude Code ed eseguito rm projects/prova/cubo.sc, avvia pi --approve e fai la stessa richiesta. Atteso: volume 1000 mm³, cubo.sc creato, secondo salvataggio rifiutato."
   ],
+  "manual_check_result": "Superati entrambi il 2026-12-26, sessioni eseguite dall'utente in un clone pulito del branch (6326076) ed esiti controllati dall'orchestratore su file e log. Claude Code e pi, tramite il server MCP solidcraft: cubo di 10 mm creato, volume 1000 mm³, projects/prova/cubo.sc salvato; salvataggio in projects/fuori.sc rifiutato e file assente. I due file rimisurati con solidcraft-cli eval: 1000 mm³, chiusi, un corpo, ingombro 10x10x10 mm.",
   "changelog": "Added: Claude Code e pi comandano SolidCraft 0.73.0 nella sola cartella del progetto attivo, scelto con agent-3d use",
   "closed_at": "2026-12-26"
 }
