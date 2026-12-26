@@ -118,6 +118,8 @@ uv run agent-3d export staffa-mensola
 
 Crea in `projects/staffa-mensola/exports/` i file `staffa-mensola.stl`, `.3mf` e `.step`, in millimetri; se il modello ha più corpi, un file per corpo in ogni formato (`staffa-mensola-base.stl`). Serve una verifica valida e superata: altrimenti il comando rifiuta e dice il motivo. Prima di pubblicarli, rilegge i file e li confronta con il modello.
 
+Aprendo il 3MF, Bambu Studio può mostrare l'avviso «The 3mf file has invalid config, load geometry data only»: il file contiene solo la geometria, senza impostazioni di stampa, e basta premere OK.
+
 Gli export non sono in git: in un clone pulito si rigenerano con lo stesso comando.
 
 ## Uso con un agente
