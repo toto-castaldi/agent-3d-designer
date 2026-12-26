@@ -6,7 +6,7 @@ from collections.abc import Sequence
 from datetime import date
 from pathlib import Path
 
-from agent_3d_designer import active_project, projects, solidcraft, specs, status
+from agent_3d_designer import active_project, model, projects, solidcraft, specs, status
 from agent_3d_designer.errors import Agent3dError
 
 
@@ -52,6 +52,22 @@ def _confirm_specs(args: argparse.Namespace) -> None:
     print(f"Conferma registrata nelle specifiche di {args.name}. Decade se cambiano.")
 
 
+def _check_model(args: argparse.Namespace) -> None:
+    root = projects.find_repository(Path.cwd())
+    project = active_project.project_folder(root, args.name)
+    measures = model.check_project(project)
+    print(f"Parametri di {project / projects.SOURCE_FILE} uguali alle specifiche confermate:")
+    for name, value in measures.items():
+        print(f"- {name} = {value:g} mm")
+
+
+def _render(args: argparse.Namespace) -> None:
+    root = projects.find_repository(Path.cwd())
+    print("Render del modello salvato, da aprire:")
+    for image in model.render_project(active_project.project_folder(root, args.name)):
+        print(f"- {image}")
+
+
 def _check_cad(args: argparse.Namespace) -> None:
     print(f"SolidCraft {solidcraft.check_version()}: versione supportata.")
 
@@ -91,6 +107,16 @@ def build_parser() -> argparse.ArgumentParser:
     )
     confirm_specs.add_argument("name", metavar="nome", help="nome della cartella in projects/")
     confirm_specs.set_defaults(run=_confirm_specs)
+
+    check_model = commands.add_parser(
+        "check-model", help="confronta i parametri del modello con le specifiche confermate"
+    )
+    check_model.add_argument("name", metavar="nome", help="nome della cartella in projects/")
+    check_model.set_defaults(run=_check_model)
+
+    render = commands.add_parser("render", help="crea le immagini PNG del modello salvato")
+    render.add_argument("name", metavar="nome", help="nome della cartella in projects/")
+    render.set_defaults(run=_render)
 
     check_cad = commands.add_parser("check-cad", help="controlla la versione di SolidCraft")
     check_cad.set_defaults(run=_check_cad)

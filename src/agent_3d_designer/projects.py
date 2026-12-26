@@ -14,6 +14,7 @@ SPECS_FILE = "specs.toml"
 NOTES_FILE = "notes.md"
 EXPORTS_DIR = "exports"
 SOURCE_FILE = "model.sc"
+RENDERS_DIR = "renders"
 
 _NAME_PATTERN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 

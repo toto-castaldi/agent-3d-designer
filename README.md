@@ -4,7 +4,7 @@ Un ambiente per gestire i propri progetti 3D con un agente AI. Descrivi il pezzo
 
 ## Stato
 
-In sviluppo verso la v0.1.0: per ora si possono creare ed elencare i progetti 3D, raccoglierne e confermarne le specifiche, e gli agenti possono comandare SolidCraft nella sua cartella; le altre funzioni descritte qui sotto non sono ancora disponibili.
+In sviluppo verso la v0.1.0: per ora si possono creare ed elencare i progetti 3D, raccoglierne e confermarne le specifiche e modellarli in SolidCraft con l'agente; le altre funzioni descritte qui sotto non sono ancora disponibili.
 
 ## Che cosa farà la v0.1.0
 
@@ -84,6 +84,17 @@ Descrivi il pezzo all'agente, per esempio «raccogli le specifiche di staffa-men
 ```bash
 uv run agent-3d check-specs staffa-mensola     # che cosa manca, o se sono confermate
 uv run agent-3d confirm-specs staffa-mensola   # registra la tua conferma
+```
+
+## Modellare e correggere
+
+Scegli il progetto attivo e apri l'agente come descritto in [Uso con un agente](#uso-con-un-agente), poi chiedi per esempio «modella staffa-mensola». Servono specifiche confermate: altrimenti l'agente si ferma e lo segnala.
+
+L'agente salva il modello in `projects/staffa-mensola/model.sc` e a ogni iterazione indica le immagini da aprire in `projects/staffa-mensola/renders/`. Correggi a parole, per esempio «fai la staffa larga 90 mm»: l'agente aggiorna le specifiche, ti chiede di confermarle e cambia il parametro del modello.
+
+```bash
+uv run agent-3d check-model staffa-mensola   # differenze tra parametri del modello e specifiche
+uv run agent-3d render staffa-mensola        # rigenera le immagini del modello salvato
 ```
 
 ## Uso con un agente

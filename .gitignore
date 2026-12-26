@@ -44,6 +44,9 @@ projects/**/*.3mf
 projects/**/*.step
 projects/**/*.stp
 
+# Renders: regenerated with "agent-3d render"
+projects/*/renders/
+
 # SolidCraft backup and lock files
 *.sc.bak
 .~*.lock

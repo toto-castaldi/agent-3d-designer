@@ -5,7 +5,8 @@
   "epic": "EPIC-002",
   "type": "User Story",
   "priority": "P1",
-  "status": "Todo",
+  "status": "Done",
+  "branch": "us/US-004-modellare-e-iterare",
   "dependencies": [
     "TEC-003",
     "US-003"
@@ -28,5 +29,8 @@
     "Una correzione di misura aggiorna specifiche e modello agendo sul parametro.",
     "Con specifiche non confermate l'agente si ferma e lo segnala.",
     "Il flusso è provato con Claude Code e con pi."
-  ]
+  ],
+  "outcome": "Skill model-part e comandi agent-3d check-model (parametri di model.sc confrontati con le specifiche confermate) e agent-3d render (quattro PNG in projects/<nome>/renders/, ignorati da git). Gate superato e 50 test di integrazione superati con SolidCraft 0.73.0 reale. Flusso provato il 2026-12-26 con Claude Code 2.1.358 e con pi 1.11.0, una sessione ciascuno in modalità non interattiva su una staffa a L in copie temporanee, con le risposte del maker simulate. Claude Code: riuscito al primo tentativo; si è fermato con specifiche non confermate, dopo la conferma ha creato model.sc con sei parametri uguali alle specifiche e quattro render; alla richiesta di passare da 50 a 60 mm ha aggiornato le specifiche, chiesto la conferma, cambiato solo il parametro larghezza e rifatto i render. pi: stesso esito al primo tentativo. Ricontrollati a parte i due sorgenti finali: un corpo chiuso, 60 x 30 x 40 mm, foro da 5 mm centrato, unica differenza rispetto alla versione precedente l'espressione di larghezza. Non provati: dialogo con un maker reale, uso interattivo (approvazione del server MCP in Claude Code, riconnessione al cambio di progetto), correzioni di forma o con misure nuove, pezzi complessi. check-model non vede i numeri scritti direttamente nelle feature: spetta alla verifica (US-005).",
+  "changelog": "Added: modellazione del pezzo con l'agente dalle specifiche confermate, con render e correzioni a parole",
+  "closed_at": "2026-12-26"
 }

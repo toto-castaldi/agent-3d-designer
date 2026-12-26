@@ -18,6 +18,7 @@ projects/<nome>/
 ├── notes.md     note libere del maker e dell'agente
 ├── exports/     STL, 3MF e STEP rigenerabili; in git resta solo .gitkeep
 ├── model.sc     sorgente SolidCraft, creato dalla modellazione e non da `new`
+├── renders/     immagini PNG del sorgente, create da `render` e ignorate da git
 └── verification.toml  esito della verifica, creato dalla verifica e non da `new`
 ```
 
@@ -47,6 +48,20 @@ Un progetto nuovo non contiene misure: gli esempi sono solo nei commenti.
 - **Confermate:** complete e con `fingerprint` uguale all'impronta attuale, uno SHA-256 del contenuto senza `[confirmation]`. Commenti e impaginazione non contano; ogni altra modifica fa decadere la conferma.
 
 `uv run agent-3d check-specs <nome>` esce con 0 solo se le specifiche sono confermate, altrimenti con 1 e il motivo: incomplete, con l'elenco di ciò che manca, non confermate o cambiate dopo la conferma. `uv run agent-3d confirm-specs <nome>` rifiuta specifiche incomplete e non modifica altro nel file.
+
+## Sorgente (`model.sc`) e render
+
+Ogni misura e ogni assunzione delle specifiche è un parametro utente del sorgente, con lo stesso nome e lo stesso valore, in millimetri.
+
+`uv run agent-3d check-model <nome>` esce con 0 solo se le specifiche sono confermate, il sorgente si ricostruisce con almeno un corpo e non ci sono differenze. Sono differenze:
+
+- una misura senza parametro, o con valore o unità diversi;
+- un parametro che nessuna feature usa, nemmeno attraverso altri parametri;
+- un parametro con unità e valore scritto in chiaro che non è nelle specifiche: sarebbe una misura non concordata. Parametri derivati da altri e conteggi senza unità sono ammessi.
+
+Il comando non vede i numeri scritti direttamente nelle feature e non misura la geometria: lo fa la verifica.
+
+`uv run agent-3d render <nome>` disegna il sorgente salvato in `renders/`: `iso.png`, `front.png`, `top.png` e `right.png`. Le immagini precedenti sono eliminate prima di iniziare, così dopo un errore non restano render di una versione vecchia. Non richiede specifiche confermate.
 
 ## Verifica (`verification.toml`)
 
