@@ -5,7 +5,8 @@
   "epic": "EPIC-003",
   "type": "Task",
   "priority": "P1",
-  "status": "Todo",
+  "status": "Done",
+  "branch": "task/TEC-004-codice-comune-progetti",
   "dependencies": [
     "US-001",
     "TEC-003"
@@ -24,5 +25,8 @@
     "agent-3d new e agent-3d use applicano la stessa regola sui nomi (design/data-model): un nome non valido è rifiutato da entrambi con la proposta della forma corretta, se esiste, e senza modificare file.",
     "Restano rifiutati un progetto attivo inesistente e uno che è un collegamento a un'altra cartella; il comportamento per i nomi validi non cambia.",
     "I test unitari e di integrazione esistenti passano, adattati solo dove cambiano nomi interni o la regola sui nomi di use, e un test copre la regola comune per entrambi i comandi."
-  ]
+  ],
+  "outcome": "projects.py è l'unica sede di PROJECTS_DIR, della regola sui nomi (validate_name) e della ricerca del repository (find_repository, che lo riconosce dal nome in pyproject.toml); errors.Agent3dError è l'unica classe di errore, ProjectError è eliminata. use e la lettura del progetto attivo applicano la stessa regola kebab-case di new; un progetto attivo inesistente o che è un collegamento resta rifiutato. Verificato con gate (36 test unitari) e 37 test di integrazione, anche con SolidCraft reale; test_project_name.py copre la regola comune per new e use e l'assenza di modifiche ai file. Oltre ai nomi interni è stata adattata la fixture di test_new_project.py, il cui pyproject.toml era vuoto.",
+  "changelog": "Changed: agent-3d use accetta solo nomi in kebab-case come agent-3d new e propone la forma corretta",
+  "closed_at": "2026-12-26"
 }

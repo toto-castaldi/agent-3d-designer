@@ -1,43 +1,16 @@
 """The active 3D project: the only folder the CAD driven by an agent may write to."""
 
-import tomllib
 from pathlib import Path
 
 from agent_3d_designer.errors import Agent3dError
+from agent_3d_designer.projects import PROJECTS_DIR, validate_name
 
-DISTRIBUTION_NAME = "agent-3d-designer"
-PROJECTS_DIR = "projects"
 ACTIVE_PROJECT_FILE = ".active-project"
-
-
-def find_repository_root(start: Path) -> Path:
-    """Return the closest folder, from `start` upwards, that holds this repository."""
-    for folder in (start, *start.parents):
-        pyproject = folder / "pyproject.toml"
-        if not pyproject.is_file():
-            continue
-        try:
-            data = tomllib.loads(pyproject.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            continue
-        project = data.get("project")
-        if isinstance(project, dict) and project.get("name") == DISTRIBUTION_NAME:
-            return folder
-    raise Agent3dError(f"{start} non è dentro una copia di {DISTRIBUTION_NAME}.")
-
-
-def check_folder_name(name: str) -> str:
-    """Accept only a plain folder name, never a path."""
-    if not name or name in {".", ".."} or any(c in "/\\" or not c.isprintable() for c in name):
-        raise Agent3dError(
-            f"Nome di progetto non valido: {name!r}. Indica solo il nome della cartella."
-        )
-    return name
 
 
 def project_folder(root: Path, name: str) -> Path:
     """Return the real folder of a project, refusing links that leave `projects/`."""
-    check_folder_name(name)
+    validate_name(name)
     projects = (root / PROJECTS_DIR).resolve()
     folder = projects / name
     if not folder.is_dir():
