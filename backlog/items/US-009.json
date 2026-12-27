@@ -1,0 +1,35 @@
+{
+  "id": "US-009",
+  "title": "Misure dell'oggetto da accoppiare e angoli nelle specifiche",
+  "version": "v0.1.0",
+  "epic": "EPIC-002",
+  "type": "User Story",
+  "priority": "P1",
+  "status": "Todo",
+  "dependencies": [
+    "US-003",
+    "US-005",
+    "US-008"
+  ],
+  "requirements": [
+    "REQ-DES-001",
+    "REQ-VER-001",
+    "REQ-NFR-003"
+  ],
+  "design_references": [
+    "design/data-model",
+    "design/invariants",
+    "design/test-strategy",
+    "requirements/acceptance"
+  ],
+  "description": "Come maker voglio che le specifiche registrino le misure dell'oggetto da accoppiare e gli angoli del pezzo, per ritrovare ciò che ho misurato e verificare direttamente l'inclinazione. Nel pilota le misure del gioco sono finite nella descrizione e l'inclinazione è stata ricavata dall'altezza totale.",
+  "acceptance_criteria": [
+    "Le specifiche hanno un posto per le misure dell'oggetto da accoppiare, con valore e tolleranza, distinto da misure e assunzioni del pezzo; check-specs segnala quelle incomplete o malformate.",
+    "Una quota del pezzo può indicare la misura dell'oggetto da cui deriva; un riferimento a una misura inesistente è segnalato.",
+    "Le misure dell'oggetto non richiedono criterio né parametro del modello: check-model e verify non le segnalano come mancanti o non eseguite; se cambiano, la conferma decade.",
+    "Le specifiche accettano angoli in gradi con tolleranza; check-model li confronta con i parametri e verify li misura sul modello con SolidCraft reale, con un caso superato e uno non superato.",
+    "Le specifiche esistenti senza oggetto né angoli restano valide e la loro conferma non decade.",
+    "Le skill collect-specs, model-part e verify-part, il design, la documentazione d'uso e la regola sulle unità di AGENTS.md descrivono il nuovo formato; la raccolta è provata con Claude Code e con pi, o la prova mancante è dichiarata.",
+    "Il progetto supporto-puckman registra le misure del gioco e l'inclinazione nei nuovi campi, è riconfermato dal maker, supera la verifica e si esporta."
+  ]
+}
