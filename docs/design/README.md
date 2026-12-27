@@ -18,6 +18,7 @@ Add a topic by copying `_TEMPLATE.md` to `<topic>.md` (lowercase kebab-case); sp
 | Stato di un progetto | Ricavato dai file a ogni lettura, mai salvato (`design/data-model`) | Non può restare indietro rispetto a specifiche e sorgente |
 | Script di supporto | Python 3.12 con uv, un solo comando `agent-3d` con sottocomandi | Coerente con la CLI del backlog, ambiente riproducibile |
 | Agenti | Claude Code e pi, skill condivise in `.agents/skills/` | Una sola versione delle istruzioni |
+| Vetrina | Voci in `showcase/<account>/<progetto>/`, pagina generata e pubblicata da GitHub Actions (`design/showcase`) | `docs/` non finisce online, niente HTML in git, nessun conflitto nelle copie |
 | Export | Non versionati | Si rigenerano dal sorgente; niente file disallineati |
 
 ## Open decisions
@@ -25,4 +26,3 @@ Add a topic by copying `_TEMPLATE.md` to `<topic>.md` (lowercase kebab-case); sp
 Decisions still to be closed and the backlog items that will close them:
 
 - Controlli da applicare e formato del rapporto di verifica — `US-005`
-- Posizione dei file della vetrina, modo di generarla e pubblicarla su GitHub Pages, convivenza con le copie dei maker — `US-010`

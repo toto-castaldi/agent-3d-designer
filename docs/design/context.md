@@ -22,6 +22,10 @@ flowchart LR
 
 Una modifica a specifiche o sorgente riporta il progetto prima della verifica.
 
+## Vetrina
+
+Fuori dal flusso principale, il maker può pubblicare la foto di un pezzo stampato in un sito descrittivo su GitHub Pages (`docs/design/showcase.md`). La vetrina non legge né cambia lo stato dei progetti.
+
 ## Confini
 
 L'agente gestisce dialogo e modellazione. Gli script Python gestiscono ciò che deve essere deterministico: struttura, stato, controlli ed export. Il lavoro termina con i file esportati: slicing e stampa sono esterni.

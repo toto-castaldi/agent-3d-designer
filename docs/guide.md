@@ -108,7 +108,18 @@ Se il comando non stampa nulla, non ce ne sono.
 
   L'esempio sparisce da `projects/` e da `agent-3d list`, e gli aggiornamenti non lo fanno ricomparire. Se restano file generati, come render ed export, elimina la cartella a mano. Non riusare il nome di un esempio nascosto per un tuo progetto. `git sparse-checkout disable` fa ricomparire tutti gli esempi.
 
-## 6. Ricevere gli aggiornamenti
+## 6. Vetrina dei pezzi stampati (facoltativa)
+
+Se la tua copia è su GitHub, puoi pubblicare un sito con foto e descrizione dei pezzi che hai stampato. Il sito è **pubblico**, e GitHub Pages su un repository privato richiede un piano a pagamento. Attivalo una volta sola:
+
+1. nel tuo repository apri **Settings → Pages** e in **Source** scegli **GitHub Actions**;
+2. nella scheda **Actions**, se richiesto, abilita i workflow.
+
+Poi, da `main` senza modifiche in sospeso, chiedi all'agente: «aggiungi mia-piastra alla vetrina con la foto ~/foto/piastra.jpg». L'agente fa commit e push sul tuo `origin`; il sito è su `https://TUO-NOME.github.io/mio-agent-3d/`. Le foto sono ridotte e private dei metadati, posizione compresa.
+
+Il sito mostra solo i progetti in `showcase/<tuo account>/`: le voci del repository originale non vi compaiono, e finché non ne aggiungi una tua non viene pubblicato nulla.
+
+## 7. Ricevere gli aggiornamenti
 
 1. Chiudi l'agente e salva il tuo lavoro con un commit: `git status` non deve elencare modifiche.
 2. Scarica e unisci gli aggiornamenti:
@@ -133,9 +144,9 @@ Le novità sono nel [changelog](../CHANGELOG.md).
 
 ### Perché i tuoi progetti non creano conflitti
 
-Gli aggiornamenti cambiano gli strumenti e gli esempi; i tuoi file stanno solo nelle cartelle dei tuoi progetti. Finché resta così, git unisce le due parti da solo. Quindi:
+Gli aggiornamenti cambiano gli strumenti e gli esempi; i tuoi file stanno solo nelle cartelle dei tuoi progetti e delle tue voci della vetrina. Finché resta così, git unisce le due parti da solo. Quindi:
 
-- lavora solo in `projects/<tuo-progetto>/`, con nomi che iniziano con il tuo prefisso;
+- lavora solo in `projects/<tuo-progetto>/`, con nomi che iniziano con il tuo prefisso, e lascia che sia `showcase-publish` a scrivere in `showcase/`;
 - non modificare gli strumenti (`src/`, `.agents/`, `docs/`, `README.md`, i file di configurazione) né gli esempi.
 
 Se git segnala comunque un conflitto, `git merge --abort` riporta tutto a prima dell'aggiornamento. `git diff --stat upstream/main...HEAD` elenca i file cambiati nella tua copia: quelli fuori dai tuoi progetti sono la causa.

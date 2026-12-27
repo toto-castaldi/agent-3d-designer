@@ -25,7 +25,7 @@ At the start of every session run `python3 .agents/tools/backlog.py status`, the
 
 The scope of the current version is defined in `docs/requirements/README.md`. Do not implement anything listed there as out of scope without first updating requirements and backlog and agreeing the scope change with the user.
 
-- Nessuna interfaccia grafica propria: bastano l'agente e SolidCraft.
+- Nessuna interfaccia grafica propria: bastano l'agente e SolidCraft. La vetrina su GitHub Pages è un sito statico solo descrittivo, non un'interfaccia.
 - Il flusso termina con STL, 3MF e STEP: niente slicing né stampa.
 - Niente disegni 2D con CADCraft, assiemi complessi o simulazioni.
 
@@ -76,7 +76,7 @@ In addition to `docs/PROCESS.md` §6:
 
 ## 8. Process overrides
 
-None.
+- **Vetrina** (deroga a `docs/PROCESS.md` §5.1, §5.2, §5.3 e §7, e a `docs/process/git.md` §1): la skill `update-showcase` aggiorna la vetrina direttamente su `main`, senza item, branch né gate, con un commit `docs(showcase)` e push automatico. Vale solo per i file in `showcase/` scritti da `agent-3d showcase-publish`; codice, aspetto del sito e workflow seguono il processo normale.
 
 ## 9. Security and configuration
 

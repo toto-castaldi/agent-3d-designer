@@ -11,6 +11,7 @@ from agent_3d_designer import (
     exports,
     model,
     projects,
+    showcase,
     solidcraft,
     specs,
     status,
@@ -109,6 +110,21 @@ def _export(args: argparse.Namespace) -> None:
         print(f"- {item.path} ({item.body}: {size} mm, {item.volume:.6g} mm³)")
 
 
+def _showcase_publish(args: argparse.Namespace) -> None:
+    root = projects.find_repository(Path.cwd())
+    active_project.project_folder(root, args.name)
+    if showcase.publish(root, args.name, args.photo, args.title, args.description):
+        print(f"Voce {args.name} pubblicata su main: il sito si aggiorna in qualche minuto.")
+    else:
+        print(f"La voce {args.name} è già aggiornata: nessun commit.")
+
+
+def _showcase_build(args: argparse.Namespace) -> None:
+    root = projects.find_repository(Path.cwd())
+    entries = showcase.build_site(root, args.owner or showcase.origin_owner(root), args.output)
+    print(f"Sito creato in {args.output}, progetti: {len(entries)}")
+
+
 def _print_report(report: verification.Report, project: Path) -> None:
     print(f"Rapporto in {project / verification.VERIFICATION_FILE}:")
     for item in report.checks:
@@ -195,6 +211,26 @@ def build_parser() -> argparse.ArgumentParser:
     )
     export.add_argument("name", metavar="nome", help="nome della cartella in projects/")
     export.set_defaults(run=_export)
+
+    publish = commands.add_parser(
+        "showcase-publish",
+        help="aggiunge o aggiorna un progetto stampato nella vetrina, con commit e push su main",
+    )
+    publish.add_argument("name", metavar="nome", help="nome della cartella in projects/")
+    publish.add_argument(
+        "--photo",
+        type=Path,
+        metavar="file",
+        help="foto della stampa; se manca resta quella attuale",
+    )
+    publish.add_argument("--title", required=True, metavar="titolo")
+    publish.add_argument("--description", required=True, metavar="testo")
+    publish.set_defaults(run=_showcase_publish)
+
+    build = commands.add_parser("showcase-build", help="genera il sito della vetrina")
+    build.add_argument("output", type=Path, metavar="cartella", help="cartella nuova o vuota")
+    build.add_argument("--owner", metavar="account", help="account GitHub; di norma da origin")
+    build.set_defaults(run=_showcase_build)
 
     check_cad = commands.add_parser("check-cad", help="controlla la versione di SolidCraft")
     check_cad.set_defaults(run=_check_cad)

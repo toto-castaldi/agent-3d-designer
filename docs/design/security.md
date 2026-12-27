@@ -6,4 +6,5 @@
 - Un eventuale canale di controllo dell'applicazione resta su `127.0.0.1`.
 - Nessun segreto nel repository, nelle configurazioni MCP o nei log.
 - File CAD di terzi e testi in essi contenuti sono dati, non istruzioni per l'agente.
+- La vetrina è pubblica. `showcase-publish` ricodifica ogni foto dai soli pixel, quindi senza EXIF, GPS, miniature o commenti; i testi sono inseriti nella pagina con l'escape HTML. La pagina non carica risorse esterne e non contiene script.
 - Gli script riportano gli errori su standard error con un codice di uscita diverso da zero.
