@@ -1,0 +1,173 @@
+# Scritto da agent-3d verify e review-renders: non modificarlo a mano.
+# Misure in mm; angoli, con unit = "deg", in gradi.
+passed = true
+
+[fingerprints]
+specs = "sha256:b0ac5faf4b29c350a0e4a4b15e7b8f3e6e0e291dc56bafe9bda9f08e5a67d19d"
+source = "sha256:230795c8efe842701163deab1eb8695ef077ffe53ffaa564852501015bd3fad3"
+
+[[checks]]
+name = "solido"
+description = "tutti i corpi sono solidi chiusi"
+outcome = "superato"
+reason = "corpi: 1"
+
+[[checks]]
+name = "larghezza"
+description = "ingombro lungo X"
+outcome = "superato"
+expected = 100.0
+tolerance = 0.3
+measured = 100.0
+query = "size axis=x"
+
+[[checks]]
+name = "profondita_base"
+description = "ingombro lungo Y, dal piede del labbro al retro della base"
+outcome = "superato"
+expected = 110.0
+tolerance = 0.3
+measured = 110.0
+query = "size axis=y"
+
+[[checks]]
+name = "altezza_schienale"
+description = "distanza tra il fondo del canale e la faccia superiore dello schienale"
+outcome = "superato"
+expected = 140.0
+tolerance = 0.3
+measured = 140.0
+query = "distance faces=['F5:side:l7', 'F5:side:l5']"
+
+[[checks]]
+name = "inclinazione"
+description = "angolo tra la faccia anteriore dello schienale e la faccia posteriore, verticale, della base"
+outcome = "superato"
+expected = 20.0
+tolerance = 0.5
+measured = 20.0
+query = "angle faces=['F5:side:l6', 'F5:side:l2']"
+unit = "deg"
+
+[[checks]]
+name = "larghezza_canale"
+description = "distanza tra la faccia anteriore dello schienale e la faccia interna del labbro"
+outcome = "superato"
+expected = 36.0
+tolerance = 0.3
+measured = 36.0
+query = "distance faces=['F5:side:l6', 'F5:side:l8']"
+
+[[checks]]
+name = "altezza_labbro"
+description = "distanza tra il fondo del canale e la faccia superiore del labbro"
+outcome = "superato"
+expected = 10.0
+tolerance = 0.3
+measured = 10.0
+query = "distance faces=['F5:side:l7', 'F5:side:l9']"
+
+[[checks]]
+name = "spessore"
+description = "spessore della base"
+outcome = "superato"
+expected = 4.0
+tolerance = 0.3
+measured = 4.0
+query = "distance faces=['F5:side:l1', 'F5:side:l3#[F5:top,F7:top,F9:start]']"
+
+[[checks]]
+name = "spessore"
+description = "spessore dello schienale"
+outcome = "superato"
+expected = 4.0
+tolerance = 0.3
+measured = 4.0
+query = "distance faces=['F5:side:l6', 'F5:side:l4']"
+
+[[checks]]
+name = "spessore"
+description = "spessore del labbro"
+outcome = "superato"
+expected = 4.0
+tolerance = 0.3
+measured = 4.0
+query = "distance faces=['F5:side:l8', 'F5:side:l10']"
+
+[[checks]]
+name = "spessore_nervature"
+description = "spessore della nervatura sinistra"
+outcome = "superato"
+expected = 4.0
+tolerance = 0.3
+measured = 4.0
+query = "distance faces=['F7:start', 'F7:top']"
+
+[[checks]]
+name = "spessore_nervature"
+description = "spessore della nervatura destra"
+outcome = "superato"
+expected = 4.0
+tolerance = 0.3
+measured = 4.0
+query = "distance faces=['F9:start', 'F9:top']"
+
+[[checks]]
+name = "interasse_nervature"
+description = "distanza tra le facce sinistre delle due nervature"
+outcome = "superato"
+expected = 70.0
+tolerance = 0.3
+measured = 70.0
+query = "distance faces=['F7:start', 'F9:start']"
+
+[[checks]]
+name = "raggio_angoli"
+description = "raggio dei due angoli superiori dello schienale"
+outcome = "superato"
+expected = 15.0
+tolerance = 0.3
+measured = 15.0
+query = "radius faces=['F13:blend(F5:bottom|F5:side:l5)', 'F13:blend(F5:side:l5|F5:top)']"
+
+[[checks]]
+name = "raccordo_labbro"
+description = "raggio dei due spigoli superiori del labbro"
+outcome = "superato"
+expected = 1.0
+tolerance = 0.3
+measured = 1.0
+query = "radius faces=['F14:blend(F5:side:l8|F5:side:l9)', 'F14:blend(F5:side:l10|F5:side:l9)']"
+
+[[checks]]
+name = "larghezza_finestra"
+description = "distanza tra i lati verticali della finestra"
+outcome = "superato"
+expected = 50.0
+tolerance = 0.3
+measured = 50.0
+query = "distance faces=['F12:side:l12', 'F12:side:l8']"
+
+[[checks]]
+name = "altezza_finestra"
+description = "distanza tra il bordo inferiore e quello superiore della finestra"
+outcome = "superato"
+expected = 60.0
+tolerance = 0.3
+measured = 60.0
+query = "distance faces=['F12:side:l7', 'F12:side:l10']"
+
+[[checks]]
+name = "quota_finestra"
+description = "distanza tra il fondo del canale e il bordo inferiore della finestra"
+outcome = "superato"
+expected = 45.0
+tolerance = 0.3
+measured = 45.0
+query = "distance faces=['F5:side:l7', 'F12:side:l7']"
+
+[[checks]]
+name = "render"
+description = "il pezzo nei render è quello descritto nelle specifiche"
+outcome = "superato"
+reason = "schienale inclinato all'indietro con angoli superiori arrotondati, canale a fondo dritto con labbro anteriore basso, finestra centrata con lati verticali e sommità a 45 gradi, base piana e due nervature posteriori simmetriche; nessuna parte mancante o staccata"

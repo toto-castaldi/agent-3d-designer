@@ -1,0 +1,103 @@
+# Come si misura sul modello ogni criterio di specs.toml.
+
+[[checks]]
+measure = "larghezza"
+check = "ingombro lungo X"
+query = "size"
+axis = "x"
+
+[[checks]]
+measure = "profondita_base"
+check = "ingombro lungo Y, dal piede del labbro al retro della base"
+query = "size"
+axis = "y"
+
+[[checks]]
+measure = "altezza_schienale"
+check = "distanza tra il fondo del canale e la faccia superiore dello schienale"
+query = "distance"
+faces = ["F5:side:l7", "F5:side:l5"]
+
+[[checks]]
+measure = "inclinazione"
+check = "angolo tra la faccia anteriore dello schienale e la faccia posteriore, verticale, della base"
+query = "angle"
+faces = ["F5:side:l6", "F5:side:l2"]
+
+[[checks]]
+measure = "larghezza_canale"
+check = "distanza tra la faccia anteriore dello schienale e la faccia interna del labbro"
+query = "distance"
+faces = ["F5:side:l6", "F5:side:l8"]
+
+[[checks]]
+measure = "altezza_labbro"
+check = "distanza tra il fondo del canale e la faccia superiore del labbro"
+query = "distance"
+faces = ["F5:side:l7", "F5:side:l9"]
+
+[[checks]]
+measure = "spessore"
+check = "spessore della base"
+query = "distance"
+faces = ["F5:side:l1", "F5:side:l3#[F5:top,F7:top,F9:start]"]
+
+[[checks]]
+measure = "spessore"
+check = "spessore dello schienale"
+query = "distance"
+faces = ["F5:side:l6", "F5:side:l4"]
+
+[[checks]]
+measure = "spessore"
+check = "spessore del labbro"
+query = "distance"
+faces = ["F5:side:l8", "F5:side:l10"]
+
+[[checks]]
+measure = "spessore_nervature"
+check = "spessore della nervatura sinistra"
+query = "distance"
+faces = ["F7:start", "F7:top"]
+
+[[checks]]
+measure = "spessore_nervature"
+check = "spessore della nervatura destra"
+query = "distance"
+faces = ["F9:start", "F9:top"]
+
+[[checks]]
+measure = "interasse_nervature"
+check = "distanza tra le facce sinistre delle due nervature"
+query = "distance"
+faces = ["F7:start", "F9:start"]
+
+[[checks]]
+measure = "raggio_angoli"
+check = "raggio dei due angoli superiori dello schienale"
+query = "radius"
+faces = ["F13:blend(F5:bottom|F5:side:l5)", "F13:blend(F5:side:l5|F5:top)"]
+
+[[checks]]
+measure = "raccordo_labbro"
+check = "raggio dei due spigoli superiori del labbro"
+query = "radius"
+faces = ["F14:blend(F5:side:l8|F5:side:l9)", "F14:blend(F5:side:l10|F5:side:l9)"]
+
+[[checks]]
+measure = "larghezza_finestra"
+check = "distanza tra i lati verticali della finestra"
+query = "distance"
+faces = ["F12:side:l12", "F12:side:l8"]
+
+[[checks]]
+measure = "altezza_finestra"
+check = "distanza tra il bordo inferiore e quello superiore della finestra"
+query = "distance"
+faces = ["F12:side:l7", "F12:side:l10"]
+
+[[checks]]
+measure = "quota_finestra"
+check = "distanza tra il fondo del canale e il bordo inferiore della finestra"
+query = "distance"
+faces = ["F5:side:l7", "F12:side:l7"]

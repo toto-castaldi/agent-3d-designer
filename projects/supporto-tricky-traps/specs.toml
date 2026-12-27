@@ -1,0 +1,125 @@
+# Specifiche del progetto 3D. Lunghezze in millimetri, angoli in gradi.
+
+unit = "mm"
+description = "Supporto per esporre in piedi, inclinato all'indietro, un gioco Tomy Tricky Traps: lato PUSH in basso, lato del timer in alto, retro appoggiato allo schienale. Schienale inclinato con angoli superiori arrotondati e finestra centrata, con lati verticali e poi inclinati a 45 gradi negli ultimi 20, per stamparla senza supporti; canale a fondo dritto con labbro anteriore basso, base piana e due nervature posteriori, come il supporto-puckman. Ripiano della libreria: profondo 600, altezza libera 335."
+
+# Misure necessarie ancora da chiedere al maker: che cosa serve sapere, mai un valore.
+[missing]
+
+# Misure del gioco, fornite dal maker o stimate dalle sue foto e da lui accettate: non si misurano sul modello.
+[object]
+larghezza_gioco = { value = 130.0, tolerance = 0.5 }
+larghezza_bordo_push = { value = 114.57, tolerance = 0.5 }
+# Dal lato del timer, manopola e piedini compresi.
+spessore_massimo = { value = 54.9, tolerance = 0.5 }
+spessore_lato_push = { value = 34.31, tolerance = 0.5 }
+# Dal bordo PUSH all'inizio del tasto.
+distanza_tasto = { value = 14.92, tolerance = 0.5 }
+sporgenza_piedini = { value = 5.88, tolerance = 0.5 }
+# Stima da foto: dal piano del retro alla giunzione dei gusci, lato PUSH.
+distanza_giunzione = { value = 11.5, tolerance = 1.0 }
+# Stima da foto: dal bordo PUSH all'inizio del retro piatto.
+rientro_retro = { value = 15.0, tolerance = 1.0 }
+# Stima da foto: sporgenza del centro del bordo PUSH rispetto agli angoli.
+curvatura_bordo_push = { value = 2.0, tolerance = 0.5 }
+# Stima da foto.
+lunghezza_gioco = { value = 228.0, tolerance = 5.0 }
+
+# Misure del supporto fornite dal maker; tolerance è lo scarto ammesso (±).
+[measures]
+
+# Misure proposte dall'agente e accettate dal maker, con il motivo.
+[assumptions]
+larghezza = { value = 100.0, tolerance = 0.3, from = "larghezza_bordo_push", reason = "il supporto resta nascosto dietro il gioco" }
+profondita_base = { value = 110.0, tolerance = 0.3, reason = "il baricentro stimato del gioco cade ben dentro la base" }
+altezza_schienale = { value = 140.0, tolerance = 0.3, from = "lunghezza_gioco", reason = "lungo l'inclinazione: supera la metà del gioco e resta sotto sportello delle pile e piedini" }
+inclinazione = { value = 20.0, tolerance = 0.5, unit = "deg", reason = "inclinazione dello schienale dalla verticale, come nel supporto-puckman" }
+larghezza_canale = { value = 36.0, tolerance = 0.3, from = "spessore_lato_push", reason = "spessore del gioco, 34.31, più circa 1.7 di agio" }
+altezza_labbro = { value = 10.0, tolerance = 0.3, from = "distanza_tasto", reason = "trattiene il gioco e lascia circa 5 liberi prima del tasto" }
+spessore = { value = 4.0, tolerance = 0.3, reason = "rigidità in PLA, come nel supporto-puckman" }
+spessore_nervature = { value = 4.0, tolerance = 0.3, reason = "evitano che lo schienale fletta" }
+interasse_nervature = { value = 70.0, tolerance = 0.3, reason = "sostegno simmetrico, lascia 8 tra finestra e nervature" }
+raggio_angoli = { value = 15.0, tolerance = 0.3, reason = "come nel supporto-puckman" }
+raccordo_labbro = { value = 1.0, tolerance = 0.3, reason = "spigoli non taglienti dove tocca il gioco" }
+larghezza_finestra = { value = 50.0, tolerance = 0.3, reason = "risparmia materiale" }
+altezza_finestra = { value = 60.0, tolerance = 0.3, reason = "con gli ultimi 20 a 45 gradi lascia un ponte di soli 10 in cima" }
+quota_finestra = { value = 45.0, tolerance = 0.3, reason = "dal fondo del canale: lascia una fascia di 35 in cima" }
+
+[printing]
+constraints = ["materiale PLA", "stampante Bambu Lab P1S, volume 256 x 256 x 256 mm", "ugello 0.4 mm", "senza supporti, stampa in piedi appoggiata sulla base"]
+no_constraints = false
+
+# Criteri di verifica
+
+[[criteria]]
+check = "ingombro lungo X"
+measure = "larghezza"
+
+[[criteria]]
+check = "ingombro lungo Y, dal piede del labbro al retro della base"
+measure = "profondita_base"
+
+[[criteria]]
+check = "distanza tra il fondo del canale e la faccia superiore dello schienale"
+measure = "altezza_schienale"
+
+[[criteria]]
+check = "angolo tra la faccia anteriore dello schienale e la faccia posteriore, verticale, della base"
+measure = "inclinazione"
+
+[[criteria]]
+check = "distanza tra la faccia anteriore dello schienale e la faccia interna del labbro"
+measure = "larghezza_canale"
+
+[[criteria]]
+check = "distanza tra il fondo del canale e la faccia superiore del labbro"
+measure = "altezza_labbro"
+
+[[criteria]]
+check = "spessore della base"
+measure = "spessore"
+
+[[criteria]]
+check = "spessore dello schienale"
+measure = "spessore"
+
+[[criteria]]
+check = "spessore del labbro"
+measure = "spessore"
+
+[[criteria]]
+check = "spessore della nervatura sinistra"
+measure = "spessore_nervature"
+
+[[criteria]]
+check = "spessore della nervatura destra"
+measure = "spessore_nervature"
+
+[[criteria]]
+check = "distanza tra le facce sinistre delle due nervature"
+measure = "interasse_nervature"
+
+[[criteria]]
+check = "raggio dei due angoli superiori dello schienale"
+measure = "raggio_angoli"
+
+[[criteria]]
+check = "raggio dei due spigoli superiori del labbro"
+measure = "raccordo_labbro"
+
+[[criteria]]
+check = "distanza tra i lati verticali della finestra"
+measure = "larghezza_finestra"
+
+[[criteria]]
+check = "distanza tra il bordo inferiore e quello superiore della finestra"
+measure = "altezza_finestra"
+
+[[criteria]]
+check = "distanza tra il fondo del canale e il bordo inferiore della finestra"
+measure = "quota_finestra"
+
+# Scritta da agent-3d confirm-specs: non modificarla a mano.
+[confirmation]
+date = 2026-12-27
+fingerprint = "sha256:b0ac5faf4b29c350a0e4a4b15e7b8f3e6e0e291dc56bafe9bda9f08e5a67d19d"
