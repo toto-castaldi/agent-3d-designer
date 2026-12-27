@@ -34,6 +34,7 @@
   "manual_checks": [
     "Aprire l'export 3MF nel proprio slicer e controllare che le dimensioni siano 120 x 110 x 116,8 mm"
   ],
+  "manual_check_result": "Il maker ha aperto l'export in Bambu Studio e ha confermato le dimensioni",
   "changelog": "Added: progetto di esempio supporto-puckman, un supporto da libreria per un vecchio gioco elettronico",
   "closed_at": "2026-12-27"
 }
