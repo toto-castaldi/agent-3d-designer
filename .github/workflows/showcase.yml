@@ -3,7 +3,7 @@ name: showcase
 
 on:
   push:
-    branches: [main, us/US-010-vetrina-progetti-stampati]
+    branches: [main]
     paths:
       - "showcase/**"
       - "src/agent_3d_designer/showcase.py"
