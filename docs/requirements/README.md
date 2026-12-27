@@ -33,12 +33,13 @@ La v0.1.0 è riuscita se un supporto per un oggetto reale viene progettato, veri
 - Verifica del modello rispetto alle specifiche.
 - Export riproducibile in STL, 3MF e STEP.
 - Uso dell'ambiente da parte di altri maker in una propria copia: un clone pubblicato su un proprio repository, che riceve gli aggiornamenti dall'originale.
+- Vetrina dei progetti stampati: sito statico descrittivo su GitHub Pages, con foto e descrizione.
 
 ### Out of scope for v0.1.0
 
 Do not introduce these without first updating the requirements and the backlog:
 
-- Interfaccia grafica propria, web o desktop.
+- Interfaccia grafica propria, web o desktop, per usare l'ambiente; la vetrina è un sito solo descrittivo.
 - Slicing, G-code e invio alla stampante.
 - Disegni 2D e tavole quotate con CADCraft.
 - Assiemi complessi, cinematica e simulazioni strutturali.

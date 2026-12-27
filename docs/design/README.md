@@ -25,3 +25,4 @@ Add a topic by copying `_TEMPLATE.md` to `<topic>.md` (lowercase kebab-case); sp
 Decisions still to be closed and the backlog items that will close them:
 
 - Controlli da applicare e formato del rapporto di verifica — `US-005`
+- Posizione dei file della vetrina, modo di generarla e pubblicarla su GitHub Pages, convivenza con le copie dei maker — `US-010`

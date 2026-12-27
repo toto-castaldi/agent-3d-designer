@@ -1,0 +1,40 @@
+{
+  "id": "US-010",
+  "title": "Vetrina dei progetti stampati su GitHub Pages",
+  "version": "v0.1.0",
+  "epic": "EPIC-003",
+  "type": "User Story",
+  "priority": "P2",
+  "status": "Todo",
+  "dependencies": [
+    "US-008"
+  ],
+  "requirements": [
+    "REQ-PRJ-004",
+    "REQ-PRJ-003",
+    "REQ-NFR-001",
+    "REQ-NFR-002"
+  ],
+  "design_references": [
+    "design/context",
+    "design/security",
+    "design/configuration",
+    "AGENTS §3",
+    "AGENTS §8",
+    "PROCESS §5.3"
+  ],
+  "description": "Come maker voglio chiedere all'agente di aggiungere un pezzo stampato a un sito vetrina, con foto e descrizione, per mostrare i miei progetti. È una parte solo descrittiva: una volta sviluppata, la skill lavora direttamente su main, senza item né branch. Il primo contenuto è supporto-puckman.",
+  "acceptance_criteria": [
+    "Una skill condivisa in .agents/skills/, a partire dal nome di un progetto e da una fotografia, aggiunge o aggiorna la sua voce nella vetrina con nome, foto e descrizione, senza creare duplicati.",
+    "La skill lavora su main: si ferma se il branch non è main, se l'albero non è pulito o se main ha commit non pubblicati; altrimenti crea un commit con i soli file della vetrina e ne fa il push su origin, senza item né branch.",
+    "L'eccezione al divieto di push automatico su main, limitata ai file della vetrina, è registrata in AGENTS.md §8, e AGENTS.md §3 distingue la vetrina dall'interfaccia grafica esclusa.",
+    "Le foto pubblicate sono ridimensionate per il web, con l'orientamento corretto e senza metadati EXIF, GPS compreso; un test automatico lo prova su un'immagine che li contiene. L'originale non entra in git.",
+    "GitHub Pages è attivo sul repository e l'indirizzo pubblico mostra supporto-puckman con la foto della stampa e la sua descrizione, leggibile da computer e da telefono.",
+    "Il README contiene un link alla pagina della vetrina.",
+    "In una propria copia la vetrina non pubblica nulla sul repository originale e non crea conflitti quando si ricevono gli aggiornamenti; la guida spiega come attivarla.",
+    "La skill è provata con Claude Code e con pi, o la prova mancante è dichiarata."
+  ],
+  "remarks": [
+    "Foto della stampa di supporto-puckman: ~/tmp/PXL_20261227_101034009.jpg sul computer del maker, non versionata. Contiene coordinate GPS, da rimuovere; il maker accetta che resti visibile il proprio riflesso nello schermo del gioco."
+  ]
+}
