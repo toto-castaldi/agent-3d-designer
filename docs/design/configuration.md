@@ -4,6 +4,7 @@
 - Il pacchetto è `src/agent_3d_designer/` (distribuzione `agent-3d-designer`), costruito con hatchling. La versione è scritta solo in `__version__` di `src/agent_3d_designer/__init__.py`.
 - ruff, mypy (`strict` su `src/` e `tests/`) e pytest sono configurati in `pyproject.toml`; ruff esclude `.agents/`, `.claude/` e `.pi/`, che contengono i file del template, e i file Markdown.
 - Esecuzione locale su Linux, senza container; altri sistemi operativi non sono verificati.
+- Pillow è l'unica dipendenza di esecuzione: prepara le foto della vetrina.
 - SolidCraft è un prerequisito esterno: la versione supportata è in `docs/design/integrations.md`; `agent-3d check-cad` la controlla.
 - Un solo comando, `agent-3d`, con un sottocomando per funzione: `src/agent_3d_designer/cli.py` interpreta gli argomenti, la logica sta in moduli separati. Gli errori previsti derivano da `Agent3dError`.
 - Il progetto attivo è il nome scritto in `.active-project`, alla radice del repository, ignorato da git perché vale per la singola copia.
@@ -17,6 +18,6 @@ I comandi del gate sono in `AGENTS.md` §6.
 La procedura per il maker è in `docs/guide.md`.
 
 - `origin` è il repository del maker, `upstream` l'originale; gli aggiornamenti arrivano con `git merge upstream/main`.
-- Strumenti e progetti sono separati per cartella: il maker scrive solo in `projects/<nome>/` dei propri progetti, e i comandi `agent-3d` non modificano altri file versionati. Un nuovo strumento non deve scrivere altrove file versionati, per esempio un indice dei progetti: ogni aggiornamento andrebbe in conflitto.
+- Strumenti e progetti sono separati per cartella: il maker scrive solo in `projects/<nome>/` dei propri progetti e, con `showcase-publish`, in `showcase/<account>/`; i comandi `agent-3d` non modificano altri file versionati. Un nuovo strumento non deve scrivere altrove file versionati, per esempio un indice dei progetti: ogni aggiornamento andrebbe in conflitto.
 - I progetti di esempio stanno in `projects/` come gli altri. Il maker evita nomi uguali con un proprio prefisso.
 - Un esempio si rimuove con `git sparse-checkout`, non con `git rm`: una cancellazione versionata va in conflitto quando l'originale modifica l'esempio. La scelta vale per il singolo clone.

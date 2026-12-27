@@ -2,6 +2,8 @@
 
 Un ambiente per gestire i propri progetti 3D con un agente AI. Descrivi il pezzo a parole: l'agente raccoglie le misure, lo modella in SolidCraft, lo verifica e lo esporta per la stampa 3D.
 
+**[Guarda la vetrina dei pezzi stampati](https://toto-castaldi.github.io/agent-3d-designer/)**
+
 ## Stato
 
 In sviluppo verso la v0.1.0: per ora si possono creare ed elencare i progetti 3D, raccoglierne e confermarne le specifiche, modellarli in SolidCraft con l'agente, verificarli ed esportarli.
@@ -123,6 +125,17 @@ Crea in `projects/staffa-mensola/exports/` i file `staffa-mensola.stl`, `.3mf` e
 Aprendo il 3MF, Bambu Studio può mostrare l'avviso «The 3mf file has invalid config, load geometry data only»: il file contiene solo la geometria, senza impostazioni di stampa, e basta premere OK.
 
 Gli export non sono in git: in un clone pulito si rigenerano con lo stesso comando.
+
+## Vetrina dei pezzi stampati
+
+I pezzi già stampati sono nella [vetrina](https://toto-castaldi.github.io/agent-3d-designer/), con foto e descrizione. Per aggiungerne o correggerne uno chiedi all'agente, da `main` senza modifiche in sospeso: «aggiungi staffa-mensola alla vetrina con la foto ~/foto/staffa.jpg». L'agente usa questi comandi:
+
+```bash
+uv run agent-3d showcase-publish staffa-mensola --photo ~/foto/staffa.jpg --title "Staffa da mensola" --description "…"
+uv run agent-3d showcase-build /tmp/vetrina   # facoltativo: genera il sito in locale
+```
+
+Il primo riduce la foto, ne toglie i metadati, poi fa commit e push su `main`; il sito si aggiorna in qualche minuto. Per attivarla in una propria copia vedi la [guida](docs/guide.md#6-vetrina-dei-pezzi-stampati-facoltativa).
 
 ## Uso con un agente
 

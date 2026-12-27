@@ -7,7 +7,9 @@ name = "agent-3d-designer"
 description = "Script di supporto per gestire progetti 3D con un agente AI"
 readme = "README.md"
 requires-python = "==3.12.*"
-dependencies = []
+dependencies = [
+    "pillow>=11",
+]
 dynamic = ["version"]
 
 [project.scripts]

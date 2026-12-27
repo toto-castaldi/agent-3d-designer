@@ -1,0 +1,102 @@
+import io
+
+import pytest
+from PIL import Image
+
+from agent_3d_designer import showcase
+from agent_3d_designer.errors import Agent3dError
+
+ORIENTATION, GPS, MAKE = 0x0112, 0x8825, 0x010F
+
+
+def phone_photo(size: tuple[int, int] = (400, 200)) -> bytes:
+    """A photo with GPS, camera and comment, to be rotated by 90 degrees clockwise."""
+    image = Image.new("RGB", size, "blue")
+    image.paste("red", (0, 0, size[0] // 2, size[1]))
+    exif = Image.Exif()
+    exif[ORIENTATION] = 6
+    exif[MAKE] = "PhoneMaker"
+    exif.get_ifd(GPS).update({1: "N", 2: (45.0, 32.0, 43.0)})
+    output = io.BytesIO()
+    image.save(output, "JPEG", exif=exif, comment=b"private comment", quality=95)
+    return output.getvalue()
+
+
+def test_photo_loses_every_metadata() -> None:
+    original = phone_photo()
+    with Image.open(io.BytesIO(original)) as before:
+        assert before.getexif().get_ifd(GPS)
+
+    result = showcase.web_photo(original)
+
+    with Image.open(io.BytesIO(result)) as after:
+        assert not after.getexif()
+        assert set(after.info) <= {
+            "jfif",
+            "jfif_version",
+            "jfif_unit",
+            "jfif_density",
+            "progressive",
+            "progression",
+        }
+    for secret in (b"Exif", b"PhoneMaker", b"private comment"):
+        assert secret in original
+        assert secret not in result
+
+
+def test_photo_is_upright() -> None:
+    with Image.open(io.BytesIO(showcase.web_photo(phone_photo()))) as image:
+        assert image.size == (200, 400)
+        top, bottom = image.getpixel((100, 50)), image.getpixel((100, 350))
+    assert isinstance(top, tuple) and isinstance(bottom, tuple)
+    assert top[0] > 200 and bottom[2] > 200
+
+
+def test_photo_is_reduced_but_never_enlarged() -> None:
+    with Image.open(io.BytesIO(showcase.web_photo(phone_photo((3200, 1600))))) as image:
+        assert image.size == (800, 1600)
+
+
+def test_unreadable_photo_is_refused() -> None:
+    with pytest.raises(Agent3dError, match="illeggibile"):
+        showcase.web_photo(b"not an image")
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "git@github.com:Some-Maker/copy.git",
+        "https://github.com/Some-Maker/copy",
+        "ssh://git@github.com/Some-Maker/copy.git",
+    ],
+)
+def test_owner_comes_from_the_github_url(url: str) -> None:
+    assert showcase.owner_from_url(url) == "some-maker"
+
+
+@pytest.mark.parametrize("url", ["git@gitlab.com:maker/copy.git", "/srv/git/copy", ""])
+def test_other_services_are_refused(url: str) -> None:
+    with pytest.raises(Agent3dError, match="GitHub"):
+        showcase.owner_from_url(url)
+
+
+def test_entry_survives_writing_and_reading() -> None:
+    title, description = 'Il "supporto" \\ più bello', "Prima riga.\nSeconda: 20°."
+
+    entry = showcase.parse_entry("pezzo", showcase.format_entry(f" {title} ", description))
+
+    assert entry == showcase.Entry("pezzo", title, description)
+
+
+def test_empty_text_is_refused() -> None:
+    with pytest.raises(Agent3dError, match="vuoti"):
+        showcase.format_entry("Titolo", "  ")
+
+
+def test_page_shows_entries_with_escaped_text() -> None:
+    page = showcase.render_page([showcase.Entry("pezzo", "A & B", "<script>x</script>\n\nDue")])
+
+    assert 'src="pezzo.jpg"' in page
+    assert "<h2>A &amp; B</h2>" in page
+    assert "<script>" not in page
+    assert "<p>Due</p>" in page

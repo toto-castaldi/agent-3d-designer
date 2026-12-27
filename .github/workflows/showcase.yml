@@ -1,0 +1,53 @@
+# Publishes the showcase of the printed projects on GitHub Pages.
+name: showcase
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "showcase/**"
+      - "src/agent_3d_designer/showcase.py"
+      - ".github/workflows/showcase.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      entries: ${{ steps.entries.outputs.found }}
+    steps:
+      - uses: actions/checkout@v7
+      # A copy without entries of its own has nothing to publish, and may not have Pages.
+      - id: entries
+        run: |
+          if [ -d "showcase/${GITHUB_REPOSITORY_OWNER,,}" ]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.entries.outputs.found == 'true'
+        uses: astral-sh/setup-uv@v10.4.2
+      - if: steps.entries.outputs.found == 'true'
+        run: uv run --frozen --no-dev agent-3d showcase-build "$RUNNER_TEMP/site" --owner "$GITHUB_REPOSITORY_OWNER"
+      - if: steps.entries.outputs.found == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.entries == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
