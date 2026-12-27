@@ -61,6 +61,8 @@ class FakeGeometry:
         ({"query": "angle", "faces": ["smusso", "traverso"]}, 1, [20]),
         ({"query": "angle", "faces": ["foro1", "smusso"]}, 1, [70]),
         ({"query": "angle", "faces": ["foro1", "traverso"]}, 1, [90]),
+        ({"query": "angle", "faces": ["foro1", "sopra"]}, 1, [90]),
+        ({"query": "angle", "faces": ["foro1", "fianco"]}, 1, [0]),
         ({"query": "min_thickness", "body": "Perno"}, 2, [10]),
     ],
 )

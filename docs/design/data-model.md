@@ -87,7 +87,7 @@ faces = ["F1:-z", "F1:+z"]
 | --- | --- | --- |
 | `size` | `axis`: `x`, `y` o `z` | ingombro lungo l'asse |
 | `distance` | `faces`: due facce | distanza tra piani paralleli, tra un piano e un asse parallelo o tra due assi paralleli, lungo la normale e senza limitarsi al contorno delle facce |
-| `angle` | `faces`: due facce | angolo in gradi. Tra due facce piane è l'apertura tra le due, da 0 a 180: l'angolo dello spigolo in cui si incontrano, 0 se sono parallele e opposte. Con l'asse di un cilindro va da 0 a 90 |
+| `angle` | `faces`: due facce | angolo in gradi. Tra due facce piane è l'apertura tra le due, da 0 a 180: l'angolo dello spigolo in cui si incontrano, 0 se sono parallele e opposte. Con l'asse di un cilindro va da 0 a 90: 90 se è perpendicolare alla faccia piana, 0 se è parallelo |
 | `diameter`, `radius` | `faces`: una o più facce cilindriche | diametro o raggio |
 | `hole_diameter` | `features`: feature che creano i fori; `count`: numero di fori attesi | diametro dei fori, nel punto più stretto |
 | `min_thickness` | nessuna | spessore minimo di parete, stimato da SolidCraft su punti campione |
