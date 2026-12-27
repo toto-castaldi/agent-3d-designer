@@ -1,0 +1,154 @@
+# Specifiche del progetto 3D. Lunghezze in millimetri, angoli in gradi.
+
+unit = "mm"
+description = "Espositore da libreria per sei cubi tipo Rubik su due file, ricostruito da un progetto precedente (due STL e un 3MF di Bambu Studio). Due corpi distinti. Il gradino è un blocco pieno con tre nicchie aperte davanti e sopra, a misura decrescente da sinistra a destra: si stampa due volte, uno sul ripiano davanti e uno sopra la base dietro. La base è cava e aperta sotto; in cima ha un piano con due bordi lungo il davanti e il dietro, aperto ai lati, che tiene fermo il gradino posteriore. Come nel progetto originale, i pezzi sono modellati interi e si tagliano nello slicer, con spine, perché più lunghi del piano di stampa."
+
+# Misure necessarie ancora da chiedere al maker: che cosa serve sapere, mai un valore.
+[missing]
+
+# Le misure dei cubi non sono nei file originali: le nicchie riprendono quelle del pezzo stampato.
+[object]
+
+# Misure del pezzo, lette dagli STL originali del maker; tolerance è lo scarto ammesso (±).
+[measures]
+lunghezza = { value = 336.0, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri supporti" }
+profondita_gradino = { value = 65.0, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri supporti" }
+altezza_gradino = { value = 100.0, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri supporti" }
+larghezza_nicchia_sinistra = { value = 65.0, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri supporti" }
+profondita_nicchia_sinistra = { value = 55.0, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri supporti" }
+altezza_nicchia_sinistra = { value = 55.0, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri supporti" }
+larghezza_nicchia_centrale = { value = 63.0, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri supporti" }
+profondita_nicchia_centrale = { value = 53.0, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri supporti" }
+altezza_nicchia_centrale = { value = 53.0, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri supporti" }
+larghezza_nicchia_destra = { value = 60.0, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri supporti" }
+profondita_nicchia_destra = { value = 50.0, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri supporti" }
+altezza_nicchia_destra = { value = 50.0, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri supporti" }
+distanza_nicchie = { value = 37.0, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri supporti" }
+profondita_base = { value = 69.0, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri supporti" }
+altezza_base = { value = 100.0, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri supporti" }
+spessore_pareti_base = { value = 2.0, tolerance = 0.1, tolerance_reason = "spessore o bordo sottile: scarto più stretto" }
+spessore_piano_base = { value = 8.0, tolerance = 0.1, tolerance_reason = "spessore o bordo sottile: scarto più stretto" }
+altezza_bordi_base = { value = 7.0, tolerance = 0.1, tolerance_reason = "spessore o bordo sottile: scarto più stretto" }
+spessore_bordi_base = { value = 1.8, tolerance = 0.1, tolerance_reason = "spessore o bordo sottile: scarto più stretto" }
+
+# Misure proposte dall'agente e accettate dal maker, con il motivo.
+[assumptions]
+
+[printing]
+constraints = ["materiale PLA", "stampante Bambu Lab P1S, volume 256 x 256 x 250 mm", "ugello 0.4 mm", "supporti ad albero attivi, come nel 3MF originale", "pezzi lunghi 336 mm: taglio in due nello slicer con spine, come nel 3MF originale"]
+no_constraints = false
+
+# Criteri di verifica
+
+[[criteria]]
+check = "ingombro del gradino lungo X"
+measure = "lunghezza"
+
+[[criteria]]
+check = "ingombro della base lungo X"
+measure = "lunghezza"
+
+[[criteria]]
+check = "ingombro del gradino lungo Y"
+measure = "profondita_gradino"
+
+[[criteria]]
+check = "ingombro del gradino lungo Z"
+measure = "altezza_gradino"
+
+[[criteria]]
+check = "distanza tra i fianchi della nicchia sinistra"
+measure = "larghezza_nicchia_sinistra"
+
+[[criteria]]
+check = "distanza tra il fronte del gradino e il fondo verticale della nicchia sinistra"
+measure = "profondita_nicchia_sinistra"
+
+[[criteria]]
+check = "distanza tra il piano d'appoggio della nicchia sinistra e la faccia superiore del gradino"
+measure = "altezza_nicchia_sinistra"
+
+[[criteria]]
+check = "distanza tra i fianchi della nicchia centrale"
+measure = "larghezza_nicchia_centrale"
+
+[[criteria]]
+check = "distanza tra il fronte del gradino e il fondo verticale della nicchia centrale"
+measure = "profondita_nicchia_centrale"
+
+[[criteria]]
+check = "distanza tra il piano d'appoggio della nicchia centrale e la faccia superiore del gradino"
+measure = "altezza_nicchia_centrale"
+
+[[criteria]]
+check = "distanza tra i fianchi della nicchia destra"
+measure = "larghezza_nicchia_destra"
+
+[[criteria]]
+check = "distanza tra il fronte del gradino e il fondo verticale della nicchia destra"
+measure = "profondita_nicchia_destra"
+
+[[criteria]]
+check = "distanza tra il piano d'appoggio della nicchia destra e la faccia superiore del gradino"
+measure = "altezza_nicchia_destra"
+
+[[criteria]]
+check = "distanza tra il lato sinistro del gradino e la nicchia sinistra"
+measure = "distanza_nicchie"
+
+[[criteria]]
+check = "distanza tra la nicchia sinistra e la nicchia centrale"
+measure = "distanza_nicchie"
+
+[[criteria]]
+check = "distanza tra la nicchia centrale e la nicchia destra"
+measure = "distanza_nicchie"
+
+[[criteria]]
+check = "distanza tra la nicchia destra e il lato destro del gradino"
+measure = "distanza_nicchie"
+
+[[criteria]]
+check = "ingombro della base lungo Y"
+measure = "profondita_base"
+
+[[criteria]]
+check = "ingombro della base lungo Z, bordi compresi"
+measure = "altezza_base"
+
+[[criteria]]
+check = "spessore della parete anteriore della base"
+measure = "spessore_pareti_base"
+
+[[criteria]]
+check = "spessore della parete posteriore della base"
+measure = "spessore_pareti_base"
+
+[[criteria]]
+check = "spessore della parete sinistra della base"
+measure = "spessore_pareti_base"
+
+[[criteria]]
+check = "spessore della parete destra della base"
+measure = "spessore_pareti_base"
+
+[[criteria]]
+check = "spessore del piano della base"
+measure = "spessore_piano_base"
+
+[[criteria]]
+check = "distanza tra il piano della base e la faccia superiore dei bordi"
+measure = "altezza_bordi_base"
+
+[[criteria]]
+check = "spessore del bordo anteriore della base"
+measure = "spessore_bordi_base"
+
+[[criteria]]
+check = "spessore del bordo posteriore della base"
+measure = "spessore_bordi_base"
+
+# Scritta da agent-3d confirm-specs: non modificarla a mano.
+[confirmation]
+date = 2026-12-27
+fingerprint = "sha256:4239331049042230865b5be19e4adb2ee46531c51fb8f562022b84d77b9678f3"

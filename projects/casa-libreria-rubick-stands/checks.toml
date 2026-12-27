@@ -1,0 +1,190 @@
+# Come si misura sul modello ogni criterio di specs.toml.
+
+[[checks]]
+measure = "lunghezza"
+check = "ingombro del gradino lungo X"
+body = "Gradino"
+query = "size"
+axis = "x"
+
+[[checks]]
+measure = "lunghezza"
+check = "ingombro della base lungo X"
+body = "Base"
+query = "size"
+axis = "x"
+
+[[checks]]
+measure = "profondita_gradino"
+check = "ingombro del gradino lungo Y"
+body = "Gradino"
+query = "size"
+axis = "y"
+
+[[checks]]
+measure = "altezza_gradino"
+check = "ingombro del gradino lungo Z"
+body = "Gradino"
+query = "size"
+axis = "z"
+
+[[checks]]
+measure = "larghezza_nicchia_sinistra"
+check = "distanza tra i fianchi della nicchia sinistra"
+body = "Gradino"
+query = "distance"
+faces = ["F2:-x", "F2:+x"]
+
+[[checks]]
+measure = "profondita_nicchia_sinistra"
+check = "distanza tra il fronte del gradino e il fondo verticale della nicchia sinistra"
+body = "Gradino"
+query = "distance"
+faces = ["F1:-y", "F2:+y"]
+
+[[checks]]
+measure = "altezza_nicchia_sinistra"
+check = "distanza tra il piano d'appoggio della nicchia sinistra e la faccia superiore del gradino"
+body = "Gradino"
+query = "distance"
+faces = ["F2:-z", "F1:+z"]
+
+[[checks]]
+measure = "larghezza_nicchia_centrale"
+check = "distanza tra i fianchi della nicchia centrale"
+body = "Gradino"
+query = "distance"
+faces = ["F3:-x", "F3:+x"]
+
+[[checks]]
+measure = "profondita_nicchia_centrale"
+check = "distanza tra il fronte del gradino e il fondo verticale della nicchia centrale"
+body = "Gradino"
+query = "distance"
+faces = ["F1:-y", "F3:+y"]
+
+[[checks]]
+measure = "altezza_nicchia_centrale"
+check = "distanza tra il piano d'appoggio della nicchia centrale e la faccia superiore del gradino"
+body = "Gradino"
+query = "distance"
+faces = ["F3:-z", "F1:+z"]
+
+[[checks]]
+measure = "larghezza_nicchia_destra"
+check = "distanza tra i fianchi della nicchia destra"
+body = "Gradino"
+query = "distance"
+faces = ["F4:-x", "F4:+x"]
+
+[[checks]]
+measure = "profondita_nicchia_destra"
+check = "distanza tra il fronte del gradino e il fondo verticale della nicchia destra"
+body = "Gradino"
+query = "distance"
+faces = ["F1:-y", "F4:+y"]
+
+[[checks]]
+measure = "altezza_nicchia_destra"
+check = "distanza tra il piano d'appoggio della nicchia destra e la faccia superiore del gradino"
+body = "Gradino"
+query = "distance"
+faces = ["F4:-z", "F1:+z"]
+
+[[checks]]
+measure = "distanza_nicchie"
+check = "distanza tra il lato sinistro del gradino e la nicchia sinistra"
+body = "Gradino"
+query = "distance"
+faces = ["F1:-x", "F2:-x"]
+
+[[checks]]
+measure = "distanza_nicchie"
+check = "distanza tra la nicchia sinistra e la nicchia centrale"
+body = "Gradino"
+query = "distance"
+faces = ["F2:+x", "F3:-x"]
+
+[[checks]]
+measure = "distanza_nicchie"
+check = "distanza tra la nicchia centrale e la nicchia destra"
+body = "Gradino"
+query = "distance"
+faces = ["F3:+x", "F4:-x"]
+
+[[checks]]
+measure = "distanza_nicchie"
+check = "distanza tra la nicchia destra e il lato destro del gradino"
+body = "Gradino"
+query = "distance"
+faces = ["F4:+x", "F1:+x"]
+
+[[checks]]
+measure = "profondita_base"
+check = "ingombro della base lungo Y"
+body = "Base"
+query = "size"
+axis = "y"
+
+[[checks]]
+measure = "altezza_base"
+check = "ingombro della base lungo Z, bordi compresi"
+body = "Base"
+query = "size"
+axis = "z"
+
+[[checks]]
+measure = "spessore_pareti_base"
+check = "spessore della parete anteriore della base"
+body = "Base"
+query = "distance"
+faces = ["F5:-y", "F6:-y"]
+
+[[checks]]
+measure = "spessore_pareti_base"
+check = "spessore della parete posteriore della base"
+body = "Base"
+query = "distance"
+faces = ["F6:+y", "F5:+y"]
+
+[[checks]]
+measure = "spessore_pareti_base"
+check = "spessore della parete sinistra della base"
+body = "Base"
+query = "distance"
+faces = ["F5:-x", "F6:-x"]
+
+[[checks]]
+measure = "spessore_pareti_base"
+check = "spessore della parete destra della base"
+body = "Base"
+query = "distance"
+faces = ["F6:+x", "F5:+x"]
+
+[[checks]]
+measure = "spessore_piano_base"
+check = "spessore del piano della base"
+body = "Base"
+query = "distance"
+faces = ["F6:+z", "F7:-z"]
+
+[[checks]]
+measure = "altezza_bordi_base"
+check = "distanza tra il piano della base e la faccia superiore dei bordi"
+body = "Base"
+query = "distance"
+faces = ["F7:-z", "F5:+z#[F5:-y,F7:-y]"]
+
+[[checks]]
+measure = "spessore_bordi_base"
+check = "spessore del bordo anteriore della base"
+body = "Base"
+query = "distance"
+faces = ["F5:-y", "F7:-y"]
+
+[[checks]]
+measure = "spessore_bordi_base"
+check = "spessore del bordo posteriore della base"
+body = "Base"
+query = "distance"
+faces = ["F7:+y", "F5:+y"]

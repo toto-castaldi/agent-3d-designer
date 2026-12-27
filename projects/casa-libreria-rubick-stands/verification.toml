@@ -1,0 +1,262 @@
+# Scritto da agent-3d verify e review-renders: non modificarlo a mano.
+# Misure in mm; angoli, con unit = "deg", in gradi.
+passed = true
+
+[fingerprints]
+specs = "sha256:4239331049042230865b5be19e4adb2ee46531c51fb8f562022b84d77b9678f3"
+source = "sha256:f32d990dbb0bdec00017c24394133637429753f36e5b9fd69084bb4b7e86feec"
+
+[[checks]]
+name = "solido"
+description = "tutti i corpi sono solidi chiusi"
+outcome = "superato"
+reason = "corpi: 2"
+
+[[checks]]
+name = "lunghezza"
+description = "ingombro del gradino lungo X"
+outcome = "superato"
+expected = 336.0
+tolerance = 0.3
+measured = 336.0
+query = "size body=Gradino axis=x"
+
+[[checks]]
+name = "lunghezza"
+description = "ingombro della base lungo X"
+outcome = "superato"
+expected = 336.0
+tolerance = 0.3
+measured = 336.0
+query = "size body=Base axis=x"
+
+[[checks]]
+name = "profondita_gradino"
+description = "ingombro del gradino lungo Y"
+outcome = "superato"
+expected = 65.0
+tolerance = 0.3
+measured = 65.0
+query = "size body=Gradino axis=y"
+
+[[checks]]
+name = "altezza_gradino"
+description = "ingombro del gradino lungo Z"
+outcome = "superato"
+expected = 100.0
+tolerance = 0.3
+measured = 100.0
+query = "size body=Gradino axis=z"
+
+[[checks]]
+name = "larghezza_nicchia_sinistra"
+description = "distanza tra i fianchi della nicchia sinistra"
+outcome = "superato"
+expected = 65.0
+tolerance = 0.3
+measured = 65.0
+query = "distance body=Gradino faces=['F2:-x', 'F2:+x']"
+
+[[checks]]
+name = "profondita_nicchia_sinistra"
+description = "distanza tra il fronte del gradino e il fondo verticale della nicchia sinistra"
+outcome = "superato"
+expected = 55.0
+tolerance = 0.3
+measured = 55.0
+query = "distance body=Gradino faces=['F1:-y', 'F2:+y']"
+
+[[checks]]
+name = "altezza_nicchia_sinistra"
+description = "distanza tra il piano d'appoggio della nicchia sinistra e la faccia superiore del gradino"
+outcome = "superato"
+expected = 55.0
+tolerance = 0.3
+measured = 55.0
+query = "distance body=Gradino faces=['F2:-z', 'F1:+z']"
+
+[[checks]]
+name = "larghezza_nicchia_centrale"
+description = "distanza tra i fianchi della nicchia centrale"
+outcome = "superato"
+expected = 63.0
+tolerance = 0.3
+measured = 63.0
+query = "distance body=Gradino faces=['F3:-x', 'F3:+x']"
+
+[[checks]]
+name = "profondita_nicchia_centrale"
+description = "distanza tra il fronte del gradino e il fondo verticale della nicchia centrale"
+outcome = "superato"
+expected = 53.0
+tolerance = 0.3
+measured = 53.0
+query = "distance body=Gradino faces=['F1:-y', 'F3:+y']"
+
+[[checks]]
+name = "altezza_nicchia_centrale"
+description = "distanza tra il piano d'appoggio della nicchia centrale e la faccia superiore del gradino"
+outcome = "superato"
+expected = 53.0
+tolerance = 0.3
+measured = 53.0
+query = "distance body=Gradino faces=['F3:-z', 'F1:+z']"
+
+[[checks]]
+name = "larghezza_nicchia_destra"
+description = "distanza tra i fianchi della nicchia destra"
+outcome = "superato"
+expected = 60.0
+tolerance = 0.3
+measured = 60.0
+query = "distance body=Gradino faces=['F4:-x', 'F4:+x']"
+
+[[checks]]
+name = "profondita_nicchia_destra"
+description = "distanza tra il fronte del gradino e il fondo verticale della nicchia destra"
+outcome = "superato"
+expected = 50.0
+tolerance = 0.3
+measured = 50.0
+query = "distance body=Gradino faces=['F1:-y', 'F4:+y']"
+
+[[checks]]
+name = "altezza_nicchia_destra"
+description = "distanza tra il piano d'appoggio della nicchia destra e la faccia superiore del gradino"
+outcome = "superato"
+expected = 50.0
+tolerance = 0.3
+measured = 50.0
+query = "distance body=Gradino faces=['F4:-z', 'F1:+z']"
+
+[[checks]]
+name = "distanza_nicchie"
+description = "distanza tra il lato sinistro del gradino e la nicchia sinistra"
+outcome = "superato"
+expected = 37.0
+tolerance = 0.3
+measured = 37.0
+query = "distance body=Gradino faces=['F1:-x', 'F2:-x']"
+
+[[checks]]
+name = "distanza_nicchie"
+description = "distanza tra la nicchia sinistra e la nicchia centrale"
+outcome = "superato"
+expected = 37.0
+tolerance = 0.3
+measured = 37.0
+query = "distance body=Gradino faces=['F2:+x', 'F3:-x']"
+
+[[checks]]
+name = "distanza_nicchie"
+description = "distanza tra la nicchia centrale e la nicchia destra"
+outcome = "superato"
+expected = 37.0
+tolerance = 0.3
+measured = 37.0
+query = "distance body=Gradino faces=['F3:+x', 'F4:-x']"
+
+[[checks]]
+name = "distanza_nicchie"
+description = "distanza tra la nicchia destra e il lato destro del gradino"
+outcome = "superato"
+expected = 37.0
+tolerance = 0.3
+measured = 37.0
+query = "distance body=Gradino faces=['F4:+x', 'F1:+x']"
+
+[[checks]]
+name = "profondita_base"
+description = "ingombro della base lungo Y"
+outcome = "superato"
+expected = 69.0
+tolerance = 0.3
+measured = 69.0
+query = "size body=Base axis=y"
+
+[[checks]]
+name = "altezza_base"
+description = "ingombro della base lungo Z, bordi compresi"
+outcome = "superato"
+expected = 100.0
+tolerance = 0.3
+measured = 100.0
+query = "size body=Base axis=z"
+
+[[checks]]
+name = "spessore_pareti_base"
+description = "spessore della parete anteriore della base"
+outcome = "superato"
+expected = 2.0
+tolerance = 0.1
+measured = 2.0
+query = "distance body=Base faces=['F5:-y', 'F6:-y']"
+
+[[checks]]
+name = "spessore_pareti_base"
+description = "spessore della parete posteriore della base"
+outcome = "superato"
+expected = 2.0
+tolerance = 0.1
+measured = 2.0
+query = "distance body=Base faces=['F6:+y', 'F5:+y']"
+
+[[checks]]
+name = "spessore_pareti_base"
+description = "spessore della parete sinistra della base"
+outcome = "superato"
+expected = 2.0
+tolerance = 0.1
+measured = 2.0
+query = "distance body=Base faces=['F5:-x', 'F6:-x']"
+
+[[checks]]
+name = "spessore_pareti_base"
+description = "spessore della parete destra della base"
+outcome = "superato"
+expected = 2.0
+tolerance = 0.1
+measured = 2.0
+query = "distance body=Base faces=['F6:+x', 'F5:+x']"
+
+[[checks]]
+name = "spessore_piano_base"
+description = "spessore del piano della base"
+outcome = "superato"
+expected = 8.0
+tolerance = 0.1
+measured = 8.0
+query = "distance body=Base faces=['F6:+z', 'F7:-z']"
+
+[[checks]]
+name = "altezza_bordi_base"
+description = "distanza tra il piano della base e la faccia superiore dei bordi"
+outcome = "superato"
+expected = 7.0
+tolerance = 0.1
+measured = 7.0
+query = "distance body=Base faces=['F7:-z', 'F5:+z#[F5:-y,F7:-y]']"
+
+[[checks]]
+name = "spessore_bordi_base"
+description = "spessore del bordo anteriore della base"
+outcome = "superato"
+expected = 1.8
+tolerance = 0.1
+measured = 1.8
+query = "distance body=Base faces=['F5:-y', 'F7:-y']"
+
+[[checks]]
+name = "spessore_bordi_base"
+description = "spessore del bordo posteriore della base"
+outcome = "superato"
+expected = 1.8
+tolerance = 0.1
+measured = 1.8
+query = "distance body=Base faces=['F7:+y', 'F5:+y']"
+
+[[checks]]
+name = "render"
+description = "il pezzo nei render è quello descritto nelle specifiche"
+outcome = "superato"
+reason = "Due corpi distinti: gradino con tre nicchie aperte davanti e sopra, decrescenti da sinistra a destra; base con piano e due bordi lungo davanti e dietro, aperta ai lati. La cavità inferiore non si vede nelle quattro viste: è provata dalle misure di pareti e piano"
