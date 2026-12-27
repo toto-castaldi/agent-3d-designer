@@ -110,12 +110,14 @@ Se il comando non stampa nulla, non ce ne sono.
 
 ## 6. Vetrina dei pezzi stampati (facoltativa)
 
-Se la tua copia è su GitHub, puoi pubblicare un sito con foto e descrizione dei pezzi che hai stampato. Il sito è **pubblico**, e GitHub Pages su un repository privato richiede un piano a pagamento. Attivalo una volta sola:
+Se la tua copia è su GitHub, puoi pubblicare un sito con foto, render, modello 3D ruotabile e descrizione dei pezzi che hai stampato. Il sito è **pubblico**, e GitHub Pages su un repository privato richiede un piano a pagamento. Attivalo una volta sola:
 
 1. nel tuo repository apri **Settings → Pages** e in **Source** scegli **GitHub Actions**;
 2. nella scheda **Actions**, se richiesto, abilita i workflow.
 
-Poi, da `main` senza modifiche in sospeso, chiedi all'agente: «aggiungi mia-piastra alla vetrina con la foto ~/foto/piastra.jpg». L'agente fa commit e push sul tuo `origin`; il sito è su `https://TUO-NOME.github.io/mio-agent-3d/`. Le foto sono ridotte e private dei metadati, posizione compresa.
+Poi, da `main` senza modifiche in sospeso, chiedi all'agente: «aggiungi mia-piastra alla vetrina con la foto ~/foto/piastra.jpg». L'agente fa commit e push sul tuo `origin`; il sito è su `https://TUO-NOME.github.io/mio-agent-3d/`. Le foto sono ridotte e private dei metadati, posizione compresa. Render e modello 3D sono ricavati dal progetto, che deve avere la verifica superata: anche la geometria del pezzo diventa pubblica.
+
+Se un aggiornamento dell'ambiente aggiunge contenuti alla vetrina, il workflow può chiedere di ripubblicare le voci già presenti: chiedi all'agente di aggiornarle, le foto restano quelle.
 
 Il sito mostra solo i progetti in `showcase/<tuo account>/`: le voci del repository originale non vi compaiono, e finché non ne aggiungi una tua non viene pubblicato nulla.
 

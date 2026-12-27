@@ -1,21 +1,32 @@
-"""Showcase of the printed projects: web photos, entries, static page and publication on main."""
+"""Showcase of the printed projects: entries, static page and publication on main."""
 
 import html
 import io
 import json
 import re
 import subprocess
+import tempfile
 import tomllib
 from dataclasses import dataclass
+from importlib import resources
 from pathlib import Path
 
 from PIL import Image, ImageCms, ImageOps
 
+from agent_3d_designer import exports, model, solidcraft, status
 from agent_3d_designer.errors import Agent3dError
+from agent_3d_designer.projects import PROJECTS_DIR
 
 SHOWCASE_DIR = "showcase"
 ENTRY_FILE = "entry.toml"
 PHOTO_FILE = "photo.jpg"
+RENDER_FILE = "render.jpg"
+MODEL_FILE = "model.glb"
+# Every entry shows all of them.
+VIEW_FILES = (PHOTO_FILE, RENDER_FILE, MODEL_FILE)
+RENDER_VIEW = "iso"
+# Served by the site itself, so that visitors contact no other service.
+VIEWER_FILES = ("model-viewer.min.js", "model-viewer.LICENSE")
 PHOTO_MAX_SIDE = 1600
 MAIN_BRANCH = "main"
 
@@ -91,11 +102,10 @@ def render_page(entries: list[Entry]) -> str:
             for line in entry.description.splitlines()
             if line.strip()
         )
-        name, title = html.escape(entry.name), html.escape(entry.title)
         articles.append(
-            f'<article id="{name}">'
-            f'<a href="{name}.jpg"><img src="{name}.jpg" alt="Foto: {title}"></a>'
-            f"<div><h2>{title}</h2>{paragraphs}</div></article>"
+            _ARTICLE.format(
+                name=html.escape(entry.name), title=html.escape(entry.title), text=paragraphs
+            )
         )
     content = "\n".join(articles) or "<p>Nessun progetto stampato, per ora.</p>"
     return _PAGE.replace("{{content}}", content)
@@ -111,13 +121,42 @@ def build_site(root: Path, owner: str, output: Path) -> list[Entry]:
             raise Agent3dError(f"{output} non è vuota: indica una cartella nuova.")
         for path in sorted(folder.glob(f"*/{ENTRY_FILE}")):
             entry = parse_entry(path.parent.name, path.read_text(encoding="utf-8"))
-            (output / f"{entry.name}.jpg").write_bytes((path.parent / PHOTO_FILE).read_bytes())
+            missing = [name for name in VIEW_FILES if not (path.parent / name).is_file()]
+            if missing:
+                raise Agent3dError(
+                    f"alla voce {entry.name!r} manca {', '.join(missing)}: "
+                    "ripubblicala con agent-3d showcase-publish."
+                )
+            (output / entry.name).mkdir()
+            for name in VIEW_FILES:
+                (output / entry.name / name).write_bytes((path.parent / name).read_bytes())
             entries.append(entry)
         entries.sort(key=lambda entry: entry.title.casefold())
+        assets = resources.files("agent_3d_designer") / "assets"
+        for name in VIEWER_FILES:
+            (output / name).write_bytes((assets / name).read_bytes())
         (output / "index.html").write_text(render_page(entries), encoding="utf-8")
     except OSError as error:
         raise Agent3dError(f"impossibile creare il sito: {error}.") from error
     return entries
+
+
+def draw_views(project: Path) -> dict[str, bytes]:
+    """Return the web render and the 3D model of a verified project, drawn from its source."""
+    exports.require_verified(status.read_status(project))
+    source = model.find_source(project)
+    solidcraft.check_version()
+    with tempfile.TemporaryDirectory(prefix="agent-3d-") as temporary:
+        image, viewer_model = Path(temporary, "render.png"), Path(temporary, MODEL_FILE)
+        solidcraft.render(source, image, RENDER_VIEW)
+        solidcraft.export_viewer_model(source, viewer_model)
+        try:
+            return {
+                RENDER_FILE: web_photo(image.read_bytes()),
+                MODEL_FILE: viewer_model.read_bytes(),
+            }
+        except OSError as error:
+            raise Agent3dError(f"SolidCraft non ha creato {error.filename}.") from error
 
 
 def publish(root: Path, name: str, photo: Path | None, title: str, description: str) -> bool:
@@ -130,16 +169,18 @@ def publish(root: Path, name: str, photo: Path | None, title: str, description: 
     if photo is None and not (folder / PHOTO_FILE).is_file():
         raise Agent3dError(f"{name} non è ancora nella vetrina: indica la fotografia con --photo.")
     try:
-        image = web_photo(photo.read_bytes()) if photo else None
+        files = {PHOTO_FILE: web_photo(photo.read_bytes())} if photo else {}
     except OSError as error:
         raise Agent3dError(f"impossibile leggere {photo}: {error.strerror}.") from error
+
+    files |= draw_views(root / PROJECTS_DIR / name)
 
     relative = folder.relative_to(root).as_posix()
     try:
         folder.mkdir(parents=True, exist_ok=True)
         (folder / ENTRY_FILE).write_text(content, encoding="utf-8")
-        if image is not None:
-            (folder / PHOTO_FILE).write_bytes(image)
+        for file, data in files.items():
+            (folder / file).write_bytes(data)
         _git(root, "add", "--", relative)
         if not _git(root, "diff", "--cached", "--name-only"):
             return False
@@ -188,6 +229,28 @@ def _git(root: Path, *args: str) -> str:
     return result.stdout.strip()
 
 
+_ARTICLE = """\
+<article id="{name}">
+<div class="carousel" role="group" aria-label="Viste: {title}">
+<div class="track">
+<a href="{name}/photo.jpg"><img src="{name}/photo.jpg" alt="Foto: {title}"></a>
+<model-viewer src="{name}/model.glb" alt="Modello 3D: {title}" camera-controls \
+camera-orbit="35deg 65deg 125%" min-field-of-view="8deg" interaction-prompt="none" \
+touch-action="pan-y" exposure="0.7">
+<p class="hint">Trascina per ruotare, zoom con rotellina o due dita</p></model-viewer>
+<a href="{name}/render.jpg"><img src="{name}/render.jpg" alt="Render 3D: {title}"></a>
+</div>
+<div class="views" hidden>
+<button type="button" data-step="-1" aria-label="Vista precedente">&lsaquo;</button>
+<button type="button" data-view="0">Foto</button>
+<button type="button" data-view="1">Modello 3D</button>
+<button type="button" data-view="2">Render</button>
+<button type="button" data-step="1" aria-label="Vista successiva">&rsaquo;</button>
+</div>
+</div>
+<div><h2>{title}</h2>{text}</div>
+</article>"""
+
 _PAGE = """\
 <!DOCTYPE html>
 <html lang="it">
@@ -196,9 +259,10 @@ _PAGE = """\
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Progetti 3D disegnati con un agente AI e stampati.">
 <title>Pezzi stampati</title>
+<script type="module" src="model-viewer.min.js"></script>
 <style>
 :root { color-scheme: light dark; --paper: #eef0ee; --ink: #1d2422; --soft: #55605c;
-  --line: #b9c1bd; --accent: #c9321f; }
+  --line: #b9c1bd; --accent: #c9321f; --stage: #252c31; }
 @media (prefers-color-scheme: dark) {
   :root { --paper: #171b1a; --ink: #e8ecea; --soft: #a3aeaa; --line: #3b4441; --accent: #ff7a63; }
 }
@@ -212,15 +276,33 @@ h1 { margin: 0; font-size: clamp(2.5rem, 8vw, 4.75rem); line-height: 1;
 header p { max-width: 36rem; margin: 1rem 0 0; color: var(--soft); }
 article { display: grid; gap: 1.5rem; padding: 2rem 0; border-top: 1px solid var(--line); }
 article:last-child { border-bottom: 1px solid var(--line); }
-article img { display: block; width: 100%; max-height: 42rem; object-fit: cover; }
+article > * { min-width: 0; }
+.track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  background: var(--stage); }
+.track > * { flex: 0 0 100%; width: 100%; height: auto; aspect-ratio: 4 / 3;
+  scroll-snap-align: start; scroll-snap-stop: always; }
+.track img { display: block; width: 100%; height: 100%; object-fit: contain; }
+model-viewer { background: var(--stage); cursor: grab; --progress-bar-height: 0; }
+.track > :focus-visible { outline-offset: -3px; }
+.views { display: flex; border-bottom: 1px solid var(--line); }
+.views[hidden] { display: none; }
+.views button { flex: 1 1 auto; min-height: 2.75rem; padding: 0 .5rem; border: 0;
+  border-bottom: 3px solid transparent; background: none; color: var(--soft); font: inherit;
+  cursor: pointer; }
+.views [data-step] { flex: 0 0 2.75rem; font-size: 1.5rem; line-height: 1; }
+.views button:hover { color: var(--ink); }
+.views [aria-current] { border-color: var(--accent); color: var(--ink); }
+.track .hint { position: absolute; inset: 0 0 auto; max-width: none; margin: 0; padding: .5rem;
+  color: #c3ccd1; font-size: .875rem; line-height: 1.3; text-align: center; pointer-events: none; }
 h2 { margin: 0 0 .75rem; font-size: 1.75rem; line-height: 1.2; letter-spacing: -.015em; }
 article p { max-width: 38rem; margin: 0 0 1rem; }
 a { color: var(--accent); }
-a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+a:focus-visible, button:focus-visible, model-viewer:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 3px; }
 footer { padding-top: 1.5rem; padding-bottom: 3rem;
   color: var(--soft); font-size: .9375rem; }
 @media (min-width: 48rem) {
-  article { grid-template-columns: 3fr 2fr; gap: 3rem; padding: 3rem 0; }
+  article { grid-template-columns: 3fr 2fr; gap: 2.5rem; padding: 2.5rem 0; }
 }
 </style>
 </head>
@@ -234,6 +316,35 @@ footer { padding-top: 1.5rem; padding-bottom: 3rem;
 </main>
 <footer>Fatto con
 <a href="https://github.com/toto-castaldi/agent-3d-designer">agent-3d-designer</a>.</footer>
+<script>
+for (const carousel of document.querySelectorAll(".carousel")) {
+  const track = carousel.querySelector(".track");
+  const buttons = [...carousel.querySelectorAll("[data-view]")];
+  const current = () => Math.round(track.scrollLeft / track.clientWidth);
+  const mark = () => {
+    const view = current();
+    buttons.forEach((button, index) => {
+      if (index === view) button.setAttribute("aria-current", "true");
+      else button.removeAttribute("aria-current");
+    });
+  };
+  // At once: with an animation, a second click would start from a view in between.
+  const show = (view) => {
+    track.scrollTo({
+      left: ((view + buttons.length) % buttons.length) * track.clientWidth,
+      behavior: "instant",
+    });
+    mark();
+  };
+  buttons.forEach((button, index) => button.addEventListener("click", () => show(index)));
+  for (const button of carousel.querySelectorAll("[data-step]")) {
+    button.addEventListener("click", () => show(current() + Number(button.dataset.step)));
+  }
+  track.addEventListener("scroll", mark, { passive: true });
+  carousel.querySelector(".views").hidden = false;
+  mark();
+}
+</script>
 </body>
 </html>
 """

@@ -24,7 +24,7 @@ Una modifica a specifiche o sorgente riporta il progetto prima della verifica.
 
 ## Vetrina
 
-Fuori dal flusso principale, il maker può pubblicare la foto di un pezzo stampato in un sito descrittivo su GitHub Pages (`docs/design/showcase.md`). La vetrina non legge né cambia lo stato dei progetti.
+Fuori dal flusso principale, il maker può pubblicare foto, render e modello 3D di un pezzo stampato in un sito descrittivo su GitHub Pages (`docs/design/showcase.md`). La vetrina richiede una verifica superata, ma non cambia lo stato dei progetti.
 
 ## Confini
 

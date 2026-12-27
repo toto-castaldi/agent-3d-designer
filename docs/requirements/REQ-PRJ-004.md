@@ -4,7 +4,7 @@
 
 Il maker deve poter pubblicare su un sito pubblico, ospitato da GitHub Pages del repository, l'elenco dei propri progetti stampati. Il README contiene un link al sito.
 
-Per ogni progetto il sito mostra nome, descrizione e sempre tutte e tre queste viste:
+Per ogni progetto il sito mostra nome, descrizione e sempre tutte e tre queste viste, in un solo riquadro in cui si passa dall'una all'altra:
 
 - la fotografia del pezzo stampato;
 - il render 3D del modello;

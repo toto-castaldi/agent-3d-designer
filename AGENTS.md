@@ -72,7 +72,7 @@ In addition to `docs/PROCESS.md` §6:
 
 - le modifiche al flusso agentico sono provate con Claude Code e con pi, oppure la prova mancante è dichiarata;
 - le modifiche a verifica o export sono provate con SolidCraft reale;
-- nessun export è aggiunto a git.
+- nessun export è aggiunto a git; il modello 3D della vetrina non è un export (`docs/design/showcase.md`).
 
 ## 8. Process overrides
 

@@ -229,6 +229,11 @@ def export_body(source: Path, body: str, file: Path, chord: float | None) -> Non
     _run_json("exec", "--in", str(source), "file.export", json.dumps(params))
 
 
+def export_viewer_model(source: Path, file: Path) -> None:
+    """Write every body in one GLB, light enough for a browser: it is not for printing."""
+    _run_json("exec", "--in", str(source), "file.export", json.dumps({"path": str(file)}))
+
+
 def _optional_float(value: Any) -> float | None:
     return None if value is None else float(value)
 

@@ -28,6 +28,7 @@
     "Il modello 3D pubblicato contiene tutti i corpi e ha l'ingombro del modello sorgente: provato con SolidCraft reale.",
     "Il sito non carica risorse da servizi di terzi.",
     "Le voci supporto-puckman e casa-libreria-rubick-stands hanno render e modello 3D.",
-    "La skill update-showcase descrive il nuovo contenuto ed è provata con Claude Code e con pi, o la prova mancante è dichiarata."
+    "La skill update-showcase descrive il nuovo contenuto ed è provata con Claude Code e con pi, o la prova mancante è dichiarata.",
+    "Foto, modello 3D e render di ogni voce stanno in un solo riquadro a carosello, con pulsanti e frecce per passare dall'uno all'altro."
   ]
 }
