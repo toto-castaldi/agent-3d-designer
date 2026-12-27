@@ -36,6 +36,7 @@
   "manual_checks": [
     "Aprire l'anteprima locale: ricaricando compare un pezzo a caso, il selettore passa all'altro, il carosello passa tra foto, modello 3D e render, e il modello si ruota e si ingrandisce"
   ],
+  "manual_check_result": "Il maker ha risposto «ok, fai il merge» alla richiesta di provare l'anteprima locale (pezzo casuale, selettore, carosello, rotazione e zoom)",
   "changelog": "Added: la vetrina mostra un pezzo alla volta, con foto, render e modello 3D da ruotare e ingrandire nel browser",
   "closed_at": "2026-12-27"
 }
