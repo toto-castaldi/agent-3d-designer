@@ -42,6 +42,7 @@
   "manual_checks": [
     "Aprire https://toto-castaldi.github.io/agent-3d-designer/ da computer e da telefono: si vedono la foto dritta del supporto Puckman e la descrizione, leggibili senza scorrere di lato"
   ],
+  "manual_check_result": "Il maker ha controllato il sito pubblico e ha confermato che va bene",
   "changelog": "Added: vetrina pubblica dei pezzi stampati, con foto e descrizione, aggiornabile chiedendolo all'agente",
   "closed_at": "2026-12-27"
 }
