@@ -5,7 +5,8 @@
   "epic": "EPIC-003",
   "type": "User Story",
   "priority": "P2",
-  "status": "Todo",
+  "status": "In Progress",
+  "branch": "us/US-011-vetrina-modello-3d",
   "dependencies": [
     "US-010"
   ],
