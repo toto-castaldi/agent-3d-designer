@@ -5,7 +5,8 @@
   "epic": "EPIC-004",
   "type": "User Story",
   "priority": "P1",
-  "status": "Todo",
+  "status": "Done",
+  "branch": "us/US-008-supporto-gioco-elettronico",
   "dependencies": [
     "US-002",
     "US-006"
@@ -28,5 +29,12 @@
     "La verifica è superata e gli export STL, 3MF e STEP sono generati.",
     "L'elenco dei progetti lo mostra come verificato.",
     "L'utente conferma che il file esportato si apre nel proprio slicer con le dimensioni attese."
-  ]
+  ],
+  "outcome": "Progetto projects/supporto-puckman: supporto inclinato di circa 20 gradi per un Tomy Electronic Puckman, da misure rilevate dal maker. Modello parametrico realizzato in SolidCraft, con tre correzioni chieste dal maker (angoli e labbro arrotondati, finestra nello schienale). Verifica superata: solidità, 19 misure e render; ha rilevato la finestra a 36 mm invece di 40, corretta nel modello. Export STL, 3MF e STEP generati e confrontati con il modello; l'elenco lo mostra verificato. Il test sulla copia propria ora non dipende dai progetti reali del repository. Limite emerso: le misure dell'oggetto da accoppiare e gli angoli non hanno un campo nelle specifiche; le misure del gioco sono nella descrizione e l'inclinazione deriva dall'altezza totale.",
+  "manual_checks": [
+    "Aprire l'export 3MF nel proprio slicer e controllare che le dimensioni siano 120 x 110 x 116,8 mm"
+  ],
+  "manual_check_result": "Il maker ha aperto l'export in Bambu Studio e ha confermato le dimensioni",
+  "changelog": "Added: progetto di esempio supporto-puckman, un supporto da libreria per un vecchio gioco elettronico",
+  "closed_at": "2026-12-27"
 }

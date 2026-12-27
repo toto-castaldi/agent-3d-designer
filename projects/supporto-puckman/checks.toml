@@ -1,0 +1,115 @@
+# Come si misura sul modello ogni criterio di specs.toml.
+
+[[checks]]
+measure = "larghezza"
+check = "ingombro lungo X"
+query = "size"
+axis = "x"
+
+[[checks]]
+measure = "profondita_base"
+check = "ingombro lungo Y, dal piede del labbro al retro della base"
+query = "size"
+axis = "y"
+
+[[checks]]
+measure = "altezza_schienale"
+check = "distanza tra il tratto piano della culla e la faccia superiore dello schienale"
+query = "distance"
+faces = ["F5:side:l1", "F2:side:l5"]
+
+[[checks]]
+measure = "altezza_totale"
+check = "ingombro lungo Z"
+query = "size"
+axis = "z"
+
+[[checks]]
+measure = "raggio_culla"
+check = "raggio delle superfici curve della culla"
+query = "radius"
+faces = ["F3:side#[F5:bottom]", "F3:side#[F5:top]"]
+
+[[checks]]
+measure = "larghezza_culla"
+check = "distanza tra la faccia anteriore dello schienale e la faccia interna del labbro"
+query = "distance"
+faces = ["F2:side:l6", "F3:top"]
+
+[[checks]]
+measure = "altezza_labbro"
+check = "distanza tra il tratto piano della culla e la faccia superiore del labbro"
+query = "distance"
+faces = ["F5:side:l1", "F2:side:l7"]
+
+[[checks]]
+measure = "piano_culla"
+check = "larghezza del tratto piano sul fondo della culla"
+query = "distance"
+faces = ["F5:bottom", "F5:top"]
+
+[[checks]]
+measure = "spessore"
+check = "spessore della base"
+query = "distance"
+faces = ["F2:side:l1", "F2:side:l3#[F2:top,F7:bottom]"]
+
+[[checks]]
+measure = "spessore"
+check = "spessore dello schienale"
+query = "distance"
+faces = ["F2:side:l6", "F2:side:l4#[F2:top,F7:bottom]"]
+
+[[checks]]
+measure = "spessore"
+check = "spessore del labbro"
+query = "distance"
+faces = ["F2:side:l8", "F3:top"]
+
+[[checks]]
+measure = "spessore_nervature"
+check = "spessore della nervatura sinistra"
+query = "distance"
+faces = ["F7:bottom#1", "F7:bottom#2"]
+
+[[checks]]
+measure = "spessore_nervature"
+check = "spessore della nervatura destra"
+query = "distance"
+faces = ["F9:top#1", "F9:top#2"]
+
+[[checks]]
+measure = "interasse_nervature"
+check = "distanza tra le facce sinistre delle due nervature"
+query = "distance"
+faces = ["F7:bottom#1", "F9:top#1"]
+
+[[checks]]
+measure = "raggio_angoli"
+check = "raggio dei due angoli superiori dello schienale"
+query = "radius"
+faces = ["F18:blend(F2:bottom|F2:side:l5)", "F18:blend(F2:side:l5|F2:top)"]
+
+[[checks]]
+measure = "raccordo_labbro"
+check = "raggio dei due spigoli superiori del labbro"
+query = "radius"
+faces = ["F19:blend(F2:side:l7|F2:side:l8)", "F19:blend(F2:side:l7|F3:top)"]
+
+[[checks]]
+measure = "larghezza_finestra"
+check = "distanza tra i lati verticali della finestra"
+query = "distance"
+faces = ["F21:side:l6", "F21:side:l2"]
+
+[[checks]]
+measure = "altezza_finestra"
+check = "distanza tra il bordo inferiore e quello superiore della finestra"
+query = "distance"
+faces = ["F21:side:l1", "F21:side:l4"]
+
+[[checks]]
+measure = "quota_finestra"
+check = "distanza tra il tratto piano della culla e il bordo inferiore della finestra"
+query = "distance"
+faces = ["F5:side:l1", "F21:side:l1"]

@@ -1,0 +1,189 @@
+# Scritto da agent-3d verify e review-renders: non modificarlo a mano. Misure in mm.
+passed = true
+
+[fingerprints]
+specs = "sha256:85a110ed3b5a49e028787daa43c085cfedcf23f5d35765bdcf4e445f924923f4"
+source = "sha256:f2d8752b147bb21700bf63ed2a2ed079bbde9a5565604abc7a677736cbed0fad"
+
+[[checks]]
+name = "solido"
+description = "tutti i corpi sono solidi chiusi"
+outcome = "superato"
+reason = "corpi: 1"
+
+[[checks]]
+name = "larghezza"
+description = "ingombro lungo X"
+outcome = "superato"
+expected = 120.0
+tolerance = 0.3
+measured = 120.0
+query = "size axis=x"
+
+[[checks]]
+name = "profondita_base"
+description = "ingombro lungo Y, dal piede del labbro al retro della base"
+outcome = "superato"
+expected = 110.0
+tolerance = 0.3
+measured = 110.0
+query = "size axis=y"
+
+[[checks]]
+name = "altezza_schienale"
+description = "distanza tra il tratto piano della culla e la faccia superiore dello schienale"
+outcome = "superato"
+expected = 120.0
+tolerance = 0.3
+measured = 120.0
+query = "distance faces=['F5:side:l1', 'F2:side:l5']"
+
+[[checks]]
+name = "altezza_totale"
+description = "ingombro lungo Z"
+outcome = "superato"
+expected = 116.8
+tolerance = 0.3
+measured = 116.8
+query = "size axis=z"
+
+[[checks]]
+name = "raggio_culla"
+description = "raggio delle superfici curve della culla"
+outcome = "superato"
+expected = 101.0
+tolerance = 0.3
+measured = 101.0
+query = "radius faces=['F3:side#[F5:bottom]', 'F3:side#[F5:top]']"
+
+[[checks]]
+name = "larghezza_culla"
+description = "distanza tra la faccia anteriore dello schienale e la faccia interna del labbro"
+outcome = "superato"
+expected = 32.5
+tolerance = 0.3
+measured = 32.5
+query = "distance faces=['F2:side:l6', 'F3:top']"
+
+[[checks]]
+name = "altezza_labbro"
+description = "distanza tra il tratto piano della culla e la faccia superiore del labbro"
+outcome = "superato"
+expected = 10.0
+tolerance = 0.3
+measured = 10.0
+query = "distance faces=['F5:side:l1', 'F2:side:l7']"
+
+[[checks]]
+name = "piano_culla"
+description = "larghezza del tratto piano sul fondo della culla"
+outcome = "superato"
+expected = 20.0
+tolerance = 0.3
+measured = 20.0
+query = "distance faces=['F5:bottom', 'F5:top']"
+
+[[checks]]
+name = "spessore"
+description = "spessore della base"
+outcome = "superato"
+expected = 4.0
+tolerance = 0.3
+measured = 4.0
+query = "distance faces=['F2:side:l1', 'F2:side:l3#[F2:top,F7:bottom]']"
+
+[[checks]]
+name = "spessore"
+description = "spessore dello schienale"
+outcome = "superato"
+expected = 4.0
+tolerance = 0.3
+measured = 4.0
+query = "distance faces=['F2:side:l6', 'F2:side:l4#[F2:top,F7:bottom]']"
+
+[[checks]]
+name = "spessore"
+description = "spessore del labbro"
+outcome = "superato"
+expected = 4.0
+tolerance = 0.3
+measured = 4.0
+query = "distance faces=['F2:side:l8', 'F3:top']"
+
+[[checks]]
+name = "spessore_nervature"
+description = "spessore della nervatura sinistra"
+outcome = "superato"
+expected = 4.0
+tolerance = 0.3
+measured = 4.0
+query = "distance faces=['F7:bottom#1', 'F7:bottom#2']"
+
+[[checks]]
+name = "spessore_nervature"
+description = "spessore della nervatura destra"
+outcome = "superato"
+expected = 4.0
+tolerance = 0.3
+measured = 4.0
+query = "distance faces=['F9:top#1', 'F9:top#2']"
+
+[[checks]]
+name = "interasse_nervature"
+description = "distanza tra le facce sinistre delle due nervature"
+outcome = "superato"
+expected = 80.0
+tolerance = 0.3
+measured = 80.0
+query = "distance faces=['F7:bottom#1', 'F9:top#1']"
+
+[[checks]]
+name = "raggio_angoli"
+description = "raggio dei due angoli superiori dello schienale"
+outcome = "superato"
+expected = 15.0
+tolerance = 0.3
+measured = 15.0
+query = "radius faces=['F18:blend(F2:bottom|F2:side:l5)', 'F18:blend(F2:side:l5|F2:top)']"
+
+[[checks]]
+name = "raccordo_labbro"
+description = "raggio dei due spigoli superiori del labbro"
+outcome = "superato"
+expected = 1.0
+tolerance = 0.3
+measured = 1.0
+query = "radius faces=['F19:blend(F2:side:l7|F2:side:l8)', 'F19:blend(F2:side:l7|F3:top)']"
+
+[[checks]]
+name = "larghezza_finestra"
+description = "distanza tra i lati verticali della finestra"
+outcome = "superato"
+expected = 60.0
+tolerance = 0.3
+measured = 60.0
+query = "distance faces=['F21:side:l6', 'F21:side:l2']"
+
+[[checks]]
+name = "altezza_finestra"
+description = "distanza tra il bordo inferiore e quello superiore della finestra"
+outcome = "superato"
+expected = 50.0
+tolerance = 0.3
+measured = 50.0
+query = "distance faces=['F21:side:l1', 'F21:side:l4']"
+
+[[checks]]
+name = "quota_finestra"
+description = "distanza tra il tratto piano della culla e il bordo inferiore della finestra"
+outcome = "superato"
+expected = 40.0
+tolerance = 0.3
+measured = 40.0
+query = "distance faces=['F5:side:l1', 'F21:side:l1']"
+
+[[checks]]
+name = "render"
+description = "il pezzo nei render è quello descritto nelle specifiche"
+outcome = "superato"
+reason = "Pezzo unico: culla curva con labbro basso arrotondato, schienale inclinato all'indietro con angoli superiori arrotondati e finestra centrata a 45 gradi in alto, base piana, due nervature posteriori intere e simmetriche; nessuna parte mancante o staccata."

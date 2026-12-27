@@ -41,12 +41,14 @@ def update(copy: Path) -> None:
 
 @pytest.fixture
 def original(tmp_path: Path) -> Path:
-    """This repository as it is now, with an example project."""
+    """This repository as it is now, with one example project instead of its real ones."""
     folder = tmp_path / "original"
     folder.mkdir()
     git(folder, "init", "--initial-branch=main")
     listed = git(REPOSITORY, "ls-files", "-z", "--cached", "--others", "--exclude-standard")
     for name in filter(None, listed.split("\0")):
+        if name.startswith("projects/"):
+            continue  # the real projects must not decide the outcome of the tests
         source, target = REPOSITORY / name, folder / name
         if not source.is_file():
             continue  # deleted in the working tree, or a link to a folder
