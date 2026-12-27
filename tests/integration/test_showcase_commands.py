@@ -186,7 +186,7 @@ def test_site_shows_only_the_entries_of_its_owner(copy: Path, photo: Path, tmp_p
 
     viewer = ["model-viewer.LICENSE", "model-viewer.min.js"]
     assert sorted(path.name for path in own.iterdir()) == ["index.html", *viewer, "staffa"]
-    views = ["model.glb", "photo.jpg", "render.jpg"]
+    views = ["model.glb", "photo.jpg", "render.jpg", "thumbnail.jpg"]
     assert sorted(path.name for path in (own / "staffa").iterdir()) == views
     assert sorted(path.name for path in other.iterdir()) == ["index.html", *viewer]
 

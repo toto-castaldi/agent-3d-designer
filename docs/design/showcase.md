@@ -24,9 +24,11 @@ showcase/<account>/<progetto>/
 
 La pagina usa il componente [`model-viewer`](https://modelviewer.dev/) 4.4.0 (licenza Apache 2.0), copiato senza modifiche, salvo il riferimento alla source map, in `src/agent_3d_designer/assets/` e servito dal sito stesso: niente CDN e niente librerie da compilare. Gestisce rotazione e ingrandimento con mouse, dita e tastiera. Per aggiornarlo si sostituiscono `model-viewer.min.js` e la licenza con quelli del pacchetto npm `@google/model-viewer`. Il componente scaricherebbe decodificatori esterni solo per modelli compressi, che SolidCraft non produce.
 
+La pagina contiene tutti i pezzi ma ne mostra uno solo: quello indicato da `#<progetto>` nell'indirizzo, altrimenti uno scelto a caso a ogni caricamento. Il selettore è una fila di collegamenti `#<progetto>` con titolo e miniatura, che `showcase-build` ricava dalla foto; con un solo pezzo non compare. Le immagini dei pezzi nascosti non si scaricano.
+
 Le tre viste stanno in un carosello: un solo riquadro, con pulsanti per nome e frecce. Foto e render si scorrono anche con il dito; sul modello 3D il dito lo ruota, quindi si cambia vista con i pulsanti. Il modello si scarica quando diventa visibile.
 
-Senza JavaScript i pulsanti non compaiono, ma il riquadro si scorre lo stesso e mostra foto e render.
+Senza JavaScript la pagina elenca tutti i pezzi e il selettore porta a quello scelto; i pulsanti del carosello non compaiono, ma il riquadro si scorre lo stesso e mostra foto e render.
 
 ## Pubblicazione
 

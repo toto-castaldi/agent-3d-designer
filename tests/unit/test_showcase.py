@@ -109,3 +109,21 @@ def test_page_loads_nothing_from_other_sites() -> None:
 
     assert "camera-controls" in page
     assert not [url for url in re.findall(r'src="([^"]*)"', page) if "//" in url]
+
+
+def test_page_lets_choose_among_several_entries() -> None:
+    entries = [showcase.Entry(name, f"Pezzo {name}", "Testo") for name in ("uno", "due")]
+
+    page = showcase.render_page(entries)
+
+    for name in ("uno", "due"):
+        assert f'<a href="#{name}"><img src="{name}/thumbnail.jpg"' in page
+        assert f'<article id="{name}">' in page
+    assert "<nav" not in showcase.render_page(entries[:1])
+
+
+def test_thumbnail_is_small() -> None:
+    data = showcase.web_photo(phone_photo(), showcase.THUMBNAIL_MAX_SIDE)
+
+    with Image.open(io.BytesIO(data)) as image:
+        assert image.size == (120, 240)

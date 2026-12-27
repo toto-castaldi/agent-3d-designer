@@ -29,12 +29,13 @@
     "Il sito non carica risorse da servizi di terzi.",
     "Le voci supporto-puckman e casa-libreria-rubick-stands hanno render e modello 3D.",
     "La skill update-showcase descrive il nuovo contenuto ed è provata con Claude Code e con pi, o la prova mancante è dichiarata.",
-    "Foto, modello 3D e render di ogni voce stanno in un solo riquadro a carosello, con pulsanti e frecce per passare dall'uno all'altro."
+    "Foto, modello 3D e render di ogni voce stanno in un solo riquadro a carosello, con pulsanti e frecce per passare dall'uno all'altro.",
+    "La pagina mostra un solo pezzo alla volta: all'arrivo uno casuale tra quelli in vetrina, o quello indicato dall'indirizzo (#nome); un selettore con miniatura e titolo permette di passare agli altri."
   ],
-  "outcome": "Ogni voce della vetrina ha foto, modello 3D GLB e render in un carosello; render e modello nascono da model.sc in showcase-publish, solo con verifica superata, e showcase-build rifiuta le voci incomplete. Visualizzatore model-viewer 4.4.0 servito dal sito, senza richieste a terzi. Aggiornate le voci supporto-puckman e casa-libreria-rubick-stands. Gate e test di integrazione superati, con SolidCraft reale; carosello, rotazione e zoom provati in Chrome con mouse e tocco simulato. Skill provata con Claude Code e con pi in copie isolate con origin locale. Il workflow di pubblicazione si osserva solo dopo il merge.",
+  "outcome": "La vetrina mostra un pezzo alla volta, casuale all'arrivo o indicato da #nome, con un selettore a miniature. Ogni voce ha foto, modello 3D GLB e render in un carosello; render e modello nascono da model.sc in showcase-publish, solo con verifica superata, e showcase-build rifiuta le voci incomplete. Visualizzatore model-viewer 4.4.0 servito dal sito, senza richieste a terzi. Aggiornate le voci supporto-puckman e casa-libreria-rubick-stands. Gate e test di integrazione superati, con SolidCraft reale; selettore, carosello, rotazione e zoom provati in Chrome con mouse e tocco simulato. Skill provata con Claude Code e con pi in copie isolate con origin locale. Il workflow di pubblicazione si osserva solo dopo il merge.",
   "manual_checks": [
-    "Aprire l'anteprima locale del sito: per ogni pezzo il carosello passa tra foto, modello 3D e render, e il modello si ruota trascinando e si ingrandisce con la rotellina"
+    "Aprire l'anteprima locale: ricaricando compare un pezzo a caso, il selettore passa all'altro, il carosello passa tra foto, modello 3D e render, e il modello si ruota e si ingrandisce"
   ],
-  "changelog": "Added: nella vetrina ogni pezzo mostra foto, render e modello 3D da ruotare e ingrandire nel browser",
+  "changelog": "Added: la vetrina mostra un pezzo alla volta, con foto, render e modello 3D da ruotare e ingrandire nel browser",
   "closed_at": "2026-12-27"
 }
