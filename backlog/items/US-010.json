@@ -5,7 +5,7 @@
   "epic": "EPIC-003",
   "type": "User Story",
   "priority": "P2",
-  "status": "In Progress",
+  "status": "Done",
   "branch": "us/US-010-vetrina-progetti-stampati",
   "dependencies": [
     "US-008"
@@ -37,5 +37,11 @@
   ],
   "remarks": [
     "Foto della stampa di supporto-puckman: ~/tmp/PXL_20261227_101034009.jpg sul computer del maker, non versionata. Contiene coordinate GPS, da rimuovere; il maker accetta che resti visibile il proprio riflesso nello schermo del gioco."
-  ]
+  ],
+  "outcome": "Skill update-showcase e comandi agent-3d showcase-publish e showcase-build; voci in showcase/<account>/<progetto>/, sito generato e pubblicato da GitHub Actions su https://toto-castaldi.github.io/agent-3d-designer/. GitHub Pages attivato e prima pubblicazione fatta dal branch dell'item con autorizzazione temporanea, poi rimossa: la foto online coincide con quella nel repository ed è senza metadati. Skill provata con Claude Code e con pi in copie isolate con origin locale: un solo commit su main con i soli file della voce. Gate e 77 test di integrazione superati. Il workflow che parte da un push su main si osserva solo dopo il merge.",
+  "manual_checks": [
+    "Aprire https://toto-castaldi.github.io/agent-3d-designer/ da computer e da telefono: si vedono la foto dritta del supporto Puckman e la descrizione, leggibili senza scorrere di lato"
+  ],
+  "changelog": "Added: vetrina pubblica dei pezzi stampati, con foto e descrizione, aggiornabile chiedendolo all'agente",
+  "closed_at": "2026-12-27"
 }
