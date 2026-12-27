@@ -21,7 +21,7 @@ _NAME_PATTERN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 # The examples stay in comments: a new project must not contain any measure.
 _SPECS_TEMPLATE = """\
-# Specifiche del progetto 3D. Tutte le misure sono in millimetri.
+# Specifiche del progetto 3D. Lunghezze in millimetri, angoli in gradi.
 
 unit = "mm"
 description = ""
@@ -30,13 +30,20 @@ description = ""
 # Esempio: diametro_fori = "diametro delle viti da usare"
 [missing]
 
-# Misure fornite dal maker, una riga per misura; tolerance è lo scarto ammesso (±).
+# Misure dell'oggetto da accoppiare al pezzo, fornite dal maker: non si misurano sul modello.
+# Esempio: diametro_palo = { value = 30.0, tolerance = 0.5 }
+[object]
+
+# Misure del pezzo fornite dal maker, una riga per misura; tolerance è lo scarto ammesso (±).
 # tolerance_reason si aggiunge solo se la tolleranza è proposta dall'agente e accettata dal maker.
+# Un angolo ha unit = "deg"; from è la misura dell'oggetto da cui la quota deriva, se c'è.
 # Esempio: larghezza = { value = 80.0, tolerance = 0.2 }
+# Esempio: inclinazione = { value = 20.0, tolerance = 0.5, unit = "deg" }
 [measures]
 
-# Misure proposte dall'agente e accettate dal maker, con il motivo.
+# Misure del pezzo proposte dall'agente e accettate dal maker, con il motivo.
 # Esempio: spessore = { value = 4.0, tolerance = 0.2, reason = "rigidità della staffa" }
+# Esempio: foro = { value = 31.0, tolerance = 0.2, from = "diametro_palo", reason = "1 di agio" }
 [assumptions]
 
 # Vincoli di stampa. Se il maker dice di non averne: no_constraints = true

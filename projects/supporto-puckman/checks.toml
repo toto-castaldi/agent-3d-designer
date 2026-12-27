@@ -19,10 +19,10 @@ query = "distance"
 faces = ["F5:side:l1", "F2:side:l5"]
 
 [[checks]]
-measure = "altezza_totale"
-check = "ingombro lungo Z"
-query = "size"
-axis = "z"
+measure = "inclinazione"
+check = "angolo tra la faccia anteriore dello schienale e la faccia posteriore, verticale, della base"
+query = "angle"
+faces = ["F2:side:l6", "F2:side:l2"]
 
 [[checks]]
 measure = "raggio_culla"

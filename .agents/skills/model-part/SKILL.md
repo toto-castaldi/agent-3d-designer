@@ -23,7 +23,7 @@ Il server MCP scrive solo nel progetto attivo, scritto in `.active-project`. Se 
 
 1. Leggi `projects/<nome>/specs.toml` e la guida della versione installata: `skill_reference` con `{"skill": "solidcraft-modeling"}`, oppure `"solidcraft-editing"` per un modello esistente.
 2. Se `model.sc` esiste, aprilo con `doc.open` e modificalo: non ricostruirlo da zero.
-3. Crea un parametro per **ogni** misura e assunzione, con lo stesso nome e valore delle specifiche e unità esplicita: `parameters.add {"name": "larghezza", "expression": "80 mm"}`.
+3. Crea un parametro per **ogni** misura e assunzione del pezzo, con lo stesso nome e valore delle specifiche e unità esplicita: `parameters.add {"name": "larghezza", "expression": "80 mm"}`, oppure `"20 deg"` per un angolo (`unit = "deg"`), da usare così com'è in `sin`, `cos` e `tan`. Le misure in `[object]` non diventano parametri: il pezzo segue le quote che ne derivano.
 4. Costruisci la geometria con espressioni di quei parametri (`"larghezza/2"`), anche per posizioni, raggi e distanze: un numero scritto in chiaro non segue le correzioni. Sono ammessi parametri derivati (`"larghezza - 2*spessore"`) e conteggi senza unità.
 5. Se serve una misura che le specifiche non hanno, non sceglierla tu: fermati, chiedila al maker con la skill `collect-specs` e riprendi dopo la nuova conferma.
 6. Misura ingombro e posizioni e confrontali con le specifiche: un comando riuscito non prova che il pezzo sia corretto.

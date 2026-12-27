@@ -14,8 +14,9 @@ Le specifiche di un progetto 3D non sono un item del backlog: non servono branch
 Leggi `projects/<nome>/specs.toml` e compilalo con ciò che il maker ha già detto, seguendo i commenti del file:
 
 - `description`: che cos'è il pezzo e a che cosa serve.
-- `[measures]`: solo le misure dette dal maker, in millimetri. Se usa un'altra unità, converti e mostragli il valore convertito.
-- `[missing]`: ogni altra misura necessaria per modellare il pezzo, con ciò che serve sapere e **senza alcun valore**. Ragiona sulla geometria completa: ingombri, spessori, fori e loro posizione, raggi, giochi con gli oggetti da accoppiare.
+- `[object]`: le misure, dette dal maker, dell'oggetto a cui il pezzo si accoppia (il palo da stringere, il gioco da reggere). Vanno qui e non in `description` né in `[measures]`: servono a ricavare le quote, non si misurano sul modello.
+- `[measures]`: solo le misure del pezzo dette dal maker. Lunghezze in millimetri; per un angolo aggiungi `unit = "deg"` e scrivilo in gradi. Se il maker usa un'altra unità, converti e mostragli il valore convertito.
+- `[missing]`: ogni altra misura necessaria per modellare il pezzo, con ciò che serve sapere e **senza alcun valore**. Ragiona sulla geometria completa: ingombri, spessori, fori e loro posizione, raggi, inclinazioni, misure degli oggetti da accoppiare e giochi con essi.
 
 Nomi delle misure: minuscole senza accenti, cifre e `_` (`diametro_fori`).
 
@@ -23,20 +24,22 @@ Nomi delle misure: minuscole senza accenti, cifre e `_` (`diametro_fori`).
 
 Chiedi al maker, a piccoli gruppi e con parole semplici:
 
-- ogni misura in `[missing]` e la tolleranza di ogni misura;
+- ogni misura in `[missing]` e la tolleranza di ogni misura, comprese quelle dell'oggetto: è l'incertezza con cui l'ha misurato;
 - i vincoli di stampa (materiale, piano di stampa, supporti, ugello…): sempre, anche se il pezzo sembra non averne.
 
 Se il maker non sa rispondere puoi proporre un valore con il motivo, dicendo che è una tua proposta. Finché non lo accetta, la misura resta in `[missing]`.
 
 Dopo ogni risposta aggiorna il file:
 
-- misura detta dal maker: da `[missing]` a `[measures]`; se la sua tolleranza è una tua proposta accettata, aggiungi `tolerance_reason` con il motivo;
+- misura detta dal maker: da `[missing]` a `[measures]`, o a `[object]` se è dell'oggetto; se la sua tolleranza è una tua proposta accettata, aggiungi `tolerance_reason` con il motivo;
 - proposta accettata: da `[missing]` a `[assumptions]`, con `reason`;
+- quota del pezzo che deriva da una misura dell'oggetto: aggiungi `from = "<nome in [object]>"`. La quota resta una misura o un'assunzione: il gioco aggiunto va detto dal maker o accettato. Se cambia la misura dell'oggetto, rivedi le quote che la indicano;
+- angolo: registra l'angolo stesso, non una lunghezza da cui ricavarlo, e di' nel criterio tra quali facce. Se altre quote lo determinano già, tieni solo quelle che servono;
 - vincoli: in `constraints`; se il maker dice di non averne, `no_constraints = true`. Non scriverlo senza la sua risposta.
 
 ## 3. Criteri di verifica
 
-Scrivi una sezione `[[criteria]]` per ogni cosa da misurare sul modello finito: `check` dice che cosa si misura e dove, `measure` è il nome della misura o assunzione che dà valore atteso e tolleranza. Non ripetere numeri in `check`. Ogni misura deve avere almeno un criterio; se una non è misurabile sul modello, dillo al maker.
+Scrivi una sezione `[[criteria]]` per ogni cosa da misurare sul modello finito: `check` dice che cosa si misura e dove, `measure` è il nome della misura o assunzione che dà valore atteso e tolleranza. Non ripetere numeri in `check`. Ogni misura o assunzione del pezzo deve avere almeno un criterio, quelle in `[object]` nessuno; se una non è misurabile sul modello, dillo al maker.
 
 ## 4. Controllare
 
@@ -48,7 +51,7 @@ Il comando elenca ciò che manca: torna al punto 2 finché le specifiche non ris
 
 ## 5. Far confermare
 
-1. Mostra al maker il riepilogo completo: descrizione, misure fornite, assunzioni con il motivo (separate dalle misure, comprese le tolleranze proposte), vincoli di stampa, criteri con valore atteso e tolleranza.
+1. Mostra al maker il riepilogo completo: descrizione, misure dell'oggetto, misure del pezzo fornite, con l'eventuale misura dell'oggetto da cui derivano, assunzioni con il motivo (separate dalle misure, comprese le tolleranze proposte), vincoli di stampa, criteri con valore atteso e tolleranza.
 2. Chiedi se conferma e attendi la risposta.
 3. Solo dopo un sì esplicito a questo riepilogo esegui:
 

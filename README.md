@@ -71,7 +71,7 @@ Chiedilo all'agente a parole, per esempio «crea un progetto per una staffa da m
 uv run agent-3d new staffa-mensola
 ```
 
-Il comando crea `projects/staffa-mensola/` con le specifiche da compilare (`specs.toml`, in millimetri), le note (`notes.md`) e la cartella degli export. Il nome ammette solo lettere minuscole senza accenti, cifre e trattini.
+Il comando crea `projects/staffa-mensola/` con le specifiche da compilare (`specs.toml`, in millimetri e gradi), le note (`notes.md`) e la cartella degli export. Il nome ammette solo lettere minuscole senza accenti, cifre e trattini.
 
 ## Elencare i progetti
 
@@ -83,7 +83,7 @@ Per ogni progetto mostra descrizione e stato: specifiche da completare, specific
 
 ## Raccogliere le specifiche
 
-Descrivi il pezzo all'agente, per esempio «raccogli le specifiche di staffa-mensola: una staffa a L per una mensola da 20 cm». L'agente chiede le misure che mancano, propone eventuali assunzioni e scrive tutto in `projects/staffa-mensola/specs.toml`. Quando approvi il riepilogo registra la tua conferma, che decade se le specifiche cambiano.
+Descrivi il pezzo all'agente, per esempio «raccogli le specifiche di staffa-mensola: una staffa a L per una mensola da 20 cm». L'agente chiede le misure che mancano, propone eventuali assunzioni e scrive tutto in `projects/staffa-mensola/specs.toml`. Se il pezzo deve accoppiarsi a un oggetto, dai anche le misure dell'oggetto: restano registrate a parte, con la loro tolleranza, e ogni quota che ne deriva lo indica. Gli angoli sono in gradi. Quando approvi il riepilogo registra la tua conferma, che decade se le specifiche cambiano.
 
 ```bash
 uv run agent-3d check-specs staffa-mensola     # che cosa manca, o se sono confermate

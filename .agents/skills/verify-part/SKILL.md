@@ -31,6 +31,7 @@ faces = ["F1:-z", "F1:+z"]
 | --- | --- | --- |
 | `size` | `axis = "x"`, `"y"` o `"z"` | ingombro |
 | `distance` | `faces`, due | distanza tra facce piane parallele o assi di cilindri: spessori, profondità, posizione e interasse dei fori |
+| `angle` | `faces`, due, piane o cilindriche | angolo in gradi tra le due facce, solo per misure con `unit = "deg"` |
 | `diameter`, `radius` | `faces`, una o più, cilindriche | perni, sedi, raccordi |
 | `hole_diameter` | `features` e `count`, il numero di fori attesi | fori, con il nome della feature che li crea |
 | `min_thickness` | nessuna | spessore minimo di tutto il pezzo |
@@ -39,6 +40,8 @@ Con più corpi aggiungi `body = "<nome del corpo>"`.
 
 - **Nomi:** leggili dal modello aperto con `call_command` di `solidcraft`: `model.faces {"body": "Body1"}` per le facce, `inspect.holes` per feature e fori. Il server lavora solo sul progetto attivo: se manca, segui il punto 2 di `model-part`.
 - **Che cosa misurare:** ciò che dice il criterio, nel punto che dice. Se un criterio riguarda più elementi («i quattro fori»), indicali tutti.
+- **Angoli:** tra due facce piane `angle` dà l'apertura, cioè l'angolo dello spigolo in cui si incontrano; con la faccia opposta di una delle due dà il supplementare (110 invece di 70). Tra una faccia e l'asse di un cilindro dà l'angolo con il piano: 90 se l'asse è perpendicolare alla faccia. Quindi un foro inclinato di 20 gradi dalla verticale misura 70 rispetto alla base e 20 rispetto al fianco verticale verso cui pende, o a un asse verticale. Scegli le facce nominate dal criterio; se non dice quali, chiariscilo con `collect-specs`.
+- **Oggetto da accoppiare:** le misure in `[object]` non si verificano e non compaiono nel rapporto: non segnalarle come mancanti.
 - **Mai far tornare i conti:** non scegliere un'altra faccia o un'altra interrogazione perché dà il valore atteso. Se un criterio non si può misurare con queste interrogazioni, non scrivere la sezione: risulterà «non eseguito». Dillo al maker.
 
 Se il file esiste, controlla che corrisponda ancora ai criteri e al modello.

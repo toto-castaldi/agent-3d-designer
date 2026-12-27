@@ -5,7 +5,8 @@
   "epic": "EPIC-002",
   "type": "User Story",
   "priority": "P1",
-  "status": "Todo",
+  "status": "Done",
+  "branch": "us/US-009-misure-oggetto-e-angoli-nelle-specifiche",
   "dependencies": [
     "US-003",
     "US-005",
@@ -31,5 +32,8 @@
     "Le specifiche esistenti senza oggetto né angoli restano valide e la loro conferma non decade.",
     "Le skill collect-specs, model-part e verify-part, il design, la documentazione d'uso e la regola sulle unità di AGENTS.md descrivono il nuovo formato; la raccolta è provata con Claude Code e con pi, o la prova mancante è dichiarata.",
     "Il progetto supporto-puckman registra le misure del gioco e l'inclinazione nei nuovi campi, è riconfermato dal maker, supera la verifica e si esporta."
-  ]
+  ],
+  "outcome": "Specifiche con [object] per le misure dell'oggetto da accoppiare, from per le quote che ne derivano e unit = \"deg\" per gli angoli; interrogazione angle in checks.toml. Provato: 228 test unitari, 78 di integrazione, angolo superato e non superato con SolidCraft reale, impronta delle specifiche esistenti invariata. Raccolta provata con Claude Code e con pi su un pezzo di prova; modellazione e verifica con i nuovi campi provate solo con Claude Code, non con pi. supporto-puckman migrato, riconfermato dal maker, verificato (inclinazione 20 gradi) ed esportato.",
+  "changelog": "Added: le specifiche registrano le misure dell'oggetto da accoppiare e gli angoli, verificati sul modello in gradi",
+  "closed_at": "2026-12-27"
 }

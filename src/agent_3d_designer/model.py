@@ -8,43 +8,50 @@ from agent_3d_designer import solidcraft, specs
 from agent_3d_designer.errors import Agent3dError
 from agent_3d_designer.projects import RENDERS_DIR, SOURCE_FILE
 from agent_3d_designer.solidcraft import Parameter
+from agent_3d_designer.specs import Quantity
 
 RENDER_VIEWS = ("iso", "front", "top", "right")
 
 # Far below any printable detail: it only absorbs the rounding of the expressions.
-_ROUNDING_MM = 1e-6
+_ROUNDING = 1e-6
 
 
-def find_differences(measures: Mapping[str, float], parameters: Sequence[Parameter]) -> list[str]:
+def find_differences(
+    measures: Mapping[str, Quantity], parameters: Sequence[Parameter]
+) -> list[str]:
     """Return every difference between the measures of the specs and the user parameters."""
     user = {parameter.name: parameter for parameter in parameters if parameter.is_user}
     differences = []
-    for name, value in measures.items():
+    for name, expected in measures.items():
         parameter = user.get(name)
         if parameter is None:
-            differences.append(f"{name}: manca il parametro (nelle specifiche è {value:g} mm)")
+            differences.append(f"{name}: manca il parametro (nelle specifiche è {expected})")
         elif parameter.error:
             differences.append(f"{name}: il parametro ha un errore ({parameter.error})")
-        elif parameter.unit != "mm":
+        elif parameter.unit != expected.unit:
             unit = parameter.unit or "nessuna"
-            differences.append(f"{name}: l'unità del parametro deve essere mm, non {unit}")
-        elif not math.isclose(parameter.value, value, rel_tol=0, abs_tol=_ROUNDING_MM):
             differences.append(
-                f"{name}: nel modello è {parameter.value:.10g} mm, nelle specifiche {value:.10g} mm"
+                f"{name}: l'unità del parametro deve essere {expected.unit}, non {unit}"
             )
+        elif not math.isclose(parameter.value, expected.value, rel_tol=0, abs_tol=_ROUNDING):
+            found, wanted = (
+                specs.with_unit(f"{value:.10g}", expected.unit)
+                for value in (parameter.value, expected.value)
+            )
+            differences.append(f"{name}: nel modello è {found}, nelle specifiche {wanted}")
         elif not _drives_geometry(name, user):
             differences.append(f"{name}: il parametro esiste ma la geometria non lo usa")
     for name, parameter in user.items():
-        # Derived lengths and counts are fine; a length typed in the model is an unknown measure.
+        # Derived values and counts are fine; one typed in the model with a unit is unknown.
         if name not in measures and parameter.unit and not parameter.uses:
             differences.append(
                 f"{name}: valore {parameter.expression} scritto nel modello "
-                "ma assente dalle specifiche"
+                "ma assente dalle quote delle specifiche"
             )
     return differences
 
 
-def check_project(project: Path) -> dict[str, float]:
+def check_project(project: Path) -> dict[str, Quantity]:
     """Return the measures of the confirmed specs, or fail if the source does not match them."""
     measures = specs.confirmed_measures(project)
     source = _usable_source(project)

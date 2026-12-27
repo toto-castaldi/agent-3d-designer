@@ -1,9 +1,10 @@
-# Scritto da agent-3d verify e review-renders: non modificarlo a mano. Misure in mm.
+# Scritto da agent-3d verify e review-renders: non modificarlo a mano.
+# Misure in mm; angoli, con unit = "deg", in gradi.
 passed = true
 
 [fingerprints]
-specs = "sha256:85a110ed3b5a49e028787daa43c085cfedcf23f5d35765bdcf4e445f924923f4"
-source = "sha256:f2d8752b147bb21700bf63ed2a2ed079bbde9a5565604abc7a677736cbed0fad"
+specs = "sha256:82def37e3dcd1f926525b8ed35587be74440a134ecebf62cc0462f2196eddb14"
+source = "sha256:c8d016c55b6063026b03aa7455053d98dfb5583fd959c097b163e89aad0f1752"
 
 [[checks]]
 name = "solido"
@@ -39,13 +40,14 @@ measured = 120.0
 query = "distance faces=['F5:side:l1', 'F2:side:l5']"
 
 [[checks]]
-name = "altezza_totale"
-description = "ingombro lungo Z"
+name = "inclinazione"
+description = "angolo tra la faccia anteriore dello schienale e la faccia posteriore, verticale, della base"
 outcome = "superato"
-expected = 116.8
-tolerance = 0.3
-measured = 116.8
-query = "size axis=z"
+expected = 20.0
+tolerance = 0.5
+measured = 20.0
+query = "angle faces=['F2:side:l6', 'F2:side:l2']"
+unit = "deg"
 
 [[checks]]
 name = "raggio_culla"
@@ -186,4 +188,4 @@ query = "distance faces=['F5:side:l1', 'F21:side:l1']"
 name = "render"
 description = "il pezzo nei render è quello descritto nelle specifiche"
 outcome = "superato"
-reason = "Pezzo unico: culla curva con labbro basso arrotondato, schienale inclinato all'indietro con angoli superiori arrotondati e finestra centrata a 45 gradi in alto, base piana, due nervature posteriori intere e simmetriche; nessuna parte mancante o staccata."
+reason = "schienale inclinato all'indietro con angoli superiori arrotondati, culla curva con labbro basso, finestra centrata con sommità a 45 gradi, base piana e due nervature posteriori; nessuna parte mancante o staccata"

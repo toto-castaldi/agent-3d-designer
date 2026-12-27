@@ -19,7 +19,7 @@ SOLID_CHECK = "solido"
 RENDER_CHECK = "render"
 
 # Far below any tolerance: it only absorbs floating point rounding.
-_ROUNDING_MM = 1e-6
+_ROUNDING = 1e-6
 
 _RENDERS_TO_REVIEW = "render da guardare: registra l'esito con agent-3d review-renders"
 
@@ -32,7 +32,7 @@ class Outcome(StrEnum):
 
 @dataclass(frozen=True)
 class Check:
-    """A row of the report; the numbers, in millimetres, are only in the checks of a measure."""
+    """A row of the report; the numbers, in `unit`, are only in the checks of a measure."""
 
     name: str
     description: str
@@ -42,6 +42,7 @@ class Check:
     tolerance: float | None = None
     measured: float | None = None
     query: str = ""
+    unit: str = specs.MILLIMETRES
 
 
 @dataclass(frozen=True)
@@ -116,7 +117,8 @@ def parse_report(content: bytes) -> Report:
 def format_report(report: Report) -> str:
     """Return the text of the report file."""
     lines = [
-        "# Scritto da agent-3d verify e review-renders: non modificarlo a mano. Misure in mm.",
+        "# Scritto da agent-3d verify e review-renders: non modificarlo a mano.",
+        '# Misure in mm; angoli, con unit = "deg", in gradi.',
         f"passed = {str(report.passed).lower()}",
         "",
         "[fingerprints]",
@@ -128,7 +130,7 @@ def format_report(report: Report) -> str:
         for key, value in vars(item).items():
             if isinstance(value, float):
                 lines.append(f"{key} = {round(value, 6)}")
-            elif value:
+            elif value and (key, value) != ("unit", specs.MILLIMETRES):
                 lines.append(f"{key} = {_toml_string(value)}")
     return "\n".join(lines) + "\n"
 
@@ -154,21 +156,34 @@ def check_measures(
     queries: Mapping[checks.Criterion, checks.Query],
     geometry: checks.Geometry,
 ) -> list[Check]:
-    """Compare every measure of the specs with the model; one that cannot be is not run."""
+    """Compare every measure of the part with the model; one that cannot be is not run.
+
+    The measures of the object to fit are not of the part, so the report does not mention them.
+    """
     result = []
     criteria = _criteria(project_specs)
-    for table in ("measures", "assumptions"):
+    for table in specs.PART_TABLES:
         for name, entry in project_specs.get(table, {}).items():
             texts = [check for measure, check in criteria if measure == name]
             expected, tolerance = float(entry["value"]), float(entry["tolerance"])
+            pending = Check(
+                name,
+                "",
+                Outcome.NOT_RUN,
+                expected=expected,
+                tolerance=tolerance,
+                unit=specs.entry_unit(entry),
+            )
             if not texts:
                 reason = "nessun criterio di verifica nelle specifiche"
-                result.append(
-                    Check(name, "", Outcome.NOT_RUN, reason, expected, tolerance),
-                )
+                result.append(replace(pending, reason=reason))
             for text in texts:
                 query = queries.get((name, text))
-                result.append(_check_measure(name, text, expected, tolerance, query, geometry))
+                result.append(
+                    _check_measure(
+                        replace(pending, description=text), expected, tolerance, query, geometry
+                    )
+                )
     return result
 
 
@@ -232,14 +247,12 @@ def _criteria(project_specs: specs.Specs) -> list[checks.Criterion]:
 
 
 def _check_measure(
-    name: str,
-    text: str,
+    base: Check,
     expected: float,
     tolerance: float,
     query: checks.Query | None,
     geometry: checks.Geometry,
 ) -> Check:
-    base = Check(name, text, Outcome.NOT_RUN, expected=expected, tolerance=tolerance)
     if query is None:
         return replace(base, reason=f"nessuna interrogazione in {CHECKS_FILE}")
     base = replace(base, query=checks.describe(query))
@@ -247,8 +260,11 @@ def _check_measure(
         values = checks.measure(query, geometry)
     except Agent3dError as error:
         return replace(base, reason=str(error))
+    if checks.unit(query) != base.unit:
+        reason = f"l'interrogazione misura in {checks.unit(query)}, la specifica è in {base.unit}"
+        return replace(base, reason=reason)
     worst = max(values, key=lambda value: abs(value - expected))
-    within = abs(worst - expected) <= tolerance + _ROUNDING_MM
+    within = abs(worst - expected) <= tolerance + _ROUNDING
     return replace(
         base,
         outcome=Outcome.PASSED if within else Outcome.FAILED,

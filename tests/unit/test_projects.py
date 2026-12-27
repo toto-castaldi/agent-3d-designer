@@ -45,6 +45,7 @@ def test_new_specs_declare_millimetres_and_contain_no_measures() -> None:
         "unit": "mm",
         "description": "",
         "missing": {},
+        "object": {},
         "measures": {},
         "assumptions": {},
         "printing": {"constraints": [], "no_constraints": False},
@@ -56,7 +57,7 @@ def test_examples_in_the_specs_are_valid_toml() -> None:
     # Each example comes before its table header, so it is parsed on its own.
     examples = [line for line in text.splitlines() if "value =" in line]
 
-    assert len(examples) == 2
+    assert len(examples) == 5
     for example in examples:
         ((_, measure),) = tomllib.loads(example).items()
         assert {"value", "tolerance"} <= measure.keys()

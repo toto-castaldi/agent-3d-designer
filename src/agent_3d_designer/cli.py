@@ -25,7 +25,7 @@ def _new(args: argparse.Namespace) -> None:
     repository = projects.find_repository(Path.cwd())
     project = projects.create_project(repository, args.name)
     print(f"Creato il progetto {args.name} in {project}")
-    print(f"Specifiche da compilare, in millimetri: {project / projects.SPECS_FILE}")
+    print(f"Specifiche da compilare, in millimetri e gradi: {project / projects.SPECS_FILE}")
 
 
 def _list(args: argparse.Namespace) -> None:
@@ -68,7 +68,7 @@ def _check_model(args: argparse.Namespace) -> None:
     measures = model.check_project(project)
     print(f"Parametri di {project / projects.SOURCE_FILE} uguali alle specifiche confermate:")
     for name, value in measures.items():
-        print(f"- {name} = {value:g} mm")
+        print(f"- {name} = {value}")
 
 
 def _render(args: argparse.Namespace) -> None:
@@ -130,8 +130,11 @@ def _print_report(report: verification.Report, project: Path) -> None:
     for item in report.checks:
         line = f"- {item.name}: {item.outcome}"
         if item.expected is not None:
-            measured = "nessuno" if item.measured is None else f"{item.measured:.6g} mm"
-            line += f" — atteso {item.expected:g} ± {item.tolerance:g} mm, misurato {measured}"
+            measured = "nessuno"
+            if item.measured is not None:
+                measured = specs.with_unit(f"{item.measured:.6g}", item.unit)
+            expected = specs.with_unit(f"{item.expected:g} ± {item.tolerance:g}", item.unit)
+            line += f" — atteso {expected}, misurato {measured}"
         details = "; ".join(filter(None, (item.description, item.query, item.reason)))
         print(f"{line} ({details})")
 
