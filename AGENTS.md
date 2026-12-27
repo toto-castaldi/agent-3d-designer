@@ -45,9 +45,9 @@ Architecture and module boundaries: l'agente gestisce dialogo e modellazione; gl
 ## 5. Domain rules
 
 - **Sorgente:** il file parametrico di SolidCraft è l'unica fonte di verità della geometria. Gli export si rigenerano e non si modificano mai a mano.
-- **Misure:** non inventarle mai. Chiedi quelle mancanti; un'assunzione vale solo se il maker la accetta ed è scritta nelle specifiche.
+- **Misure:** non inventarle mai. Chiedi quelle mancanti; un'assunzione vale solo se il maker la accetta ed è scritta nelle specifiche. Le misure dell'oggetto da accoppiare sono distinte dalle quote del pezzo e non si misurano sul modello.
 - **Verifica:** nessun export è pronto senza verifica valida e superata. Una modifica a specifiche o sorgente la invalida; un controllo non eseguito non è superato.
-- **Unità:** sempre millimetri.
+- **Unità:** millimetri per le lunghezze, gradi per gli angoli.
 
 Dettagli in `docs/design/invariants.md`.
 

@@ -72,6 +72,51 @@ def test_every_measure_without_criterion_or_query_is_not_run() -> None:
     assert "nessun criterio" in rows[1].reason
 
 
+ANGLE_SPECS = specs.parse(
+    """\
+[object]
+diametro_palo = { value = 30, tolerance = 0.5 }
+[measures]
+inclinazione = { value = 90, tolerance = 0.5, unit = "deg" }
+[[criteria]]
+check = "tra base e fianco"
+measure = "inclinazione"
+"""
+)
+ANGLE = ("inclinazione", "tra base e fianco")
+
+
+class CornerGeometry(FakeGeometry):
+    def faces(self, body: str) -> list[Face]:
+        return [Face("a", (0, 0, 0), normal=(1, 0, 0)), Face("b", (0, 0, 0), normal=(0, 0, 1))]
+
+
+def test_angle_is_measured_in_degrees_and_the_object_is_not_in_the_report() -> None:
+    queries = {ANGLE: {"query": "angle", "faces": ["a", "b"]}}
+
+    (row,) = verification.check_measures(ANGLE_SPECS, queries, CornerGeometry())
+
+    assert (row.name, row.outcome, row.unit) == ("inclinazione", Outcome.PASSED, "deg")
+    assert row.measured == pytest.approx(90)
+    report = Report("sha256:a", "sha256:b", (PASSED, replace(row, measured=90.0)))
+    content = verification.format_report(report)
+    assert content.count('\nunit = "deg"\n') == content.count("\nunit =") == 1
+    assert verification.parse_report(content.encode()) == report
+
+
+def test_query_in_another_unit_is_not_run() -> None:
+    lengths = {ANGLE: {"query": "size", "axis": "x"}}
+    angles = {WIDTH: {"query": "angle", "faces": ["a", "b"]}}
+
+    # Both would pass if only the numbers were compared.
+    for row in (
+        verification.check_measures(ANGLE_SPECS, lengths, CornerGeometry(90))[0],
+        verification.check_measures(SPECS, angles, CornerGeometry())[0],
+    ):
+        assert (row.outcome, row.measured) == (Outcome.NOT_RUN, None)
+        assert "l'interrogazione misura in" in row.reason
+
+
 def test_cad_that_cannot_measure_leaves_the_checks_not_run() -> None:
     geometry = BrokenGeometry()
 

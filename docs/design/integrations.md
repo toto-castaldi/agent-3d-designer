@@ -28,7 +28,7 @@ L'applicazione con finestra è facoltativa e serve al maker per vedere il modell
 - **Fori sul bordo:** `inspect.holes` può riconoscere ancora un foro che sfonda un fianco: la posizione si controlla con le distanze.
 - **Un comando riuscito non prova che il pezzo sia corretto:** la CLI può uscire con 0 ed esportare anche una superficie aperta o fori fuori posto. La correttezza si stabilisce solo confrontando le misure con le specifiche.
 - **Render:** `snapshot` esce con 0 anche se una feature è in errore o non ci sono corpi; per questo l'adattatore ricostruisce prima il modello con `run --in`, che fallisce, e conta i corpi.
-- **Parametri:** `parameters.list` dà valore in millimetri, unità, espressione e `used_by`, che comprende anche le posizioni delle feature.
+- **Parametri:** `parameters.list` dà valore, in millimetri o in gradi (`deg`), unità, espressione e `used_by`, che comprende anche le posizioni delle feature.
 - **Export:** a parità di versione, sorgente e nome del file sono identici; il nome è scritto dentro STEP e STL, quindi è fisso. STEP e 3MF dichiarano i millimetri, STL non ha unità e contiene coordinate in millimetri. `eval` rilegge tutti e tre i formati e ne misura ingombro e volume. `curved_faces: chord` riduce molto i tempi delle mesh a parità di precisione.
 
 Regole valide in ogni caso:

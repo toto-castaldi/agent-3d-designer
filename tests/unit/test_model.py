@@ -2,8 +2,9 @@ import pytest
 
 from agent_3d_designer.model import find_differences
 from agent_3d_designer.solidcraft import Parameter
+from agent_3d_designer.specs import Quantity
 
-MEASURES = {"larghezza": 80.0, "spessore": 4.0}
+MEASURES = {"larghezza": Quantity(80.0), "spessore": Quantity(4.0)}
 
 
 def parameter(
@@ -40,7 +41,7 @@ def test_parameters_equal_to_the_measures_have_no_differences() -> None:
         ([parameter("larghezza", 80, used_by=())], "la geometria non lo usa"),
         (
             [parameter("larghezza", 80), parameter("raggio", 3)],
-            "raggio: valore 3 mm scritto nel modello ma assente dalle specifiche",
+            "raggio: valore 3 mm scritto nel modello ma assente dalle quote delle specifiche",
         ),
     ],
 )
@@ -50,6 +51,24 @@ def test_each_difference_is_the_only_one_reported(
     (difference,) = find_differences(MEASURES, [*parameters, SPESSORE])
 
     assert expected in difference
+
+
+@pytest.mark.parametrize(
+    ("value", "unit", "expected"),
+    [
+        (20, "deg", None),
+        (20.5, "deg", "nel modello è 20.5°, nelle specifiche 20°"),
+        (20, "mm", "deve essere deg, non mm"),
+        (20, "rad", "deve essere deg, non rad"),
+    ],
+)
+def test_angle_is_compared_in_degrees(value: float, unit: str, expected: str | None) -> None:
+    differences = find_differences(
+        {"inclinazione": Quantity(20, "deg")}, [parameter("inclinazione", value, unit=unit)]
+    )
+
+    assert len(differences) == (expected is not None)
+    assert expected is None or expected in differences[0]
 
 
 @pytest.mark.parametrize(("used_by", "count"), [(("Feature:Foro1",), 0), ((), 1), (("meta",), 1)])

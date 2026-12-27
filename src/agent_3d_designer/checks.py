@@ -12,6 +12,7 @@ from typing import Any, Protocol
 from agent_3d_designer.errors import Agent3dError
 from agent_3d_designer.projects import CHECKS_FILE
 from agent_3d_designer.solidcraft import Body, Face, Hole, Vector
+from agent_3d_designer.specs import DEGREES, MILLIMETRES
 
 type Query = Mapping[str, Any]
 # A criterion is identified by its measure and its text.
@@ -77,7 +78,7 @@ def parse(text: str, criteria: Sequence[Criterion]) -> dict[Criterion, Query]:
 
 
 def measure(query: Query, geometry: Geometry) -> list[float]:
-    """Return every value in millimetres that the query finds, or fail if it cannot be run."""
+    """Return every value that the query finds, in its unit, or fail if it cannot be run."""
     kind = query.get("query")
     if not isinstance(kind, str) or kind not in _QUERIES:
         raise Agent3dError(f"interrogazione sconosciuta: {kind!r}; ammesse: {', '.join(_QUERIES)}")
@@ -89,6 +90,11 @@ def measure(query: Query, geometry: Geometry) -> list[float]:
         if key not in {"query", "body", *required}:
             raise Agent3dError(f"{kind}: chiave sconosciuta {key}")
     return function(query, geometry)
+
+
+def unit(query: Query) -> str:
+    """Return the unit of the values that the query finds."""
+    return DEGREES if query.get("query") == "angle" else MILLIMETRES
 
 
 def describe(query: Query) -> str:
@@ -125,6 +131,26 @@ def _distance(query: Query, geometry: Geometry) -> list[float]:
         _require(_is_parallel(first.axis, second.axis), "gli assi non sono paralleli")
         return [math.hypot(*_cross(between, first.axis))]
     raise Agent3dError("distance: le facce devono essere piane o cilindriche")
+
+
+def _angle(query: Query, geometry: Geometry) -> list[float]:
+    faces = _faces(query, geometry)
+    if len(faces) != 2:
+        raise Agent3dError("angle: servono esattamente due facce")
+    first, second = faces
+    if first.normal and second.normal:
+        # Normals point out of the material: turning one gives the opening between the faces,
+        # which is the angle of the edge where they meet and tells 70 degrees from 110.
+        return [180 - _degrees_between(first.normal, second.normal)]
+    # An axis has no side, so an angle with it is at most a right one.
+    normal = first.normal or second.normal
+    axis = first.axis or second.axis
+    if normal and axis:
+        return [abs(90 - _degrees_between(normal, axis))]
+    if first.axis and second.axis:
+        angle = _degrees_between(first.axis, second.axis)
+        return [min(angle, 180 - angle)]
+    raise Agent3dError("angle: le facce devono essere piane o cilindriche")
 
 
 def _radius(query: Query, geometry: Geometry) -> list[float]:
@@ -167,6 +193,7 @@ def _min_thickness(query: Query, geometry: Geometry) -> list[float]:
 _QUERIES: dict[str, tuple[Callable[[Query, Geometry], list[float]], tuple[str, ...]]] = {
     "size": (_size, ("axis",)),
     "distance": (_distance, ("faces",)),
+    "angle": (_angle, ("faces",)),
     "diameter": (_diameter, ("faces",)),
     "radius": (_radius, ("faces",)),
     "hole_diameter": (_hole_diameter, ("features", "count")),
@@ -230,6 +257,11 @@ def _cross(a: Vector, b: Vector) -> Vector:
         a[2] * b[0] - a[0] * b[2],
         a[0] * b[1] - a[1] * b[0],
     )
+
+
+def _degrees_between(a: Vector, b: Vector) -> float:
+    # Unlike the arc cosine, it stays accurate for directions that are almost parallel.
+    return math.degrees(math.atan2(math.hypot(*_cross(a, b)), _dot(a, b)))
 
 
 def _is_parallel(a: Vector, b: Vector) -> bool:

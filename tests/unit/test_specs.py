@@ -87,6 +87,72 @@ def test_each_defect_is_the_only_one_reported(old: str, new: str, expected: str)
     assert expected in problem
 
 
+WITH_OBJECT = COMPLETE.replace(
+    "[measures]", "[object]\npalo = { value = 30, tolerance = 0.5 }\n\n[measures]"
+).replace(
+    "[assumptions]",
+    '[assumptions]\nforo = { value = 31, tolerance = 0.2, from = "palo", reason = "agio" }\n'
+    'inclinazione = { value = 20, tolerance = 0.5, unit = "deg", reason = "stabile" }',
+)
+
+
+def test_object_measures_and_angles_are_accepted() -> None:
+    assert specs.find_problems(specs.parse(WITH_OBJECT)) == []
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "expected"),
+    [
+        ("palo = { value = 30, ", "palo = { ", "misura dell'oggetto palo: manca value"),
+        ("30, tolerance = 0.5", "30", "misura dell'oggetto palo: manca tolerance"),
+        ("value = 30", "value = -1", "misura dell'oggetto palo: value deve essere"),
+        ("value = 30", 'from = "palo", value = 30', "palo contiene una chiave sconosciuta: from"),
+        ("palo =", "altezza = { value = 1, tolerance = 1 }\npalo =", "altezza compare in più"),
+        ('from = "palo"', 'from = "asta"', "foro: from rimanda a 'asta'"),
+        ('from = "palo"', 'from = "larghezza"', "foro: from rimanda a 'larghezza'"),
+        ('from = "palo"', "from = [1]", "foro: from rimanda a [1]"),
+        ('measure = "larghezza"', 'measure = "palo"', "palo è dell'oggetto"),
+        ('unit = "deg"', 'unit = "rad"', 'inclinazione: unit deve essere "mm" o "deg"'),
+        ("value = 20,", "value = 0,", "value deve essere un numero di gradi maggiore di zero"),
+        ("value = 20,", "value = 180,", "value deve essere minore di 180 gradi"),
+    ],
+)
+def test_each_defect_of_object_and_angles_is_the_only_one(
+    old: str, new: str, expected: str
+) -> None:
+    assert old in WITH_OBJECT
+    (problem,) = specs.find_problems(specs.parse(WITH_OBJECT.replace(old, new, 1)))
+
+    assert expected in problem
+
+
+def test_origin_still_to_be_asked_is_reported_once() -> None:
+    text = WITH_OBJECT.replace("palo = { value = 30, tolerance = 0.5 }", "")
+    text = text.replace("[missing]", '[missing]\npalo = "diametro"')
+
+    assert specs.find_problems(specs.parse(text)) == ["misura ancora da chiedere: palo (diametro)"]
+
+
+def test_object_measures_alone_are_not_a_part() -> None:
+    text = 'unit = "mm"\n[object]\npalo = { value = 30, tolerance = 0.5 }\n'
+
+    assert "nessuna misura" in specs.find_problems(specs.parse(text))
+
+
+def test_change_of_an_object_measure_cancels_the_confirmation() -> None:
+    confirmed = specs.confirm(WITH_OBJECT, TODAY)
+
+    with pytest.raises(Agent3dError, match="cambiate dopo la conferma"):
+        specs.check(specs.parse(confirmed.replace("value = 30", "value = 31")))
+
+
+def test_fingerprint_of_specs_in_the_first_format_does_not_change() -> None:
+    # Computed before objects and angles existed: confirmations given then must stay valid.
+    before = "sha256:4f40ab8057d9408b4641b1a44f103357ebd0cff27019af0d27bced6f46025d54"
+
+    assert specs.fingerprint(specs.parse(COMPLETE)) == before
+
+
 def test_declared_printing_constraints_are_an_answer() -> None:
     old = "constraints = []\nno_constraints = true"
     assert problems(old, 'constraints = ["senza supporti"]') == []

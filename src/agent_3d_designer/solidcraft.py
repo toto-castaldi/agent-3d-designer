@@ -26,7 +26,7 @@ INSTALL_HINT = f"Installa SolidCraft {SUPPORTED_VERSION} come indicato in README
 
 @dataclass(frozen=True)
 class Parameter:
-    """A parameter of a source model; `value` is in millimetres when it is a length."""
+    """A parameter of a source model; lengths are in millimetres and angles in degrees."""
 
     name: str
     value: float
@@ -56,8 +56,8 @@ class Body:
 class Face:
     """A face, by the name that it keeps when the parameters change.
 
-    A plane has a normal; a cylinder has a radius and the direction of its axis, and `point` is
-    on the axis.
+    A plane has a normal, which points out of the material; a cylinder has a radius and the
+    direction of its axis, and `point` is on the axis.
     """
 
     name: str

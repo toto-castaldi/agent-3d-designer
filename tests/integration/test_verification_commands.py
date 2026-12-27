@@ -255,3 +255,69 @@ def test_verification_needs_confirmed_specs_a_model_and_valid_queries(project: P
     (project / "specs.toml").write_text(SPECS, encoding="utf-8")
     assert "non ancora confermate" in run(root, "verify", "staffa").stderr
     assert not (project / "verification.toml").exists()
+
+
+WEDGE_SPECS = """\
+unit = "mm"
+description = "cuneo che regge un palo"
+[object]
+palo = { value = 30, tolerance = 0.5 }
+[measures]
+base = { value = 40, tolerance = 0.1, from = "palo" }
+inclinazione = { value = 70, tolerance = 0.5, unit = "deg" }
+[printing]
+no_constraints = true
+[[criteria]]
+check = "ingombro lungo X"
+measure = "base"
+[[criteria]]
+check = "angolo tra base e faccia inclinata"
+measure = "inclinazione"
+"""
+
+
+def test_angle_is_measured_and_object_measures_are_ignored(project: Path) -> None:
+    root = project.parent.parent
+    (project / "specs.toml").write_text(WEDGE_SPECS, encoding="utf-8")
+    assert run(root, "confirm-specs", "staffa").returncode == 0
+    save_model(
+        project,
+        ("parameters.add", {"name": "base", "expression": "40 mm"}),
+        ("parameters.add", {"name": "inclinazione", "expression": "70 deg"}),
+        ("sketch.create", {"plane": "XZ"}),
+        (
+            "sketch.line",
+            {
+                "points": [[0, 0], ["base", 0], ["base - 10 mm/tan(inclinazione)", 10], [0, 10]],
+                "closed": True,
+            },
+        ),
+        ("solid.extrude", {"distance": 20}),
+    )
+    # The same slope is seen at 70 degrees from the base and at 110 from the opposite face.
+    geometry = Geometry(project / "model.sc")
+    for side, angle in (("l1", 70), ("l3", 110)):
+        query = {"query": "angle", "faces": [f"F2:side:{side}", "F2:side:l2"]}
+        assert checks.measure(query, geometry) == pytest.approx([angle])
+    (project / "checks.toml").write_text(
+        '[[checks]]\nmeasure = "base"\ncheck = "ingombro lungo X"\nquery = "size"\naxis = "x"\n'
+        '[[checks]]\nmeasure = "inclinazione"\ncheck = "angolo tra base e faccia inclinata"\n'
+        'query = "angle"\nfaces = ["F2:side:l1", "F2:side:l2"]\n'
+    )
+
+    matching = run(root, "check-model", "staffa")
+    assert matching.returncode == 0, matching.stderr
+    assert "inclinazione = 70°" in matching.stdout
+    measured = run(root, "verify", "staffa")
+    assert measured.returncode == 0, measured.stdout + measured.stderr
+    assert rows(project)["inclinazione"]["measured"] == pytest.approx(70)
+    assert rows(project)["inclinazione"]["unit"] == "deg"
+    assert "palo" not in rows(project)
+
+    change(project, "inclinazione", "71 deg")
+    different = run(root, "check-model", "staffa")
+    assert "nel modello è 71°, nelle specifiche 70°" in different.stderr
+    wrong = run(root, "verify", "staffa")
+    assert wrong.returncode == 1
+    assert "inclinazione: non superato — atteso 70 ± 0.5°, misurato 71°" in wrong.stdout
+    assert rows(project)["base"]["outcome"] == "superato"

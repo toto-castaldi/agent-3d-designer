@@ -7,6 +7,7 @@ import os
 import re
 import tomllib
 from collections.abc import Mapping
+from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -17,11 +18,17 @@ from agent_3d_designer.projects import SPECS_FILE
 type Specs = Mapping[str, Any]
 
 CONFIRMATION = "confirmation"
+MILLIMETRES = "mm"
+DEGREES = "deg"
+# The measures of the part, which the model must have; those of the object to fit are not.
+PART_TABLES = ("measures", "assumptions")
+OBJECT = "object"
 
-_TABLES = ("missing", "measures", "assumptions", "printing", CONFIRMATION)
+_TABLES = ("missing", OBJECT, *PART_TABLES, "printing", CONFIRMATION)
 _KEYS = {"unit", "description", "criteria", *_TABLES}
-_MEASURE_KEYS = {"value", "tolerance", "tolerance_reason"}
-_ASSUMPTION_KEYS = {"value", "tolerance", "reason"}
+_OBJECT_KEYS = {"value", "tolerance", "tolerance_reason", "unit"}
+_MEASURE_KEYS = {*_OBJECT_KEYS, "from"}
+_ASSUMPTION_KEYS = {"value", "tolerance", "reason", "unit", "from"}
 _PRINTING_KEYS = {"constraints", "no_constraints"}
 _CRITERION_KEYS = {"check", "measure"}
 
@@ -34,6 +41,28 @@ _CONFIRMATION_BLOCK = re.compile(
     r"\[confirmation\][^\n]*(?:\n(?:date|fingerprint)[ \t]*=[^\n]*)*\n?",
     re.MULTILINE,
 )
+
+
+@dataclass(frozen=True)
+class Quantity:
+    """A value with its unit: millimetres for a length, degrees for an angle."""
+
+    value: float
+    unit: str = MILLIMETRES
+
+    def __str__(self) -> str:
+        return with_unit(f"{self.value:g}", self.unit)
+
+
+def with_unit(number: str, unit: str) -> str:
+    """Return a number followed by its unit, as shown to the maker."""
+    return f"{number}°" if unit == DEGREES else f"{number} {unit}"
+
+
+def entry_unit(entry: Specs) -> str:
+    """Return the unit of a measure, which is written only when it is not the usual one."""
+    unit: str = entry.get("unit", MILLIMETRES)
+    return unit
 
 
 def parse(text: str) -> dict[str, Any]:
@@ -54,7 +83,7 @@ def parse(text: str) -> dict[str, Any]:
 def find_problems(specs: Specs) -> list[str]:
     """Return everything that keeps the specs from being complete."""
     problems = _unknown_keys("il file", specs, _KEYS)
-    if specs.get("unit") != "mm":
+    if specs.get("unit") != MILLIMETRES:
         problems.append('unit deve essere "mm"')
     if not _is_text(specs.get("description")):
         problems.append("manca la descrizione del pezzo (description)")
@@ -121,13 +150,13 @@ def check_project(project: Path) -> date:
     return check(load_project(project))
 
 
-def confirmed_measures(project: Path) -> dict[str, float]:
-    """Return the value of every measure and assumption, or fail if they are not confirmed."""
+def confirmed_measures(project: Path) -> dict[str, Quantity]:
+    """Return every measure and assumption of the part, or fail if they are not confirmed."""
     specs = load_project(project)
     check(specs)
     return {
-        name: float(entry["value"])
-        for table in ("measures", "assumptions")
+        name: Quantity(float(entry["value"]), entry_unit(entry))
+        for table in PART_TABLES
         for name, entry in specs.get(table, {}).items()
     }
 
@@ -179,13 +208,14 @@ def _unknown_keys(where: str, table: Specs, known: set[str]) -> list[str]:
 
 def _measure_problems(specs: Specs) -> list[str]:
     missing = specs.get("missing", {})
+    mating = specs.get(OBJECT, {})
     measures = specs.get("measures", {})
     assumptions = specs.get("assumptions", {})
     problems = [f"misura ancora da chiedere: {name} ({what})" for name, what in missing.items()]
     if not (missing or measures or assumptions):
         problems.append("nessuna misura")
 
-    names = [*missing, *measures, *assumptions]
+    names = [*missing, *mating, *measures, *assumptions]
     for name in dict.fromkeys(names):
         if not _MEASURE_NAME.fullmatch(name):
             problems.append(
@@ -193,16 +223,29 @@ def _measure_problems(specs: Specs) -> list[str]:
                 "(usa minuscole senza accenti, cifre e _, iniziando con una lettera)"
             )
         if names.count(name) > 1:
-            problems.append(f"{name} compare in più sezioni tra missing, measures e assumptions")
+            problems.append(
+                f"{name} compare in più sezioni tra missing, object, measures e assumptions"
+            )
 
-    for name, entry in measures.items():
-        problems += _entry_problems(f"misura {name}", entry, _MEASURE_KEYS)
-        if isinstance(entry, dict) and not _is_text(entry.get("tolerance_reason", "-")):
-            problems.append(f"misura {name}: tolerance_reason è vuoto")
+    for table, where, known in (
+        (mating, "misura dell'oggetto", _OBJECT_KEYS),
+        (measures, "misura", _MEASURE_KEYS),
+    ):
+        for name, entry in table.items():
+            problems += _entry_problems(f"{where} {name}", entry, known)
+            if isinstance(entry, dict) and not _is_text(entry.get("tolerance_reason", "-")):
+                problems.append(f"{where} {name}: tolerance_reason è vuoto")
     for name, entry in assumptions.items():
         problems += _entry_problems(f"assunzione {name}", entry, _ASSUMPTION_KEYS)
         if isinstance(entry, dict) and not _is_text(entry.get("reason")):
             problems.append(f"assunzione {name}: manca il motivo (reason)")
+    for name, entry in [*measures.items(), *assumptions.items()]:
+        if not isinstance(entry, dict) or "from" not in entry:
+            continue
+        origin = entry["from"]
+        # One still to be asked is already reported as such.
+        if not isinstance(origin, str) or (origin not in mating and origin not in missing):
+            problems.append(f"{name}: from rimanda a {origin!r}, che non è una misura dell'oggetto")
     return problems
 
 
@@ -210,11 +253,17 @@ def _entry_problems(where: str, entry: object, known: set[str]) -> list[str]:
     if not isinstance(entry, dict):
         return [f"{where}: servono value e tolerance"]
     problems = _unknown_keys(where, entry, known)
+    unit = entry.get("unit", MILLIMETRES)
+    if unit not in (MILLIMETRES, DEGREES):
+        return [*problems, f'{where}: unit deve essere "mm" o "deg"']
+    kind = "gradi" if unit == DEGREES else "millimetri"
     for key in ("value", "tolerance"):
         if key not in entry:
             problems.append(f"{where}: manca {key}")
         elif not _is_positive_number(entry[key]):
-            problems.append(f"{where}: {key} deve essere un numero di millimetri maggiore di zero")
+            problems.append(f"{where}: {key} deve essere un numero di {kind} maggiore di zero")
+        elif unit == DEGREES and entry[key] >= 180:
+            problems.append(f"{where}: {key} deve essere minore di 180 gradi")
     return problems
 
 
@@ -237,9 +286,7 @@ def _criteria_problems(specs: Specs) -> list[str]:
     criteria = specs.get("criteria", [])
     if not criteria:
         return ["nessun criterio di verifica (criteria)"]
-    known_measures = {
-        name for table in ("missing", "measures", "assumptions") for name in specs.get(table, {})
-    }
+    known_measures = {name for table in ("missing", *PART_TABLES) for name in specs.get(table, {})}
     problems = []
     for number, criterion in enumerate(criteria, start=1):
         where = f"criterio {number}"
@@ -249,6 +296,8 @@ def _criteria_problems(specs: Specs) -> list[str]:
         measure = criterion.get("measure")
         if not _is_text(measure):
             problems.append(f"{where}: manca la misura a cui rimanda (measure)")
+        elif measure in specs.get(OBJECT, {}):
+            problems.append(f"{where}: {measure} è dell'oggetto, non si misura sul modello")
         elif measure not in known_measures:
             problems.append(f"{where}: la misura {measure} non esiste")
     return problems

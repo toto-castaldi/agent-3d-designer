@@ -1,3 +1,4 @@
+import math
 from typing import Any
 
 import pytest
@@ -7,6 +8,7 @@ from agent_3d_designer.errors import Agent3dError
 from agent_3d_designer.solidcraft import Body, Face, Hole
 
 WIDTH = ("larghezza", "larghezza lungo X")
+SIN_20, COS_20 = math.sin(math.radians(20)), math.cos(math.radians(20))
 X, Y, Z = (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)
 
 
@@ -29,6 +31,7 @@ class FakeGeometry:
             Face("foro1", (10, 10, -1), axis=Z, radius=2.25),
             Face("foro2", (40, 50, 3), axis=Z, radius=2.3),
             Face("traverso", (0, 0, 2), axis=Y, radius=1),
+            Face("smusso", (0, 0, 0), normal=(0, -SIN_20, COS_20)),
             Face("curva", (0, 0, 0)),
             Face("doppia", (0, 0, 0), normal=Z),
             Face("doppia", (0, 0, 1), normal=Z),
@@ -50,6 +53,14 @@ class FakeGeometry:
         ({"query": "radius", "faces": ["foro1"]}, 1, [2.25]),
         ({"query": "hole_diameter", "features": ["Foro1", "Foro2"], "count": 2}, 1, [4.5, 4.6]),
         ({"query": "min_thickness"}, 2, [4]),
+        # The opening between the faces: the two sides of a slope give different angles.
+        ({"query": "angle", "faces": ["sotto", "smusso"]}, 1, [20]),
+        ({"query": "angle", "faces": ["sopra", "smusso"]}, 1, [160]),
+        ({"query": "angle", "faces": ["sotto", "sopra"]}, 1, [0]),
+        ({"query": "angle", "faces": ["sotto", "fianco"]}, 1, [90]),
+        ({"query": "angle", "faces": ["smusso", "traverso"]}, 1, [20]),
+        ({"query": "angle", "faces": ["foro1", "smusso"]}, 1, [70]),
+        ({"query": "angle", "faces": ["foro1", "traverso"]}, 1, [90]),
         ({"query": "min_thickness", "body": "Perno"}, 2, [10]),
     ],
 )
@@ -78,6 +89,8 @@ def test_query_returns_the_values_of_the_cad(
         ({"query": "distance", "faces": ["sotto", "foro1"]}, 1, "non è parallelo"),
         ({"query": "distance", "faces": ["traverso", "foro1"]}, 1, "non sono paralleli"),
         ({"query": "distance", "faces": ["sotto", "curva"]}, 1, "piane o cilindriche"),
+        ({"query": "angle", "faces": ["sotto"]}, 1, "due facce"),
+        ({"query": "angle", "faces": ["sotto", "curva"]}, 1, "piane o cilindriche"),
         ({"query": "diameter", "faces": ["sotto"]}, 1, "non è cilindrica"),
         ({"query": "diameter", "faces": []}, 1, "elenco di nomi"),
         ({"query": "diameter", "faces": "foro1"}, 1, "elenco di nomi"),
