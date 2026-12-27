@@ -7,6 +7,7 @@ on:
     paths:
       - "showcase/**"
       - "src/agent_3d_designer/showcase.py"
+      - "src/agent_3d_designer/assets/**"
       - ".github/workflows/showcase.yml"
   workflow_dispatch:
 

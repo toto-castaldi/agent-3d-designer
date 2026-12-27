@@ -128,14 +128,14 @@ Gli export non sono in git: in un clone pulito si rigenerano con lo stesso coman
 
 ## Vetrina dei pezzi stampati
 
-I pezzi già stampati sono nella [vetrina](https://toto-castaldi.github.io/agent-3d-designer/), con foto e descrizione. Per aggiungerne o correggerne uno chiedi all'agente, da `main` senza modifiche in sospeso: «aggiungi staffa-mensola alla vetrina con la foto ~/foto/staffa.jpg». L'agente usa questi comandi:
+I pezzi già stampati sono nella [vetrina](https://toto-castaldi.github.io/agent-3d-designer/), con foto, render, modello 3D da ruotare e ingrandire e descrizione. Per aggiungerne o correggerne uno chiedi all'agente, da `main` senza modifiche in sospeso: «aggiungi staffa-mensola alla vetrina con la foto ~/foto/staffa.jpg». L'agente usa questi comandi:
 
 ```bash
 uv run agent-3d showcase-publish staffa-mensola --photo ~/foto/staffa.jpg --title "Staffa da mensola" --description "…"
 uv run agent-3d showcase-build /tmp/vetrina   # facoltativo: genera il sito in locale
 ```
 
-Il primo riduce la foto, ne toglie i metadati, poi fa commit e push su `main`; il sito si aggiorna in qualche minuto. Per attivarla in una propria copia vedi la [guida](docs/guide.md#6-vetrina-dei-pezzi-stampati-facoltativa).
+Il primo richiede un progetto con la verifica superata: riduce la foto, ne toglie i metadati, ricava render e modello 3D dal sorgente, poi fa commit e push su `main`; il sito si aggiorna in qualche minuto. Per attivarla in una propria copia vedi la [guida](docs/guide.md#6-vetrina-dei-pezzi-stampati-facoltativa).
 
 ## Uso con un agente
 

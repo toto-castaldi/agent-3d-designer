@@ -12,4 +12,4 @@ Terms used consistently in requirements, backlog and code.
 - **Parametro** (`parameter`): valore con nome del sorgente che corrisponde a una misura delle specifiche.
 - **Verifica** (`verification`): confronto tra modello e specifiche confermate, valido solo per le versioni esaminate.
 - **Export** (`export`): file STL, 3MF o STEP generato dal sorgente.
-- **Vetrina** (`showcase`): sito statico pubblico con foto e descrizione dei progetti stampati.
+- **Vetrina** (`showcase`): sito statico pubblico con foto, render, modello 3D e descrizione dei progetti stampati.

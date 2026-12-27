@@ -96,8 +96,7 @@ def require_verified(current: status.Status) -> None:
         return
     reason = current.reason or "manca il modello"
     raise Agent3dError(
-        "export rifiutato, serve una verifica valida e superata. "
-        f"Stato del progetto: {current.state} ({reason})."
+        f"serve una verifica valida e superata. Stato del progetto: {current.state} ({reason})."
     )
 
 

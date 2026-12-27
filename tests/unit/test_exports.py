@@ -94,7 +94,7 @@ def test_file_in_another_unit_is_refused() -> None:
     ],
 )
 def test_only_a_verified_model_is_exported(status: Status, reason: str) -> None:
-    with pytest.raises(Agent3dError, match="export rifiutato") as error:
+    with pytest.raises(Agent3dError, match="verifica valida") as error:
         exports.require_verified(status)
 
     assert reason in str(error.value)

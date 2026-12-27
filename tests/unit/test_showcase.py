@@ -1,4 +1,5 @@
 import io
+import re
 
 import pytest
 from PIL import Image
@@ -96,7 +97,33 @@ def test_empty_text_is_refused() -> None:
 def test_page_shows_entries_with_escaped_text() -> None:
     page = showcase.render_page([showcase.Entry("pezzo", "A & B", "<script>x</script>\n\nDue")])
 
-    assert 'src="pezzo.jpg"' in page
+    for view in ("photo.jpg", "render.jpg", "model.glb"):
+        assert f'src="pezzo/{view}"' in page
     assert "<h2>A &amp; B</h2>" in page
-    assert "<script>" not in page
+    assert "<script>x" not in page
     assert "<p>Due</p>" in page
+
+
+def test_page_loads_nothing_from_other_sites() -> None:
+    page = showcase.render_page([showcase.Entry("pezzo", "Titolo", "Testo")])
+
+    assert "camera-controls" in page
+    assert not [url for url in re.findall(r'src="([^"]*)"', page) if "//" in url]
+
+
+def test_page_lets_choose_among_several_entries() -> None:
+    entries = [showcase.Entry(name, f"Pezzo {name}", "Testo") for name in ("uno", "due")]
+
+    page = showcase.render_page(entries)
+
+    for name in ("uno", "due"):
+        assert f'<a href="#{name}"><img src="{name}/thumbnail.jpg"' in page
+        assert f'<article id="{name}">' in page
+    assert "<nav" not in showcase.render_page(entries[:1])
+
+
+def test_thumbnail_is_small() -> None:
+    data = showcase.web_photo(phone_photo(), showcase.THUMBNAIL_MAX_SIDE)
+
+    with Image.open(io.BytesIO(data)) as image:
+        assert image.size == (120, 240)
