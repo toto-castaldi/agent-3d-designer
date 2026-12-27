@@ -1,13 +1,26 @@
-# Specifiche del progetto 3D. Tutte le misure sono in millimetri.
+# Specifiche del progetto 3D. Lunghezze in millimetri, angoli in gradi.
 
 unit = "mm"
-description = "Supporto da libreria per esporre in piedi, inclinato all'indietro di circa 20 gradi, un gioco Tomy Electronic Puckman. Culla curva con labbro anteriore basso, schienale inclinato, base piana e due nervature posteriori. Angoli superiori dello schienale e spigoli del labbro arrotondati; finestra centrata nello schienale, con lati verticali fino a metà altezza e poi inclinati a 45 gradi, per stamparla senza supporti. Misure del gioco rilevate dal maker, in mm, tolleranza 0.5: diametro esterno 200; diametro del retro piatto 168; dal retro alla giunzione dei gusci 19, piedini compresi; spessore in basso, a circa 10 dal bordo, 31, piedini compresi; spessore massimo 69; dal bordo al tasto inferiore 16; sporgenza dei piedini 1.34. Ripiano della libreria: profondo 600, altezza libera 335."
+description = "Supporto da libreria per esporre in piedi, inclinato all'indietro, un gioco Tomy Electronic Puckman. Culla curva con labbro anteriore basso, schienale inclinato, base piana e due nervature posteriori. Angoli superiori dello schienale e spigoli del labbro arrotondati; finestra centrata nello schienale, con lati verticali fino a metà altezza e poi inclinati a 45 gradi, per stamparla senza supporti. Ripiano della libreria: profondo 600, altezza libera 335."
 
 # Misure necessarie ancora da chiedere al maker: che cosa serve sapere, mai un valore.
 [missing]
 
-# Misure fornite dal maker, una riga per misura; tolerance è lo scarto ammesso (±).
-# Le misure del gioco sono nella descrizione: non sono quote del supporto e non si misurano sul modello.
+# Misure del gioco, rilevate dal maker: non si misurano sul modello.
+[object]
+diametro_gioco = { value = 200.0, tolerance = 0.5 }
+# Retro piatto.
+diametro_retro = { value = 168.0, tolerance = 0.5 }
+# Dal retro alla giunzione dei gusci, piedini compresi.
+distanza_giunzione = { value = 19.0, tolerance = 0.5 }
+# A circa 10 dal bordo inferiore, piedini compresi.
+spessore_in_basso = { value = 31.0, tolerance = 0.5 }
+spessore_massimo = { value = 69.0, tolerance = 0.5 }
+# Dal bordo al tasto inferiore.
+distanza_tasto = { value = 16.0, tolerance = 0.5 }
+sporgenza_piedini = { value = 1.34, tolerance = 0.5 }
+
+# Misure del supporto fornite dal maker; tolerance è lo scarto ammesso (±).
 [measures]
 
 # Misure proposte dall'agente e accettate dal maker, con il motivo.
@@ -15,10 +28,10 @@ description = "Supporto da libreria per esporre in piedi, inclinato all'indietro
 larghezza = { value = 120.0, tolerance = 0.3, reason = "appoggio ampio, nascosto dietro il gioco largo 200" }
 profondita_base = { value = 110.0, tolerance = 0.3, reason = "il baricentro stimato del gioco cade dentro la base" }
 altezza_schienale = { value = 120.0, tolerance = 0.3, reason = "lungo l'inclinazione: supera il centro del gioco, a 100 dal bordo" }
-altezza_totale = { value = 116.8, tolerance = 0.3, reason = "con lo schienale da 120 e la base da 4 dà un'inclinazione di circa 20 gradi dalla verticale" }
-raggio_culla = { value = 101.0, tolerance = 0.3, reason = "raggio del gioco, 100, più 1 di agio" }
-larghezza_culla = { value = 32.5, tolerance = 0.3, reason = "spessore del gioco in basso, 31, più 1.5 di agio" }
-altezza_labbro = { value = 10.0, tolerance = 0.3, reason = "trattiene il gioco e lascia 6 liberi prima del tasto, a 16 dal bordo" }
+inclinazione = { value = 20.0, tolerance = 0.5, unit = "deg", reason = "inclinazione dello schienale dalla verticale, già prevista nel progetto iniziale" }
+raggio_culla = { value = 101.0, tolerance = 0.3, from = "diametro_gioco", reason = "raggio del gioco, 100, più 1 di agio" }
+larghezza_culla = { value = 32.5, tolerance = 0.3, from = "spessore_in_basso", reason = "spessore del gioco in basso, 31, più 1.5 di agio" }
+altezza_labbro = { value = 10.0, tolerance = 0.3, from = "distanza_tasto", reason = "trattiene il gioco e lascia 6 liberi prima del tasto, a 16 dal bordo" }
 piano_culla = { value = 20.0, tolerance = 0.3, reason = "tratto piano sul fondo della culla, riferimento per misurare schienale e labbro" }
 spessore = { value = 4.0, tolerance = 0.3, reason = "rigidità in PLA di base, schienale e labbro" }
 spessore_nervature = { value = 4.0, tolerance = 0.3, reason = "evitano che lo schienale fletta" }
@@ -48,8 +61,8 @@ check = "distanza tra il tratto piano della culla e la faccia superiore dello sc
 measure = "altezza_schienale"
 
 [[criteria]]
-check = "ingombro lungo Z"
-measure = "altezza_totale"
+check = "angolo tra la faccia anteriore dello schienale e la faccia posteriore, verticale, della base"
+measure = "inclinazione"
 
 [[criteria]]
 check = "raggio delle superfici curve della culla"
@@ -114,4 +127,4 @@ measure = "quota_finestra"
 # Scritta da agent-3d confirm-specs: non modificarla a mano.
 [confirmation]
 date = 2026-12-27
-fingerprint = "sha256:85a110ed3b5a49e028787daa43c085cfedcf23f5d35765bdcf4e445f924923f4"
+fingerprint = "sha256:82def37e3dcd1f926525b8ed35587be74440a134ecebf62cc0462f2196eddb14"
