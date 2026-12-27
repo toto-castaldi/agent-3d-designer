@@ -1,0 +1,32 @@
+{
+  "id": "US-011",
+  "title": "Vetrina con render e modello 3D ruotabile",
+  "version": "v0.1.0",
+  "epic": "EPIC-003",
+  "type": "User Story",
+  "priority": "P2",
+  "status": "Todo",
+  "dependencies": [
+    "US-010"
+  ],
+  "requirements": [
+    "REQ-PRJ-004",
+    "REQ-NFR-001",
+    "REQ-NFR-002"
+  ],
+  "design_references": [
+    "design/showcase",
+    "design/security",
+    "AGENTS §8"
+  ],
+  "description": "Come maker voglio che ogni pezzo della vetrina mostri la foto del risultato, il render 3D e il modello 3D da ruotare e ingrandire nel browser, per far capire meglio i miei progetti. Vale per i pezzi già pubblicati e per tutti quelli futuri.",
+  "acceptance_criteria": [
+    "Nel sito ogni voce mostra foto della stampa, render 3D e modello 3D; il modello si ruota e si ingrandisce con mouse e con le dita.",
+    "showcase-publish ricava render e modello 3D dal sorgente e rifiuta un progetto senza verifica valida e superata.",
+    "showcase-build fallisce, indicando come rimediare, se a una voce manca foto, render o modello 3D.",
+    "Il modello 3D pubblicato contiene tutti i corpi e ha l'ingombro del modello sorgente: provato con SolidCraft reale.",
+    "Il sito non carica risorse da servizi di terzi.",
+    "Le voci supporto-puckman e casa-libreria-rubick-stands hanno render e modello 3D.",
+    "La skill update-showcase descrive il nuovo contenuto ed è provata con Claude Code e con pi, o la prova mancante è dichiarata."
+  ]
+}

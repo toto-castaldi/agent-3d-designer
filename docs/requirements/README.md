@@ -33,7 +33,7 @@ La v0.1.0 è riuscita se un supporto per un oggetto reale viene progettato, veri
 - Verifica del modello rispetto alle specifiche.
 - Export riproducibile in STL, 3MF e STEP.
 - Uso dell'ambiente da parte di altri maker in una propria copia: un clone pubblicato su un proprio repository, che riceve gli aggiornamenti dall'originale.
-- Vetrina dei progetti stampati: sito statico descrittivo su GitHub Pages, con foto e descrizione.
+- Vetrina dei progetti stampati: sito statico descrittivo su GitHub Pages, con foto, render, modello 3D ruotabile e descrizione.
 
 ### Out of scope for v0.1.0
 
