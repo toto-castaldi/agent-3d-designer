@@ -1,0 +1,237 @@
+# Scritto da agent-3d verify e review-renders: non modificarlo a mano.
+# Misure in mm; angoli, con unit = "deg", in gradi.
+passed = true
+
+[fingerprints]
+specs = "sha256:3c29b12c048a1a24f4a60a37bf577e241a96581656c95b6506ba884c3f4d5984"
+source = "sha256:c322c94c595a788158a04d998c5ab33332e5560bf53282b7fcf86c220abacaa2"
+
+[[checks]]
+name = "solido"
+description = "tutti i corpi sono solidi chiusi"
+outcome = "superato"
+reason = "corpi: 1"
+
+[[checks]]
+name = "lunghezza"
+description = "ingombro lungo X"
+outcome = "superato"
+expected = 56.0
+tolerance = 0.3
+measured = 56.0
+query = "size axis=x"
+
+[[checks]]
+name = "profondita"
+description = "ingombro lungo Y, dalla faccia esterna della piastra alla punta del braccio posteriore"
+outcome = "superato"
+expected = 49.0
+tolerance = 0.3
+measured = 49.0
+query = "size axis=y"
+
+[[checks]]
+name = "altezza_piastra"
+description = "ingombro lungo Z"
+outcome = "superato"
+expected = 34.0
+tolerance = 0.3
+measured = 34.0
+query = "size axis=z"
+
+[[checks]]
+name = "spessore_piastra"
+description = "spessore della piastra"
+outcome = "superato"
+expected = 6.0
+tolerance = 0.3
+measured = 6.0
+query = "distance faces=['F22:side:l1', 'F22:side:l5']"
+
+[[checks]]
+name = "lunghezza_tratto_alto"
+description = "distanza tra il fianco esterno del braccio posteriore e il fianco del tratto alto della piastra, dal lato del braccio anteriore"
+outcome = "superato"
+expected = 36.0
+tolerance = 0.3
+measured = 36.0
+query = "distance faces=['F22:side:l12', 'F31:side:l2#[F22:top,F31:top]']"
+
+[[checks]]
+name = "larghezza_bracci"
+description = "distanza tra le due facce laterali del braccio posteriore"
+outcome = "superato"
+expected = 14.0
+tolerance = 0.3
+measured = 14.0
+query = "distance faces=['F22:start#[F22:side:l10,F22:side:l11,F22:side:l12,F22:side:l6,F22:side:l7,F22:side:l8,F22:side:l9,F27:blend(F22:side:l11|F22:side:l12),F28:blend(F22:side:l10#[F22:side:l9,F22:start,F22:top,F25:blend(F22:side:l10|F23:side~2)]|F22:side:l9),F28:blend(F22:side:l8|F22:side:l9),F31:side:l5]', 'F22:top#[F22:side:l10,F22:side:l11,F22:side:l12,F22:side:l6,F22:side:l7,F22:side:l8,F22:side:l9,F27:blend(F22:side:l11|F22:side:l12),F28:blend(F22:side:l10#[F22:side:l9,F22:start,F22:top,F25:blend(F22:side:l10|F23:side~2)]|F22:side:l9),F28:blend(F22:side:l8|F22:side:l9),F31:side:l5]']"
+
+[[checks]]
+name = "larghezza_bracci"
+description = "distanza tra le due facce laterali del braccio anteriore"
+outcome = "superato"
+expected = 14.0
+tolerance = 0.3
+measured = 14.0
+query = "distance faces=['F22:start#[F22:side:l1,F22:side:l2,F22:side:l3,F22:side:l4,F22:side:l5,F29:blend(F22:side:l2|F22:side:l3),F29:blend(F22:side:l3|F22:side:l4),F31:side:l2]', 'F22:top#[F22:side:l1,F22:side:l2,F22:side:l3,F22:side:l4,F22:side:l5,F29:blend(F22:side:l2|F22:side:l3),F29:blend(F22:side:l3|F22:side:l4),F31:side:l2]']"
+
+[[checks]]
+name = "luce"
+description = "distanza tra le facce interne dei due bracci"
+outcome = "superato"
+expected = 39.0
+tolerance = 0.3
+measured = 39.0
+query = "distance faces=['F22:side:l6', 'F22:side:l4']"
+
+[[checks]]
+name = "spessore_braccio_anteriore"
+description = "spessore del braccio anteriore"
+outcome = "superato"
+expected = 6.0
+tolerance = 0.3
+measured = 6.0
+query = "distance faces=['F22:side:l4', 'F22:side:l2']"
+
+[[checks]]
+name = "altezza_braccio_anteriore"
+description = "distanza tra la faccia esterna della piastra e la punta del braccio anteriore"
+outcome = "superato"
+expected = 18.0
+tolerance = 0.3
+measured = 18.0
+query = "distance faces=['F22:side:l1', 'F22:side:l3']"
+
+[[checks]]
+name = "spessore_braccio_posteriore"
+description = "spessore del braccio posteriore vicino alla piastra"
+outcome = "superato"
+expected = 11.0
+tolerance = 0.3
+measured = 11.0
+query = "distance faces=['F22:side:l12', 'F22:side:l6']"
+
+[[checks]]
+name = "altezza_spalla"
+description = "distanza tra la faccia esterna della piastra e la cima delle due spalle del braccio posteriore"
+outcome = "superato"
+expected = 13.332
+tolerance = 0.3
+measured = 13.332
+query = "distance faces=['F22:side:l1', 'F31:side:l5#[F22:top,F31:top]']"
+
+[[checks]]
+name = "sporgenza_punta"
+description = "distanza tra il fianco esterno del braccio posteriore e la faccia interna della sua punta"
+outcome = "superato"
+expected = 22.0
+tolerance = 0.3
+measured = 22.0
+query = "distance faces=['F22:side:l12', 'F22:side:l8']"
+
+[[checks]]
+name = "spessore_punta"
+description = "spessore della punta forata"
+outcome = "superato"
+expected = 6.0
+tolerance = 0.3
+measured = 6.0
+query = "distance faces=['F22:side:l10#[F22:side:l9,F22:start,F22:top,F25:blend(F22:side:l10|F23:side~2)]', 'F22:side:l8']"
+
+[[checks]]
+name = "inclinazione_esterna"
+description = "angolo tra la faccia inclinata esterna del braccio posteriore e la faccia esterna della piastra"
+outcome = "superato"
+expected = 19.94
+tolerance = 0.5
+measured = 19.94
+query = "angle faces=['F22:side:l11', 'F22:side:l1']"
+unit = "deg"
+
+[[checks]]
+name = "inclinazione_interna"
+description = "angolo tra la faccia inclinata interna del braccio posteriore e la faccia interna della piastra"
+outcome = "superato"
+expected = 20.43
+tolerance = 0.5
+measured = 20.43
+query = "angle faces=['F22:side:l7', 'F22:side:l5']"
+unit = "deg"
+
+[[checks]]
+name = "raggio_gomito"
+description = "raggio del gomito esterno del braccio posteriore"
+outcome = "superato"
+expected = 10.0
+tolerance = 0.3
+measured = 10.0
+query = "radius faces=['F27:blend(F22:side:l11|F22:side:l12)']"
+
+[[checks]]
+name = "quota_gomito"
+description = "distanza tra la faccia esterna della piastra e l'asse del gomito esterno"
+outcome = "superato"
+expected = 26.665
+tolerance = 0.3
+measured = 26.665
+query = "distance faces=['F22:side:l1', 'F27:blend(F22:side:l11|F22:side:l12)']"
+
+[[checks]]
+name = "diametro_foro"
+description = "diametro del foro nella punta"
+outcome = "superato"
+expected = 5.5
+tolerance = 0.3
+measured = 5.5
+query = "diameter faces=['F23:side']"
+
+[[checks]]
+name = "distanza_foro"
+description = "distanza tra l'asse del foro e l'estremità della punta forata"
+outcome = "superato"
+expected = 9.0
+tolerance = 0.3
+measured = 9.0
+query = "distance faces=['F23:side', 'F22:side:l9']"
+
+[[checks]]
+name = "raccordo_piastra"
+description = "raggio dei due spigoli arrotondati del tratto alto della piastra"
+outcome = "superato"
+expected = 3.0
+tolerance = 0.3
+measured = 3.0
+query = "radius faces=['F35:blend(F31:side:l2#[F22:start,F31:start]|F31:start)', 'F35:blend(F31:side:l2#[F22:top,F31:top]|F31:top)']"
+
+[[checks]]
+name = "raccordo_piastra"
+description = "raggio dei due spigoli arrotondati delle spalle"
+outcome = "superato"
+expected = 3.0
+tolerance = 0.3
+measured = 3.0
+query = "radius faces=['F34:blend(F31:side:l5#[F22:start,F31:start]|F31:start)', 'F34:blend(F31:side:l5#[F22:top,F31:top]|F31:top)']"
+
+[[checks]]
+name = "raccordo_punta_posteriore"
+description = "raggio dei due spigoli della punta forata"
+outcome = "superato"
+expected = 2.0
+tolerance = 0.3
+measured = 2.0
+query = "radius faces=['F28:blend(F22:side:l10#[F22:side:l9,F22:start,F22:top,F25:blend(F22:side:l10|F23:side~2)]|F22:side:l9)', 'F28:blend(F22:side:l8|F22:side:l9)']"
+
+[[checks]]
+name = "raccordo_punta_anteriore"
+description = "raggio dei due spigoli della punta del braccio anteriore"
+outcome = "superato"
+expected = 2.7
+tolerance = 0.3
+measured = 2.7
+query = "radius faces=['F29:blend(F22:side:l3|F22:side:l4)', 'F29:blend(F22:side:l2|F22:side:l3)']"
+
+[[checks]]
+name = "render"
+description = "il pezzo nei render è quello descritto nelle specifiche"
+outcome = "superato"
+reason = "piastra con tratto alto smussato, braccio anteriore corto e dritto, braccio posteriore con gomito arrotondato, piega verso l'interno e punta con un foro a bordi arrotondati, due spalle ai lati, bracci centrati sulla piastra; nessuna parte mancante o staccata"

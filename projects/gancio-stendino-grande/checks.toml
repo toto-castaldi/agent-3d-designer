@@ -1,0 +1,145 @@
+# Come si misura sul modello ogni criterio di specs.toml.
+
+[[checks]]
+measure = "lunghezza"
+check = "ingombro lungo X"
+query = "size"
+axis = "x"
+
+[[checks]]
+measure = "profondita"
+check = "ingombro lungo Y, dalla faccia esterna della piastra alla punta del braccio posteriore"
+query = "size"
+axis = "y"
+
+[[checks]]
+measure = "altezza_piastra"
+check = "ingombro lungo Z"
+query = "size"
+axis = "z"
+
+[[checks]]
+measure = "spessore_piastra"
+check = "spessore della piastra"
+query = "distance"
+faces = ["F22:side:l1", "F22:side:l5"]
+
+[[checks]]
+measure = "lunghezza_tratto_alto"
+check = "distanza tra il fianco esterno del braccio posteriore e il fianco del tratto alto della piastra, dal lato del braccio anteriore"
+query = "distance"
+faces = ["F22:side:l12", "F31:side:l2#[F22:top,F31:top]"]
+
+[[checks]]
+measure = "larghezza_bracci"
+check = "distanza tra le due facce laterali del braccio posteriore"
+query = "distance"
+faces = ["F22:start#[F22:side:l10,F22:side:l11,F22:side:l12,F22:side:l6,F22:side:l7,F22:side:l8,F22:side:l9,F27:blend(F22:side:l11|F22:side:l12),F28:blend(F22:side:l10#[F22:side:l9,F22:start,F22:top,F25:blend(F22:side:l10|F23:side~2)]|F22:side:l9),F28:blend(F22:side:l8|F22:side:l9),F31:side:l5]", "F22:top#[F22:side:l10,F22:side:l11,F22:side:l12,F22:side:l6,F22:side:l7,F22:side:l8,F22:side:l9,F27:blend(F22:side:l11|F22:side:l12),F28:blend(F22:side:l10#[F22:side:l9,F22:start,F22:top,F25:blend(F22:side:l10|F23:side~2)]|F22:side:l9),F28:blend(F22:side:l8|F22:side:l9),F31:side:l5]"]
+
+[[checks]]
+measure = "larghezza_bracci"
+check = "distanza tra le due facce laterali del braccio anteriore"
+query = "distance"
+faces = ["F22:start#[F22:side:l1,F22:side:l2,F22:side:l3,F22:side:l4,F22:side:l5,F29:blend(F22:side:l2|F22:side:l3),F29:blend(F22:side:l3|F22:side:l4),F31:side:l2]", "F22:top#[F22:side:l1,F22:side:l2,F22:side:l3,F22:side:l4,F22:side:l5,F29:blend(F22:side:l2|F22:side:l3),F29:blend(F22:side:l3|F22:side:l4),F31:side:l2]"]
+
+[[checks]]
+measure = "luce"
+check = "distanza tra le facce interne dei due bracci"
+query = "distance"
+faces = ["F22:side:l6", "F22:side:l4"]
+
+[[checks]]
+measure = "spessore_braccio_anteriore"
+check = "spessore del braccio anteriore"
+query = "distance"
+faces = ["F22:side:l4", "F22:side:l2"]
+
+[[checks]]
+measure = "altezza_braccio_anteriore"
+check = "distanza tra la faccia esterna della piastra e la punta del braccio anteriore"
+query = "distance"
+faces = ["F22:side:l1", "F22:side:l3"]
+
+[[checks]]
+measure = "spessore_braccio_posteriore"
+check = "spessore del braccio posteriore vicino alla piastra"
+query = "distance"
+faces = ["F22:side:l12", "F22:side:l6"]
+
+[[checks]]
+measure = "altezza_spalla"
+check = "distanza tra la faccia esterna della piastra e la cima delle due spalle del braccio posteriore"
+query = "distance"
+faces = ["F22:side:l1", "F31:side:l5#[F22:top,F31:top]"]
+
+[[checks]]
+measure = "sporgenza_punta"
+check = "distanza tra il fianco esterno del braccio posteriore e la faccia interna della sua punta"
+query = "distance"
+faces = ["F22:side:l12", "F22:side:l8"]
+
+[[checks]]
+measure = "spessore_punta"
+check = "spessore della punta forata"
+query = "distance"
+faces = ["F22:side:l10#[F22:side:l9,F22:start,F22:top,F25:blend(F22:side:l10|F23:side~2)]", "F22:side:l8"]
+
+[[checks]]
+measure = "inclinazione_esterna"
+check = "angolo tra la faccia inclinata esterna del braccio posteriore e la faccia esterna della piastra"
+query = "angle"
+faces = ["F22:side:l11", "F22:side:l1"]
+
+[[checks]]
+measure = "inclinazione_interna"
+check = "angolo tra la faccia inclinata interna del braccio posteriore e la faccia interna della piastra"
+query = "angle"
+faces = ["F22:side:l7", "F22:side:l5"]
+
+[[checks]]
+measure = "raggio_gomito"
+check = "raggio del gomito esterno del braccio posteriore"
+query = "radius"
+faces = ["F27:blend(F22:side:l11|F22:side:l12)"]
+
+[[checks]]
+measure = "quota_gomito"
+check = "distanza tra la faccia esterna della piastra e l'asse del gomito esterno"
+query = "distance"
+faces = ["F22:side:l1", "F27:blend(F22:side:l11|F22:side:l12)"]
+
+[[checks]]
+measure = "diametro_foro"
+check = "diametro del foro nella punta"
+query = "diameter"
+faces = ["F23:side"]
+
+[[checks]]
+measure = "distanza_foro"
+check = "distanza tra l'asse del foro e l'estremità della punta forata"
+query = "distance"
+faces = ["F23:side", "F22:side:l9"]
+
+[[checks]]
+measure = "raccordo_piastra"
+check = "raggio dei due spigoli arrotondati del tratto alto della piastra"
+query = "radius"
+faces = ["F35:blend(F31:side:l2#[F22:start,F31:start]|F31:start)", "F35:blend(F31:side:l2#[F22:top,F31:top]|F31:top)"]
+
+[[checks]]
+measure = "raccordo_piastra"
+check = "raggio dei due spigoli arrotondati delle spalle"
+query = "radius"
+faces = ["F34:blend(F31:side:l5#[F22:start,F31:start]|F31:start)", "F34:blend(F31:side:l5#[F22:top,F31:top]|F31:top)"]
+
+[[checks]]
+measure = "raccordo_punta_posteriore"
+check = "raggio dei due spigoli della punta forata"
+query = "radius"
+faces = ["F28:blend(F22:side:l10#[F22:side:l9,F22:start,F22:top,F25:blend(F22:side:l10|F23:side~2)]|F22:side:l9)", "F28:blend(F22:side:l8|F22:side:l9)"]
+
+[[checks]]
+measure = "raccordo_punta_anteriore"
+check = "raggio dei due spigoli della punta del braccio anteriore"
+query = "radius"
+faces = ["F29:blend(F22:side:l3|F22:side:l4)", "F29:blend(F22:side:l2|F22:side:l3)"]

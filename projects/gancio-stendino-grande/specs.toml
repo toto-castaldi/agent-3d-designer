@@ -1,0 +1,145 @@
+# Specifiche del progetto 3D. Lunghezze in millimetri, angoli in gradi.
+
+unit = "mm"
+description = "Gancio che appende uno stendino a parete a un gancio metallico, ricostruito dal modello FreeCAD del maker (gancio-stendino-grande) e riconosciuto nella foto dei due pezzi montati. Una piastra passa sotto il profilo dello stendino e due bracci lo stringono ai lati: quello anteriore è corto e dritto; quello posteriore è più lungo, piega verso l'interno e finisce con una punta forata in cui entra il gancio metallico. I bracci sono più stretti della piastra e centrati sulla sua altezza; il foro è centrato sulla larghezza del braccio. Alla base del braccio posteriore la piastra sale con due spalle, una per lato. Quote senza misura propria, perché non si misurano con i controlli disponibili, che seguono altre quote: smussi a 45 gradi tra il tratto alto della piastra e il braccio anteriore, e tra la spalla superiore (lato +Z) e il braccio posteriore, pari a metà del gradino tra piastra e bracci; smusso a 45 gradi della spalla inferiore (lato -Z), pari allo spessore della piastra; spigolo interno del braccio posteriore, dove comincia la faccia inclinata, distante dall'asse del foro quanto lo spessore del braccio posteriore; bordi arrotondati del foro, con il raggio degli spigoli della piastra all'esterno e quello degli spigoli della punta forata all'interno."
+
+# Misure necessarie ancora da chiedere al maker: che cosa serve sapere, mai un valore.
+[missing]
+
+# La larghezza del profilo dello stendino non è nota: la luce tra i bracci riprende quella del pezzo stampato.
+[object]
+
+# Misure del pezzo, lette dal modello FreeCAD originale del maker; tolerance è lo scarto ammesso (±).
+[measures]
+lunghezza = { value = 56.0, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+profondita = { value = 49.0, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+altezza_piastra = { value = 34.0, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+spessore_piastra = { value = 6.0, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+lunghezza_tratto_alto = { value = 36.0, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+larghezza_bracci = { value = 14.0, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+luce = { value = 39.0, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+spessore_braccio_anteriore = { value = 6.0, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+altezza_braccio_anteriore = { value = 18.0, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+spessore_braccio_posteriore = { value = 11.0, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+altezza_spalla = { value = 13.332, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+sporgenza_punta = { value = 22.0, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+spessore_punta = { value = 6.0, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+inclinazione_esterna = { value = 19.94, tolerance = 0.5, unit = "deg", tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+inclinazione_interna = { value = 20.43, tolerance = 0.5, unit = "deg", tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+raggio_gomito = { value = 10.0, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+quota_gomito = { value = 26.665, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+diametro_foro = { value = 5.5, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+distanza_foro = { value = 9.0, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+raccordo_piastra = { value = 3.0, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+raccordo_punta_posteriore = { value = 2.0, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+raccordo_punta_anteriore = { value = 2.7, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+
+# Misure proposte dall'agente e accettate dal maker, con il motivo.
+[assumptions]
+
+[printing]
+constraints = ["materiale ABS, come nel 3MF originale", "stampante Bambu Lab P1S", "ugello 0.4 mm", "supporti attivi, come nel 3MF originale", "6 pareti e riempimento al 40%, come nel 3MF originale"]
+no_constraints = false
+
+# Criteri di verifica
+
+[[criteria]]
+check = "ingombro lungo X"
+measure = "lunghezza"
+
+[[criteria]]
+check = "ingombro lungo Y, dalla faccia esterna della piastra alla punta del braccio posteriore"
+measure = "profondita"
+
+[[criteria]]
+check = "ingombro lungo Z"
+measure = "altezza_piastra"
+
+[[criteria]]
+check = "spessore della piastra"
+measure = "spessore_piastra"
+
+[[criteria]]
+check = "distanza tra il fianco esterno del braccio posteriore e il fianco del tratto alto della piastra, dal lato del braccio anteriore"
+measure = "lunghezza_tratto_alto"
+
+[[criteria]]
+check = "distanza tra le due facce laterali del braccio posteriore"
+measure = "larghezza_bracci"
+
+[[criteria]]
+check = "distanza tra le due facce laterali del braccio anteriore"
+measure = "larghezza_bracci"
+
+[[criteria]]
+check = "distanza tra le facce interne dei due bracci"
+measure = "luce"
+
+[[criteria]]
+check = "spessore del braccio anteriore"
+measure = "spessore_braccio_anteriore"
+
+[[criteria]]
+check = "distanza tra la faccia esterna della piastra e la punta del braccio anteriore"
+measure = "altezza_braccio_anteriore"
+
+[[criteria]]
+check = "spessore del braccio posteriore vicino alla piastra"
+measure = "spessore_braccio_posteriore"
+
+[[criteria]]
+check = "distanza tra la faccia esterna della piastra e la cima delle due spalle del braccio posteriore"
+measure = "altezza_spalla"
+
+[[criteria]]
+check = "distanza tra il fianco esterno del braccio posteriore e la faccia interna della sua punta"
+measure = "sporgenza_punta"
+
+[[criteria]]
+check = "spessore della punta forata"
+measure = "spessore_punta"
+
+[[criteria]]
+check = "angolo tra la faccia inclinata esterna del braccio posteriore e la faccia esterna della piastra"
+measure = "inclinazione_esterna"
+
+[[criteria]]
+check = "angolo tra la faccia inclinata interna del braccio posteriore e la faccia interna della piastra"
+measure = "inclinazione_interna"
+
+[[criteria]]
+check = "raggio del gomito esterno del braccio posteriore"
+measure = "raggio_gomito"
+
+[[criteria]]
+check = "distanza tra la faccia esterna della piastra e l'asse del gomito esterno"
+measure = "quota_gomito"
+
+[[criteria]]
+check = "diametro del foro nella punta"
+measure = "diametro_foro"
+
+[[criteria]]
+check = "distanza tra l'asse del foro e l'estremità della punta forata"
+measure = "distanza_foro"
+
+[[criteria]]
+check = "raggio dei due spigoli arrotondati del tratto alto della piastra"
+measure = "raccordo_piastra"
+
+[[criteria]]
+check = "raggio dei due spigoli arrotondati delle spalle"
+measure = "raccordo_piastra"
+
+[[criteria]]
+check = "raggio dei due spigoli della punta forata"
+measure = "raccordo_punta_posteriore"
+
+[[criteria]]
+check = "raggio dei due spigoli della punta del braccio anteriore"
+measure = "raccordo_punta_anteriore"
+
+# Scritta da agent-3d confirm-specs: non modificarla a mano.
+[confirmation]
+date = 2026-12-28
+fingerprint = "sha256:3c29b12c048a1a24f4a60a37bf577e241a96581656c95b6506ba884c3f4d5984"
