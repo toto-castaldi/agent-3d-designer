@@ -1,6 +1,6 @@
 # Showcase
 
-La vetrina dei progetti stampati è un sito statico su GitHub Pages: una sola pagina che per ogni pezzo mostra titolo, descrizione e tre sezioni: foto, modelli 3D ruotabili e render.
+La vetrina dei progetti stampati è un sito statico su GitHub Pages: una sola pagina con il catalogo dei pezzi e, per ognuno, una scheda con titolo, descrizione e tre sezioni: foto, modelli 3D ruotabili e render.
 
 ## File
 
@@ -25,11 +25,16 @@ showcase/<account>/<progetto>/
 
 La pagina usa il componente [`model-viewer`](https://modelviewer.dev/) 4.4.0 (licenza Apache 2.0), copiato senza modifiche, salvo il riferimento alla source map, in `src/agent_3d_designer/assets/` e servito dal sito stesso: niente CDN e niente librerie da compilare. Gestisce rotazione e ingrandimento con mouse, dita e tastiera. Per aggiornarlo si sostituiscono `model-viewer.min.js` e la licenza con quelli del pacchetto npm `@google/model-viewer`. Il componente scaricherebbe decodificatori esterni solo per modelli compressi, che SolidCraft non produce.
 
-La pagina contiene tutti i pezzi ma ne mostra uno solo: quello indicato da `#<progetto>` nell'indirizzo, altrimenti uno scelto a caso a ogni caricamento. Il selettore è una fila di collegamenti `#<progetto>` con titolo e miniatura, che `showcase-build` ricava dalla prima foto; con un solo pezzo non compare. Le immagini dei pezzi nascosti non si scaricano.
+La pagina contiene il catalogo e tutte le schede, ma mostra una cosa sola: la scheda indicata da `#<progetto>` nell'indirizzo, altrimenti il catalogo. Quello che è nascosto non si scarica.
+
+- **Catalogo:** griglia di collegamenti `#<progetto>` in ordine alfabetico, con titolo e miniatura quadrata; due colonne su telefono, quante ne entrano sugli schermi più larghi. `showcase-build` ricava la miniatura dalla prima foto, con il lato maggiore di al massimo 480 pixel perché resti nitida sugli schermi ad alta densità; si scarica quando sta per diventare visibile.
+- **Scheda:** in alto ha i collegamenti a tutti i pezzi (`#`), al precedente e al successivo, in cerchio. Si apre sempre dall'inizio.
+- **Posizione:** lo script salva in `sessionStorage` il punto del catalogo da cui si parte e lo ripristina al ritorno, anche dopo aver aperto una foto a tutta pagina.
+- **Un solo pezzo:** si vede la sua scheda, senza catalogo né collegamenti ad altri pezzi.
 
 Le tre sezioni occupano lo stesso riquadro e si cambia dall'una all'altra solo con i pulsanti che ne portano il nome. Ogni sezione scorre i propri elementi con le frecce ai suoi lati, che compaiono con almeno due elementi insieme a nome del corpo e posizione; dopo l'ultimo si torna al primo. Foto e render si scorrono anche con il dito; sul modello 3D il dito lo ruota, quindi si usano le frecce. I modelli si scaricano quando diventano visibili.
 
-Senza JavaScript la pagina elenca tutti i pezzi e il selettore porta a quello scelto; pulsanti e frecce non compaiono, le sezioni stanno una sotto l'altra e si scorrono lo stesso; si vedono foto e render.
+Senza JavaScript il catalogo sta in cima e i suoi collegamenti portano alle schede, elencate sotto; pulsanti e frecce non compaiono, le sezioni stanno una sotto l'altra e si scorrono lo stesso; si vedono foto e render.
 
 ## Pubblicazione
 
