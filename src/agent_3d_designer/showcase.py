@@ -19,11 +19,8 @@ from agent_3d_designer.projects import PROJECTS_DIR
 
 SHOWCASE_DIR = "showcase"
 ENTRY_FILE = "entry.toml"
-PHOTO_FILE = "photo.jpg"
-RENDER_FILE = "render.jpg"
-MODEL_FILE = "model.glb"
-# Every entry shows all of them.
-VIEW_FILES = (PHOTO_FILE, RENDER_FILE, MODEL_FILE)
+# The only photo of an entry written before entries could have several.
+LEGACY_PHOTO_FILE = "photo.jpg"
 RENDER_VIEW = "iso"
 # Served by the site itself, so that visitors contact no other service.
 VIEWER_FILES = ("model-viewer.min.js", "model-viewer.LICENSE")
@@ -45,6 +42,30 @@ class Entry:
     name: str
     title: str
     description: str
+    photos: int
+    bodies: tuple[str, ...]
+
+    @property
+    def files(self) -> list[str]:
+        """The files that the page needs, in the order in which it shows them."""
+        numbers = range(1, len(self.bodies) + 1)
+        return [
+            *(photo_file(number) for number in range(1, self.photos + 1)),
+            *(model_file(number) for number in numbers),
+            *(render_file(number) for number in numbers),
+        ]
+
+
+def photo_file(number: int) -> str:
+    return f"photo-{number}.jpg"
+
+
+def model_file(number: int) -> str:
+    return f"model-{number}.glb"
+
+
+def render_file(number: int) -> str:
+    return f"render-{number}.jpg"
 
 
 def owner_from_url(url: str) -> str:
@@ -76,12 +97,20 @@ def web_photo(original: bytes, max_side: int = PHOTO_MAX_SIDE) -> bytes:
     return output.getvalue()
 
 
-def format_entry(title: str, description: str) -> str:
-    """Return the content of entry.toml."""
+def check_text(title: str, description: str) -> None:
     if not title.strip() or not description.strip():
         raise Agent3dError("titolo e descrizione della vetrina non possono essere vuoti.")
-    # A JSON string is also a valid TOML basic string.
-    values = {"title": title.strip(), "description": description.strip()}
+
+
+def format_entry(entry: Entry) -> str:
+    """Return the content of entry.toml."""
+    values = {
+        "title": entry.title,
+        "description": entry.description,
+        "photos": entry.photos,
+        "bodies": list(entry.bodies),
+    }
+    # A JSON string, number or list of strings is also valid TOML.
     return "".join(f"{k} = {json.dumps(v, ensure_ascii=False)}\n" for k, v in values.items())
 
 
@@ -93,7 +122,18 @@ def parse_entry(name: str, content: str) -> Entry:
     title, description = data.get("title"), data.get("description")
     if not isinstance(title, str) or not isinstance(description, str):
         raise Agent3dError(f"voce della vetrina {name!r} senza titolo o descrizione.")
-    return Entry(name, title, description)
+    photos, bodies = data.get("photos"), data.get("bodies")
+    if (
+        type(photos) is not int
+        or photos < 1
+        or not isinstance(bodies, list)
+        or not bodies
+        or not all(isinstance(body, str) for body in bodies)
+    ):
+        raise Agent3dError(
+            f"la voce {name!r} non indica foto e corpi: ripubblicala con agent-3d showcase-publish."
+        )
+    return Entry(name, title, description, photos, tuple(bodies))
 
 
 def render_page(entries: list[Entry]) -> str:
@@ -105,11 +145,31 @@ def render_page(entries: list[Entry]) -> str:
             for line in entry.description.splitlines()
             if line.strip()
         )
-        articles.append(
-            _ARTICLE.format(
-                name=html.escape(entry.name), title=html.escape(entry.title), text=paragraphs
+        name, title = html.escape(entry.name), html.escape(entry.title)
+        photos = [
+            _IMAGE.format(file=f"{name}/{photo_file(number)}", label="", alt=f"Foto: {title}")
+            for number in range(1, entry.photos + 1)
+        ]
+        models, renders = [], []
+        for number, body in enumerate(entry.bodies, 1):
+            # The name of the only body says nothing to a visitor.
+            label = html.escape(body) if len(entry.bodies) > 1 else ""
+            what = f"{title}, {label}" if label else title
+            models.append(
+                _MODEL.format(
+                    file=f"{name}/{model_file(number)}", label=label, alt=f"Modello 3D: {what}"
+                )
             )
+            renders.append(
+                _IMAGE.format(
+                    file=f"{name}/{render_file(number)}", label=label, alt=f"Render 3D: {what}"
+                )
+            )
+        sections = "\n".join(
+            _SECTION.format(section=section, items="\n".join(items))
+            for section, items in (("Foto", photos), ("Modello 3D", models), ("Render", renders))
         )
+        articles.append(_ARTICLE.format(name=name, title=title, text=paragraphs, sections=sections))
     if len(entries) > 1:
         links = "\n".join(
             _LINK.format(name=html.escape(entry.name), title=html.escape(entry.title))
@@ -130,16 +190,16 @@ def build_site(root: Path, owner: str, output: Path) -> list[Entry]:
             raise Agent3dError(f"{output} non è vuota: indica una cartella nuova.")
         for path in sorted(folder.glob(f"*/{ENTRY_FILE}")):
             entry = parse_entry(path.parent.name, path.read_text(encoding="utf-8"))
-            missing = [name for name in VIEW_FILES if not (path.parent / name).is_file()]
+            missing = [name for name in entry.files if not (path.parent / name).is_file()]
             if missing:
                 raise Agent3dError(
                     f"alla voce {entry.name!r} manca {', '.join(missing)}: "
                     "ripubblicala con agent-3d showcase-publish."
                 )
             (output / entry.name).mkdir()
-            for name in VIEW_FILES:
+            for name in entry.files:
                 (output / entry.name / name).write_bytes((path.parent / name).read_bytes())
-            thumbnail = web_photo((path.parent / PHOTO_FILE).read_bytes(), THUMBNAIL_MAX_SIDE)
+            thumbnail = web_photo((path.parent / photo_file(1)).read_bytes(), THUMBNAIL_MAX_SIDE)
             (output / entry.name / THUMBNAIL_FILE).write_bytes(thumbnail)
             entries.append(entry)
         entries.sort(key=lambda entry: entry.title.casefold())
@@ -152,44 +212,63 @@ def build_site(root: Path, owner: str, output: Path) -> list[Entry]:
     return entries
 
 
-def draw_views(project: Path) -> dict[str, bytes]:
-    """Return the web render and the 3D model of a verified project, drawn from its source."""
+def draw_bodies(project: Path) -> tuple[tuple[str, ...], dict[str, bytes]]:
+    """Return the bodies of a verified project and, for each, its 3D model and web render."""
     exports.require_verified(status.read_status(project))
     source = model.find_source(project)
     solidcraft.check_version()
+    names = tuple(body.name for body in solidcraft.Geometry(source).bodies)
+    if not names:
+        raise Agent3dError(f"{source} non contiene corpi.")
+    files = {}
     with tempfile.TemporaryDirectory(prefix="agent-3d-") as temporary:
-        image, viewer_model = Path(temporary, "render.png"), Path(temporary, MODEL_FILE)
-        solidcraft.render(source, image, RENDER_VIEW)
-        solidcraft.export_viewer_model(source, viewer_model)
+        viewer_model, alone, image = (
+            Path(temporary, name) for name in ("body.glb", "body.step", "body.png")
+        )
         try:
-            return {
-                RENDER_FILE: web_photo(image.read_bytes()),
-                MODEL_FILE: viewer_model.read_bytes(),
-            }
+            for number, name in enumerate(names, 1):
+                solidcraft.export_body(source, name, viewer_model, None)
+                # A snapshot draws every body of its input: this one has a single body.
+                solidcraft.export_body(source, name, alone, None)
+                solidcraft.render(alone, image, RENDER_VIEW)
+                files[model_file(number)] = viewer_model.read_bytes()
+                files[render_file(number)] = web_photo(image.read_bytes())
         except OSError as error:
             raise Agent3dError(f"SolidCraft non ha creato {error.filename}.") from error
+    return names, files
 
 
-def publish(root: Path, name: str, photo: Path | None, title: str, description: str) -> bool:
-    """Commit and push the entry of a project on main; return False if nothing changed."""
-    content = format_entry(title, description)
+def publish(root: Path, name: str, photos: list[Path], title: str, description: str) -> bool:
+    """Commit and push the entry of a project on main; return False if nothing changed.
+
+    Without photos the entry keeps those that it has.
+    """
+    check_text(title, description)
     owner = origin_owner(root)
     _require_synced_main(root)
 
     folder = root / SHOWCASE_DIR / owner / name
-    if photo is None and not (folder / PHOTO_FILE).is_file():
-        raise Agent3dError(f"{name} non è ancora nella vetrina: indica la fotografia con --photo.")
     try:
-        files = {PHOTO_FILE: web_photo(photo.read_bytes())} if photo else {}
+        if photos:
+            images = [web_photo(photo.read_bytes()) for photo in photos]
+        else:
+            images = [photo.read_bytes() for photo in _current_photos(folder)]
     except OSError as error:
-        raise Agent3dError(f"impossibile leggere {photo}: {error.strerror}.") from error
+        raise Agent3dError(f"impossibile leggere {error.filename}: {error.strerror}.") from error
+    if not images:
+        raise Agent3dError(f"{name} non è ancora nella vetrina: indica le fotografie con --photo.")
 
-    files |= draw_views(root / PROJECTS_DIR / name)
+    bodies, files = draw_bodies(root / PROJECTS_DIR / name)
+    files |= {photo_file(number): image for number, image in enumerate(images, 1)}
+    entry = Entry(name, title.strip(), description.strip(), len(images), bodies)
+    files[ENTRY_FILE] = format_entry(entry).encode()
 
     relative = folder.relative_to(root).as_posix()
     try:
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / ENTRY_FILE).write_text(content, encoding="utf-8")
+        for old in folder.iterdir():
+            if old.name not in files:
+                old.unlink()
         for file, data in files.items():
             (folder / file).write_bytes(data)
         _git(root, "add", "--", relative)
@@ -210,6 +289,15 @@ def publish(root: Path, name: str, photo: Path | None, title: str, description: 
             f"voce salvata in un commit locale ma non pubblicata. {error}"
         ) from error
     return True
+
+
+def _current_photos(folder: Path) -> list[Path]:
+    """Return the photos of a published entry, in order."""
+    photos: list[Path] = []
+    while (photo := folder / photo_file(len(photos) + 1)).is_file():
+        photos.append(photo)
+    legacy = folder / LEGACY_PHOTO_FILE
+    return photos or ([legacy] if legacy.is_file() else [])
 
 
 def origin_owner(root: Path) -> str:
@@ -243,24 +331,35 @@ def _git(root: Path, *args: str) -> str:
 _LINK = """\
 <a href="#{name}"><img src="{name}/thumbnail.jpg" alt=""><span>{title}</span></a>"""
 
-_ARTICLE = """\
-<article id="{name}">
-<div class="carousel" role="group" aria-label="Viste: {title}">
-<div class="track">
-<a href="{name}/photo.jpg"><img src="{name}/photo.jpg" loading="lazy" alt="Foto: {title}"></a>
-<model-viewer src="{name}/model.glb" alt="Modello 3D: {title}" camera-controls \
+_IMAGE = """\
+<a href="{file}" data-label="{label}"><img src="{file}" loading="lazy" alt="{alt}"></a>"""
+
+_MODEL = """\
+<model-viewer src="{file}" data-label="{label}" alt="{alt}" camera-controls \
 camera-orbit="35deg 65deg 125%" min-field-of-view="8deg" interaction-prompt="none" \
 touch-action="pan-y" exposure="0.7">
-<p class="hint">Trascina per ruotare, zoom con rotellina o due dita</p></model-viewer>
-<a href="{name}/render.jpg"><img src="{name}/render.jpg" loading="lazy" \
-alt="Render 3D: {title}"></a>
+<p class="hint">Trascina per ruotare, zoom con rotellina o due dita</p></model-viewer>"""
+
+_SECTION = """\
+<section aria-label="{section}">
+<div class="stage">
+<div class="track">
+{items}
 </div>
+<button type="button" data-step="-1" aria-label="Precedente" hidden>&lsaquo;</button>
+<button type="button" data-step="1" aria-label="Successivo" hidden>&rsaquo;</button>
+</div>
+<p class="caption" aria-live="polite" hidden></p>
+</section>"""
+
+_ARTICLE = """\
+<article id="{name}">
+<div class="gallery" role="group" aria-label="Viste: {title}">
+{sections}
 <div class="views" hidden>
-<button type="button" data-step="-1" aria-label="Vista precedente">&lsaquo;</button>
-<button type="button" data-view="0">Foto</button>
-<button type="button" data-view="1">Modello 3D</button>
-<button type="button" data-view="2">Render</button>
-<button type="button" data-step="1" aria-label="Vista successiva">&rsaquo;</button>
+<button type="button">Foto</button>
+<button type="button">Modello 3D</button>
+<button type="button">Render</button>
 </div>
 </div>
 <div><h2>{title}</h2>{text}</div>
@@ -301,6 +400,16 @@ nav img { flex: none; width: 3.5rem; height: 3.5rem; object-fit: cover; }
 article[hidden] { display: none; }
 article { display: grid; gap: 1.5rem; padding: 2rem 0; border-top: 1px solid var(--line); }
 article > * { min-width: 0; }
+section[hidden], .stage button[hidden], .caption[hidden] { display: none; }
+.stage { position: relative; }
+.stage button { position: absolute; top: calc(50% - 1.5rem); width: 3rem; height: 3rem; padding: 0;
+  border: 0; background: rgb(20 25 29 / .72); color: #fff; font: 1.75rem/1 system-ui, sans-serif;
+  cursor: pointer; }
+.stage button:hover { background: #14191d; }
+.stage [data-step="-1"] { left: 0; }
+.stage [data-step="1"] { right: 0; }
+.gallery .caption { max-width: none; margin: 0; padding: .5rem 0; color: var(--soft);
+  font-size: .9375rem; text-align: center; }
 .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
   background: var(--stage); }
 .track > * { flex: 0 0 100%; width: 100%; height: auto; aspect-ratio: 4 / 3;
@@ -313,7 +422,6 @@ model-viewer { background: var(--stage); cursor: grab; --progress-bar-height: 0;
 .views button { flex: 1 1 auto; min-height: 2.75rem; padding: 0 .5rem; border: 0;
   border-bottom: 3px solid transparent; background: none; color: var(--soft); font: inherit;
   cursor: pointer; }
-.views [data-step] { flex: 0 0 2.75rem; font-size: 1.5rem; line-height: 1; }
 .views button:hover { color: var(--ink); }
 .views [aria-current] { border-color: var(--accent); color: var(--ink); }
 .track .hint { position: absolute; inset: 0 0 auto; max-width: none; margin: 0; padding: .5rem;
@@ -342,32 +450,51 @@ footer { padding-top: .5rem; padding-bottom: 3rem;
 <a href="https://github.com/toto-castaldi/agent-3d-designer">agent-3d-designer</a>.</footer>
 <script>
 const restart = new Map();
-for (const carousel of document.querySelectorAll(".carousel")) {
-  const track = carousel.querySelector(".track");
-  const buttons = [...carousel.querySelectorAll("[data-view]")];
-  const current = () => Math.round(track.scrollLeft / track.clientWidth);
+// Shows one item at a time and returns how to go back to the first one.
+const scroller = (section) => {
+  const track = section.querySelector(".track");
+  const items = [...track.children];
+  const caption = section.querySelector(".caption");
+  if (items.length < 2) return () => {};
+  const current = () => Math.round(track.scrollLeft / track.clientWidth) || 0;
   const mark = () => {
-    const view = current();
-    buttons.forEach((button, index) => {
-      if (index === view) button.setAttribute("aria-current", "true");
-      else button.removeAttribute("aria-current");
-    });
+    // A hidden section has no width.
+    if (!track.clientWidth) return;
+    const label = items[current()].dataset.label;
+    const text = `${label ? `${label}, ` : ""}${current() + 1} di ${items.length}`;
+    if (caption.textContent !== text) caption.textContent = text;
   };
-  // At once: with an animation, a second click would start from a view in between.
-  const show = (view) => {
+  // At once: with an animation, a second click would start from an item in between.
+  const show = (item) => {
     track.scrollTo({
-      left: ((view + buttons.length) % buttons.length) * track.clientWidth,
+      left: ((item + items.length) % items.length) * track.clientWidth,
       behavior: "instant",
     });
     mark();
   };
-  buttons.forEach((button, index) => button.addEventListener("click", () => show(index)));
-  for (const button of carousel.querySelectorAll("[data-step]")) {
+  for (const button of section.querySelectorAll("[data-step]")) {
     button.addEventListener("click", () => show(current() + Number(button.dataset.step)));
+    button.hidden = false;
   }
+  caption.hidden = false;
   track.addEventListener("scroll", mark, { passive: true });
-  carousel.querySelector(".views").hidden = false;
-  restart.set(carousel.closest("article"), () => show(0));
+  return () => show(0);
+};
+for (const gallery of document.querySelectorAll(".gallery")) {
+  const sections = [...gallery.querySelectorAll("section")];
+  const buttons = [...gallery.querySelectorAll(".views button")];
+  const first = sections.map(scroller);
+  const open = (view) => {
+    sections.forEach((section, index) => { section.hidden = index !== view; });
+    buttons.forEach((button, index) => {
+      if (index === view) button.setAttribute("aria-current", "true");
+      else button.removeAttribute("aria-current");
+    });
+    first[view]();
+  };
+  buttons.forEach((button, index) => button.addEventListener("click", () => open(index)));
+  gallery.querySelector(".views").hidden = false;
+  restart.set(gallery.closest("article"), () => open(0));
 }
 
 const pieces = [...restart.keys()];

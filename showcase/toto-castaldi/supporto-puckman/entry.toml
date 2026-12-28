@@ -1,2 +1,4 @@
 title = "Supporto per Tomy Puckman"
 description = "Un supporto da libreria per esporre in piedi un vecchio gioco elettronico Tomy Puckman, tondo e largo 20 centimetri.\nIl gioco appoggia in una culla curva e sta inclinato all'indietro di circa 20 gradi. Il labbro davanti lo trattiene senza coprire i tasti, e lo schienale resta nascosto dietro.\nLa finestra nello schienale risparmia materiale e ha i lati alti inclinati a 45 gradi, così il pezzo si stampa in piedi senza supporti."
+photos = 1
+bodies = ["Body1"]

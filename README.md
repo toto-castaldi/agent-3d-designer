@@ -14,7 +14,7 @@ La v0.1.0 copre l'intero flusso, dalla descrizione a parole ai file per la stamp
 - progettare in dialogo con l'agente, senza misure inventate;
 - verificare il modello rispetto alle specifiche;
 - esportare in STL, 3MF e STEP;
-- pubblicare i pezzi stampati in una vetrina, con foto, render e modello 3D ruotabile.
+- pubblicare i pezzi stampati in una vetrina, con più foto e, per ogni corpo, modello 3D ruotabile e render.
 
 Slicing, stampa, disegni 2D, assiemi complessi e un'interfaccia grafica propria non sono compresi.
 
@@ -129,14 +129,14 @@ Gli export non sono in git: in un clone pulito si rigenerano con lo stesso coman
 
 ## Vetrina dei pezzi stampati
 
-I pezzi già stampati sono nella [vetrina](https://toto-castaldi.github.io/agent-3d-designer/), con foto, render, modello 3D da ruotare e ingrandire e descrizione. Per aggiungerne o correggerne uno chiedi all'agente, da `main` senza modifiche in sospeso: «aggiungi staffa-mensola alla vetrina con la foto ~/foto/staffa.jpg». L'agente usa questi comandi:
+I pezzi già stampati sono nella [vetrina](https://toto-castaldi.github.io/agent-3d-designer/), con descrizione, foto e, per ogni corpo, modello 3D da ruotare e ingrandire e render. Per aggiungerne o correggerne uno chiedi all'agente, da `main` senza modifiche in sospeso: «aggiungi staffa-mensola alla vetrina con la foto ~/foto/staffa.jpg». L'agente usa questi comandi:
 
 ```bash
-uv run agent-3d showcase-publish staffa-mensola --photo ~/foto/staffa.jpg --title "Staffa da mensola" --description "…"
+uv run agent-3d showcase-publish staffa-mensola --photo ~/foto/staffa.jpg --photo ~/foto/retro.jpg --title "Staffa da mensola" --description "…"
 uv run agent-3d showcase-build /tmp/vetrina   # facoltativo: genera il sito in locale
 ```
 
-Il primo richiede un progetto con la verifica superata: riduce la foto, ne toglie i metadati, ricava render e modello 3D dal sorgente, poi fa commit e push su `main`; il sito si aggiorna in qualche minuto. Per attivarla in una propria copia vedi la [guida](docs/guide.md#6-vetrina-dei-pezzi-stampati-facoltativa).
+Il primo richiede un progetto con la verifica superata: riduce le foto, ne toglie i metadati, ricava dal sorgente modello 3D e render di ogni corpo, poi fa commit e push su `main`; il sito si aggiorna in qualche minuto. Per attivarla in una propria copia vedi la [guida](docs/guide.md#6-vetrina-dei-pezzi-stampati-facoltativa).
 
 ## Uso con un agente
 

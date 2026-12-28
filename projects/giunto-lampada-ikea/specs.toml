@@ -1,0 +1,580 @@
+# Specifiche del progetto 3D. Lunghezze in millimetri, angoli in gradi.
+
+unit = "mm"
+description = "Giunto che ripara lo stelo spezzato di una lampada da terra IKEA nera, ricostruito dal 3MF di Bambu Studio del maker e, per il guscio dietro, dal suo STL più recente. Tre corpi: l'anima entra nei due tubi con due perni a costole, quello stretto nel tubo sotto e quello largo nel tubo sopra, divisi da una flangia; il guscio davanti e il guscio dietro si chiudono attorno ai tubi con otto viti. La sede dei due gusci è larga dal lato del tubo sotto e stretta dal lato del tubo sopra, con una gola nella parte larga. Il guscio davanti ha un'asola aperta dal lato stretto, per il tubicino curvo del cavo, e otto tasche aperte sui fianchi per i dadi; il guscio dietro ha otto fori passanti con le sedi per le teste delle viti e due nervature lungo il dorso. Il perno largo e quello stretto hanno sei costole a 60 gradi, con quella inferiore tagliata dalla faccia piana di stampa. Smussi e raccordi conici non hanno una quota propria, perché non si misurano con i controlli disponibili: seguono altre quote. Smusso delle estremità dei gusci: 0,3 volte il raggio dei bordi. Smusso della gola: un quarto del raggio dei bordi. Smusso delle estremità dell'anima: un terzo dello spessore della flangia. Raccordo conico tra le due sedi: lungo il doppio della differenza dei raggi, e sul guscio dietro comincia più vicino all'estremità larga di una differenza dei raggi. Raccordi conici dell'anima: lunghi il triplo della sporgenza delle costole."
+
+# Misure necessarie ancora da chiedere al maker: che cosa serve sapere, mai un valore.
+[missing]
+
+# Misure dei tubi della lampada, fornite dal maker. Tubo sotto: quello con l'anello cromato,
+# esterno 19 nominale e 19.09 col calibro. Tubo sopra: quello nero.
+[object]
+diametro_esterno_tubo_sotto = { value = 19.09, tolerance = 0.1, tolerance_reason = "incertezza usuale di un calibro su un tubo verniciato" }
+diametro_interno_tubo_sotto = { value = 11.5, tolerance = 0.1, tolerance_reason = "incertezza usuale di un calibro su un tubo verniciato" }
+diametro_esterno_tubo_sopra = { value = 16.0, tolerance = 0.1, tolerance_reason = "incertezza usuale di un calibro su un tubo verniciato" }
+diametro_interno_tubo_sopra = { value = 14.2, tolerance = 0.1, tolerance_reason = "incertezza usuale di un calibro su un tubo verniciato" }
+
+# Misure del pezzo, lette dal 3MF e dall'STL del maker; tolerance è lo scarto ammesso (±).
+[measures]
+lunghezza_gusci = { value = 113.45, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+larghezza_gusci = { value = 48.0, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+altezza_gusci = { value = 19.0, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+altezza_fianchi_davanti = { value = 17.5, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+altezza_fianchi_dietro = { value = 15.5, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+raggio_bordi = { value = 4.0, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+scostamento_asse = { value = 0.5, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+raggio_sede_stretta_davanti = { value = 8.15, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona", from = "diametro_esterno_tubo_sopra" }
+raggio_sede_larga_davanti = { value = 9.64, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona", from = "diametro_esterno_tubo_sotto" }
+raggio_sede_stretta_dietro = { value = 8.05, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona", from = "diametro_esterno_tubo_sopra" }
+raggio_sede_larga_dietro = { value = 9.55, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona", from = "diametro_esterno_tubo_sotto" }
+lunghezza_sede_larga = { value = 48.05, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+raggio_gola = { value = 10.7, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+distanza_gola = { value = 5.95, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+lunghezza_gola = { value = 8.4, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+larghezza_scarico_stretto = { value = 16.8, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+profondita_scarico_stretto = { value = 0.4, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+larghezza_scarico_largo = { value = 20.6, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+profondita_scarico_largo = { value = 0.8, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+larghezza_asola = { value = 15.7, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+lunghezza_asola = { value = 40.85, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+raggio_asola = { value = 5.0, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+raggio_spigolo_asola = { value = 0.8, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+diametro_fori_viti = { value = 4.4, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+interasse_file_viti = { value = 34.0, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+distanza_vite_prima = { value = 7.05, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+distanza_vite_seconda = { value = 24.55, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+distanza_vite_terza = { value = 61.55, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+distanza_vite_quarta = { value = 103.45, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+profondita_fori_viti = { value = 8.9, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+larghezza_tasca_dado = { value = 7.2, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+altezza_tasca_dado = { value = 3.4, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+quota_tasca_dado = { value = 3.7, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+profondita_tasca_dado = { value = 11.5, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+raggio_tasca_dado = { value = 1.8, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+diametro_sede_testa = { value = 9.6, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+quota_sede_testa = { value = 6.7, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+raggio_nervature = { value = 2.5, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+interasse_nervature = { value = 20.15, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+quota_nervature = { value = 15.02, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+raggio_raccordi_dorso = { value = 1.5, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+lunghezza_anima = { value = 50.05, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+lunghezza_perno_stretto = { value = 22.0, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+spessore_flangia = { value = 3.0, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+raggio_flangia = { value = 8.0, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+altezza_asse_anima = { value = 4.6, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+raggio_perno_stretto = { value = 4.85, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+raggio_costole_strette = { value = 5.65, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona", from = "diametro_interno_tubo_sotto" }
+larghezza_costole_strette = { value = 2.37, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+raggio_perno_largo = { value = 6.2, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+raggio_costole_larghe = { value = 7.0, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona", from = "diametro_interno_tubo_sopra" }
+larghezza_costole_larghe = { value = 2.94, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
+
+# Misure proposte dall'agente e accettate dal maker, con il motivo.
+[assumptions]
+
+[printing]
+constraints = ["materiale PETG", "stampante Bambu Lab P1S, volume 256 x 256 x 250 mm", "ugello 0.4 mm", "senza supporti, gusci appoggiati sulla faccia di giunzione e anima sulla faccia piana", "brim esterno di 8 mm"]
+no_constraints = false
+
+# Criteri di verifica
+
+[[criteria]]
+check = "ingombro del guscio davanti lungo X"
+measure = "lunghezza_gusci"
+
+[[criteria]]
+check = "ingombro del guscio dietro lungo X"
+measure = "lunghezza_gusci"
+
+[[criteria]]
+check = "ingombro del guscio davanti lungo Y"
+measure = "larghezza_gusci"
+
+[[criteria]]
+check = "ingombro del guscio dietro lungo Y"
+measure = "larghezza_gusci"
+
+[[criteria]]
+check = "ingombro del guscio davanti lungo Z, dorso curvo compreso"
+measure = "altezza_gusci"
+
+[[criteria]]
+check = "ingombro del guscio dietro lungo Z, dorso curvo compreso"
+measure = "altezza_gusci"
+
+[[criteria]]
+check = "distanza tra la faccia di giunzione e la parte piana del dorso del guscio davanti"
+measure = "altezza_fianchi_davanti"
+
+[[criteria]]
+check = "distanza tra la faccia di giunzione e la parte piana del dorso del guscio dietro"
+measure = "altezza_fianchi_dietro"
+
+[[criteria]]
+check = "raggio dei due bordi lunghi del dorso del guscio davanti"
+measure = "raggio_bordi"
+
+[[criteria]]
+check = "raggio dei due bordi lunghi del dorso del guscio dietro"
+measure = "raggio_bordi"
+
+[[criteria]]
+check = "distanza tra l'asse della sede dei tubi e la faccia di giunzione del guscio davanti"
+measure = "scostamento_asse"
+
+[[criteria]]
+check = "distanza tra l'asse della sede dei tubi e la faccia di giunzione del guscio dietro"
+measure = "scostamento_asse"
+
+[[criteria]]
+check = "raggio della sede stretta del guscio davanti"
+measure = "raggio_sede_stretta_davanti"
+
+[[criteria]]
+check = "raggio della sede larga del guscio davanti"
+measure = "raggio_sede_larga_davanti"
+
+[[criteria]]
+check = "raggio della sede stretta del guscio dietro"
+measure = "raggio_sede_stretta_dietro"
+
+[[criteria]]
+check = "raggio della sede larga del guscio dietro"
+measure = "raggio_sede_larga_dietro"
+
+[[criteria]]
+check = "distanza tra l'estremità dal lato largo e l'inizio dello scarico largo del guscio davanti"
+measure = "lunghezza_sede_larga"
+
+[[criteria]]
+check = "raggio della gola nella sede larga del guscio davanti"
+measure = "raggio_gola"
+
+[[criteria]]
+check = "raggio della gola nella sede larga del guscio dietro"
+measure = "raggio_gola"
+
+[[criteria]]
+check = "distanza tra l'estremità dal lato largo e la gola del guscio davanti"
+measure = "distanza_gola"
+
+[[criteria]]
+check = "distanza tra l'estremità dal lato largo e la gola del guscio dietro"
+measure = "distanza_gola"
+
+[[criteria]]
+check = "lunghezza della gola del guscio davanti, smussi compresi"
+measure = "lunghezza_gola"
+
+[[criteria]]
+check = "lunghezza della gola del guscio dietro, smussi compresi"
+measure = "lunghezza_gola"
+
+[[criteria]]
+check = "larghezza dello scarico lungo la sede stretta del guscio davanti"
+measure = "larghezza_scarico_stretto"
+
+[[criteria]]
+check = "profondità dello scarico lungo la sede stretta del guscio davanti"
+measure = "profondita_scarico_stretto"
+
+[[criteria]]
+check = "larghezza dello scarico lungo la sede larga del guscio davanti"
+measure = "larghezza_scarico_largo"
+
+[[criteria]]
+check = "profondità dello scarico lungo la sede larga del guscio davanti"
+measure = "profondita_scarico_largo"
+
+[[criteria]]
+check = "larghezza dell'asola aperta del guscio davanti"
+measure = "larghezza_asola"
+
+[[criteria]]
+check = "distanza tra l'estremità dal lato stretto e il fondo dell'asola del guscio davanti"
+measure = "lunghezza_asola"
+
+[[criteria]]
+check = "raggio dei due angoli sul fondo dell'asola"
+measure = "raggio_asola"
+
+[[criteria]]
+check = "raggio dei due spigoli superiori lunghi dell'asola"
+measure = "raggio_spigolo_asola"
+
+[[criteria]]
+check = "diametro degli otto fori per le viti del guscio davanti"
+measure = "diametro_fori_viti"
+
+[[criteria]]
+check = "diametro degli otto fori per le viti del guscio dietro"
+measure = "diametro_fori_viti"
+
+[[criteria]]
+check = "interasse della prima coppia di fori del guscio davanti"
+measure = "interasse_file_viti"
+
+[[criteria]]
+check = "interasse della prima coppia di fori del guscio dietro"
+measure = "interasse_file_viti"
+
+[[criteria]]
+check = "interasse della seconda coppia di fori del guscio davanti"
+measure = "interasse_file_viti"
+
+[[criteria]]
+check = "interasse della seconda coppia di fori del guscio dietro"
+measure = "interasse_file_viti"
+
+[[criteria]]
+check = "interasse della terza coppia di fori del guscio davanti"
+measure = "interasse_file_viti"
+
+[[criteria]]
+check = "interasse della terza coppia di fori del guscio dietro"
+measure = "interasse_file_viti"
+
+[[criteria]]
+check = "interasse della quarta coppia di fori del guscio davanti"
+measure = "interasse_file_viti"
+
+[[criteria]]
+check = "interasse della quarta coppia di fori del guscio dietro"
+measure = "interasse_file_viti"
+
+[[criteria]]
+check = "distanza tra l'estremità dal lato largo e il foro del guscio davanti, prima vite sinistra"
+measure = "distanza_vite_prima"
+
+[[criteria]]
+check = "distanza tra l'estremità dal lato largo e il foro del guscio dietro, prima vite sinistra"
+measure = "distanza_vite_prima"
+
+[[criteria]]
+check = "distanza tra l'estremità dal lato largo e il foro del guscio davanti, prima vite destra"
+measure = "distanza_vite_prima"
+
+[[criteria]]
+check = "distanza tra l'estremità dal lato largo e il foro del guscio dietro, prima vite destra"
+measure = "distanza_vite_prima"
+
+[[criteria]]
+check = "distanza tra l'estremità dal lato largo e il foro del guscio davanti, seconda vite sinistra"
+measure = "distanza_vite_seconda"
+
+[[criteria]]
+check = "distanza tra l'estremità dal lato largo e il foro del guscio dietro, seconda vite sinistra"
+measure = "distanza_vite_seconda"
+
+[[criteria]]
+check = "distanza tra l'estremità dal lato largo e il foro del guscio davanti, seconda vite destra"
+measure = "distanza_vite_seconda"
+
+[[criteria]]
+check = "distanza tra l'estremità dal lato largo e il foro del guscio dietro, seconda vite destra"
+measure = "distanza_vite_seconda"
+
+[[criteria]]
+check = "distanza tra l'estremità dal lato largo e il foro del guscio davanti, terza vite sinistra"
+measure = "distanza_vite_terza"
+
+[[criteria]]
+check = "distanza tra l'estremità dal lato largo e il foro del guscio dietro, terza vite sinistra"
+measure = "distanza_vite_terza"
+
+[[criteria]]
+check = "distanza tra l'estremità dal lato largo e il foro del guscio davanti, terza vite destra"
+measure = "distanza_vite_terza"
+
+[[criteria]]
+check = "distanza tra l'estremità dal lato largo e il foro del guscio dietro, terza vite destra"
+measure = "distanza_vite_terza"
+
+[[criteria]]
+check = "distanza tra l'estremità dal lato largo e il foro del guscio davanti, quarta vite sinistra"
+measure = "distanza_vite_quarta"
+
+[[criteria]]
+check = "distanza tra l'estremità dal lato largo e il foro del guscio dietro, quarta vite sinistra"
+measure = "distanza_vite_quarta"
+
+[[criteria]]
+check = "distanza tra l'estremità dal lato largo e il foro del guscio davanti, quarta vite destra"
+measure = "distanza_vite_quarta"
+
+[[criteria]]
+check = "distanza tra l'estremità dal lato largo e il foro del guscio dietro, quarta vite destra"
+measure = "distanza_vite_quarta"
+
+[[criteria]]
+check = "profondità del foro del guscio davanti dalla faccia di giunzione, prima vite sinistra"
+measure = "profondita_fori_viti"
+
+[[criteria]]
+check = "profondità del foro del guscio davanti dalla faccia di giunzione, prima vite destra"
+measure = "profondita_fori_viti"
+
+[[criteria]]
+check = "profondità del foro del guscio davanti dalla faccia di giunzione, seconda vite sinistra"
+measure = "profondita_fori_viti"
+
+[[criteria]]
+check = "profondità del foro del guscio davanti dalla faccia di giunzione, seconda vite destra"
+measure = "profondita_fori_viti"
+
+[[criteria]]
+check = "profondità del foro del guscio davanti dalla faccia di giunzione, terza vite sinistra"
+measure = "profondita_fori_viti"
+
+[[criteria]]
+check = "profondità del foro del guscio davanti dalla faccia di giunzione, terza vite destra"
+measure = "profondita_fori_viti"
+
+[[criteria]]
+check = "profondità del foro del guscio davanti dalla faccia di giunzione, quarta vite sinistra"
+measure = "profondita_fori_viti"
+
+[[criteria]]
+check = "profondità del foro del guscio davanti dalla faccia di giunzione, quarta vite destra"
+measure = "profondita_fori_viti"
+
+[[criteria]]
+check = "larghezza lungo X della tasca per il dado, prima vite sinistra"
+measure = "larghezza_tasca_dado"
+
+[[criteria]]
+check = "larghezza lungo X della tasca per il dado, prima vite destra"
+measure = "larghezza_tasca_dado"
+
+[[criteria]]
+check = "larghezza lungo X della tasca per il dado, seconda vite sinistra"
+measure = "larghezza_tasca_dado"
+
+[[criteria]]
+check = "larghezza lungo X della tasca per il dado, seconda vite destra"
+measure = "larghezza_tasca_dado"
+
+[[criteria]]
+check = "larghezza lungo X della tasca per il dado, terza vite sinistra"
+measure = "larghezza_tasca_dado"
+
+[[criteria]]
+check = "larghezza lungo X della tasca per il dado, terza vite destra"
+measure = "larghezza_tasca_dado"
+
+[[criteria]]
+check = "larghezza lungo X della tasca per il dado, quarta vite sinistra"
+measure = "larghezza_tasca_dado"
+
+[[criteria]]
+check = "larghezza lungo X della tasca per il dado, quarta vite destra"
+measure = "larghezza_tasca_dado"
+
+[[criteria]]
+check = "altezza lungo Z della tasca per il dado, prima vite sinistra"
+measure = "altezza_tasca_dado"
+
+[[criteria]]
+check = "altezza lungo Z della tasca per il dado, prima vite destra"
+measure = "altezza_tasca_dado"
+
+[[criteria]]
+check = "altezza lungo Z della tasca per il dado, seconda vite sinistra"
+measure = "altezza_tasca_dado"
+
+[[criteria]]
+check = "altezza lungo Z della tasca per il dado, seconda vite destra"
+measure = "altezza_tasca_dado"
+
+[[criteria]]
+check = "altezza lungo Z della tasca per il dado, terza vite sinistra"
+measure = "altezza_tasca_dado"
+
+[[criteria]]
+check = "altezza lungo Z della tasca per il dado, terza vite destra"
+measure = "altezza_tasca_dado"
+
+[[criteria]]
+check = "altezza lungo Z della tasca per il dado, quarta vite sinistra"
+measure = "altezza_tasca_dado"
+
+[[criteria]]
+check = "altezza lungo Z della tasca per il dado, quarta vite destra"
+measure = "altezza_tasca_dado"
+
+[[criteria]]
+check = "distanza tra la faccia di giunzione e il lato inferiore della tasca per il dado, prima vite sinistra"
+measure = "quota_tasca_dado"
+
+[[criteria]]
+check = "distanza tra la faccia di giunzione e il lato inferiore della tasca per il dado, prima vite destra"
+measure = "quota_tasca_dado"
+
+[[criteria]]
+check = "distanza tra la faccia di giunzione e il lato inferiore della tasca per il dado, seconda vite sinistra"
+measure = "quota_tasca_dado"
+
+[[criteria]]
+check = "distanza tra la faccia di giunzione e il lato inferiore della tasca per il dado, seconda vite destra"
+measure = "quota_tasca_dado"
+
+[[criteria]]
+check = "distanza tra la faccia di giunzione e il lato inferiore della tasca per il dado, terza vite sinistra"
+measure = "quota_tasca_dado"
+
+[[criteria]]
+check = "distanza tra la faccia di giunzione e il lato inferiore della tasca per il dado, terza vite destra"
+measure = "quota_tasca_dado"
+
+[[criteria]]
+check = "distanza tra la faccia di giunzione e il lato inferiore della tasca per il dado, quarta vite sinistra"
+measure = "quota_tasca_dado"
+
+[[criteria]]
+check = "distanza tra la faccia di giunzione e il lato inferiore della tasca per il dado, quarta vite destra"
+measure = "quota_tasca_dado"
+
+[[criteria]]
+check = "distanza tra il fianco del guscio davanti e il fondo della tasca per il dado, prima vite sinistra"
+measure = "profondita_tasca_dado"
+
+[[criteria]]
+check = "distanza tra il fianco del guscio davanti e il fondo della tasca per il dado, prima vite destra"
+measure = "profondita_tasca_dado"
+
+[[criteria]]
+check = "distanza tra il fianco del guscio davanti e il fondo della tasca per il dado, seconda vite sinistra"
+measure = "profondita_tasca_dado"
+
+[[criteria]]
+check = "distanza tra il fianco del guscio davanti e il fondo della tasca per il dado, seconda vite destra"
+measure = "profondita_tasca_dado"
+
+[[criteria]]
+check = "distanza tra il fianco del guscio davanti e il fondo della tasca per il dado, terza vite sinistra"
+measure = "profondita_tasca_dado"
+
+[[criteria]]
+check = "distanza tra il fianco del guscio davanti e il fondo della tasca per il dado, terza vite destra"
+measure = "profondita_tasca_dado"
+
+[[criteria]]
+check = "distanza tra il fianco del guscio davanti e il fondo della tasca per il dado, quarta vite sinistra"
+measure = "profondita_tasca_dado"
+
+[[criteria]]
+check = "distanza tra il fianco del guscio davanti e il fondo della tasca per il dado, quarta vite destra"
+measure = "profondita_tasca_dado"
+
+[[criteria]]
+check = "raggio degli angoli sul fondo delle otto tasche per i dadi"
+measure = "raggio_tasca_dado"
+
+[[criteria]]
+check = "diametro delle otto sedi per le teste delle viti del guscio dietro"
+measure = "diametro_sede_testa"
+
+[[criteria]]
+check = "distanza tra la faccia di giunzione e il fondo della sede per la testa, prima vite sinistra"
+measure = "quota_sede_testa"
+
+[[criteria]]
+check = "distanza tra la faccia di giunzione e il fondo della sede per la testa, prima vite destra"
+measure = "quota_sede_testa"
+
+[[criteria]]
+check = "distanza tra la faccia di giunzione e il fondo della sede per la testa, seconda vite sinistra"
+measure = "quota_sede_testa"
+
+[[criteria]]
+check = "distanza tra la faccia di giunzione e il fondo della sede per la testa, seconda vite destra"
+measure = "quota_sede_testa"
+
+[[criteria]]
+check = "distanza tra la faccia di giunzione e il fondo della sede per la testa, terza vite sinistra"
+measure = "quota_sede_testa"
+
+[[criteria]]
+check = "distanza tra la faccia di giunzione e il fondo della sede per la testa, terza vite destra"
+measure = "quota_sede_testa"
+
+[[criteria]]
+check = "distanza tra la faccia di giunzione e il fondo della sede per la testa, quarta vite sinistra"
+measure = "quota_sede_testa"
+
+[[criteria]]
+check = "distanza tra la faccia di giunzione e il fondo della sede per la testa, quarta vite destra"
+measure = "quota_sede_testa"
+
+[[criteria]]
+check = "raggio delle due nervature sul dorso del guscio dietro"
+measure = "raggio_nervature"
+
+[[criteria]]
+check = "interasse delle due nervature sul dorso del guscio dietro"
+measure = "interasse_nervature"
+
+[[criteria]]
+check = "distanza tra la faccia di giunzione e l'asse della nervatura destra"
+measure = "quota_nervature"
+
+[[criteria]]
+check = "distanza tra la faccia di giunzione e l'asse della nervatura sinistra"
+measure = "quota_nervature"
+
+[[criteria]]
+check = "raggio dei due raccordi tra dorso curvo e parte piana del guscio davanti"
+measure = "raggio_raccordi_dorso"
+
+[[criteria]]
+check = "raggio dei raccordi delle nervature con la parte piana e con il dorso curvo del guscio dietro"
+measure = "raggio_raccordi_dorso"
+
+[[criteria]]
+check = "ingombro dell'anima lungo X"
+measure = "lunghezza_anima"
+
+[[criteria]]
+check = "distanza tra l'estremità del perno stretto e la flangia"
+measure = "lunghezza_perno_stretto"
+
+[[criteria]]
+check = "spessore della flangia dell'anima"
+measure = "spessore_flangia"
+
+[[criteria]]
+check = "raggio della flangia dell'anima"
+measure = "raggio_flangia"
+
+[[criteria]]
+check = "distanza tra l'asse dell'anima e la faccia piana su cui si stampa"
+measure = "altezza_asse_anima"
+
+[[criteria]]
+check = "raggio del corpo del perno stretto"
+measure = "raggio_perno_stretto"
+
+[[criteria]]
+check = "raggio esterno delle costole del perno stretto"
+measure = "raggio_costole_strette"
+
+[[criteria]]
+check = "larghezza della costola superiore del perno stretto"
+measure = "larghezza_costole_strette"
+
+[[criteria]]
+check = "raggio del corpo del perno largo"
+measure = "raggio_perno_largo"
+
+[[criteria]]
+check = "raggio esterno delle costole del perno largo"
+measure = "raggio_costole_larghe"
+
+[[criteria]]
+check = "larghezza della costola superiore del perno largo"
+measure = "larghezza_costole_larghe"
+
+# Scritta da agent-3d confirm-specs: non modificarla a mano.
+[confirmation]
+date = 2026-12-28
+fingerprint = "sha256:bbad60f17be45d390eefa26252d2b4f37b514603834e17a21021ac8a2b5ab85b"

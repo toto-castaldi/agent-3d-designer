@@ -113,7 +113,7 @@ def _export(args: argparse.Namespace) -> None:
 def _showcase_publish(args: argparse.Namespace) -> None:
     root = projects.find_repository(Path.cwd())
     active_project.project_folder(root, args.name)
-    if showcase.publish(root, args.name, args.photo, args.title, args.description):
+    if showcase.publish(root, args.name, args.photo or [], args.title, args.description):
         print(f"Voce {args.name} pubblicata su main: il sito si aggiorna in qualche minuto.")
     else:
         print(f"La voce {args.name} è già aggiornata: nessun commit.")
@@ -223,8 +223,9 @@ def build_parser() -> argparse.ArgumentParser:
     publish.add_argument(
         "--photo",
         type=Path,
+        action="append",
         metavar="file",
-        help="foto della stampa; se manca resta quella attuale",
+        help="foto, ripetibile nell'ordine in cui mostrarle; se manca restano quelle attuali",
     )
     publish.add_argument("--title", required=True, metavar="titolo")
     publish.add_argument("--description", required=True, metavar="testo")
