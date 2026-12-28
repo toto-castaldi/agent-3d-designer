@@ -5,7 +5,7 @@
   "epic": "EPIC-003",
   "type": "User Story",
   "priority": "P1",
-  "status": "In Progress",
+  "status": "Done",
   "branch": "us/US-012-vetrina-piu-elementi",
   "dependencies": [
     "US-011"
@@ -43,5 +43,11 @@
     "Il maker ha scelto di pubblicare tutte e tre le immagini, compresa quella di prodotto della lampada (PE658401.webp), dopo l'avviso sui possibili diritti di terzi.",
     "Ingombri letti dal 3MF e confermati nelle specifiche: gusci 113,45 x 48 x 19 mm, anima 50,05 x 15,99 x 12,6 mm.",
     "Durante la prova manuale il maker ha sostituito il guscio dietro con guscio_dietro.stl: gli otto fori delle viti sono passanti, senza il diaframma di 0,4 mm del 3MF. Per quel corpo il riferimento è l'STL."
-  ]
+  ],
+  "outcome": "Ogni voce della vetrina ha più foto, nell'ordine scelto, e un modello 3D e un render isometrico per ogni corpo; le frecce stanno dentro la sezione, solo con almeno due elementi, e tra le sezioni si passa con i pulsanti. showcase-publish accetta --photo ripetuto, toglie i file non più usati e conserva la foto delle voci nel vecchio formato; showcase-build rifiuta le voci incomplete. Rigenerate le voci supporto-puckman e casa-libreria-rubick-stands. Nuovo progetto giunto-lampada-ikea: tre corpi parametrici ricostruiti dal 3MF e, per il guscio dietro, dallo STL più recente con i fori passanti; ingombri uguali entro 0,01 mm, 124 controlli superati con SolidCraft reale, differenze di forma in notes.md; è in vetrina con tre foto, tre modelli e tre render. Gate superato (237 test); 85 test di integrazione superati prima della modifica del guscio, che non tocca il codice. In Chrome provati clic, tastiera, rotazione, zoom e larghezza da telefono; lo scorrimento con le dita non è provato su un dispositivo reale. Skill update-showcase provata con Claude Code e con pi in copie isolate con origin locale. Il workflow di pubblicazione si osserva solo dopo il merge.",
+  "manual_checks": [
+    "Aprire l'anteprima locale: in Foto, Modello 3D e Render del giunto le frecce interne scorrono i tre elementi, il guscio dietro ha i fori passanti, tra le sezioni si passa solo con i pulsanti, i modelli si ruotano e si ingrandiscono; gli altri due pezzi restano completi"
+  ],
+  "changelog": "Added: nella vetrina ogni pezzo può avere più foto e mostra un modello 3D e un render per ogni corpo, da scorrere con le frecce",
+  "closed_at": "2026-12-28"
 }
