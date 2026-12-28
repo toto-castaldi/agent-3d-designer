@@ -1,0 +1,4 @@
+title = "Porta scatole per filamento Skådis"
+description = "Un supporto che appende al pannello forato IKEA Skådis una scatola con la bobina di filamento per la stampa 3D. La scatola si infila tra due binari e resta appesa per il bordo del coperchio; tre ganci sul retro tengono il supporto al pannello. Quattro targhette con la scritta in rilievo, legate con una fascetta, dicono che materiale c'è dentro."
+photos = 1
+bodies = ["Supporto", "Targhetta PLA Sparkle", "Targhetta PLA Matte", "Targhetta PETG HF", "Targhetta ABS"]
