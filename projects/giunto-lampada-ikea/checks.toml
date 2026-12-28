@@ -750,62 +750,6 @@ query = "distance"
 faces = ["F6:-z#[F6:-y]", "F64:bottom"]
 
 [[checks]]
-measure = "spessore_diaframma"
-check = "spessore del diaframma che chiude il foro del guscio dietro, prima vite sinistra"
-body = "Guscio dietro"
-query = "distance"
-faces = ["F6:-z#[F6:-y]", "F35:bottom"]
-
-[[checks]]
-measure = "spessore_diaframma"
-check = "spessore del diaframma che chiude il foro del guscio dietro, prima vite destra"
-body = "Guscio dietro"
-query = "distance"
-faces = ["F6:-z#[F6:-y]", "F39:bottom"]
-
-[[checks]]
-measure = "spessore_diaframma"
-check = "spessore del diaframma che chiude il foro del guscio dietro, seconda vite sinistra"
-body = "Guscio dietro"
-query = "distance"
-faces = ["F6:-z#[F6:-y]", "F43:bottom"]
-
-[[checks]]
-measure = "spessore_diaframma"
-check = "spessore del diaframma che chiude il foro del guscio dietro, seconda vite destra"
-body = "Guscio dietro"
-query = "distance"
-faces = ["F6:-z#[F6:-y]", "F47:bottom"]
-
-[[checks]]
-measure = "spessore_diaframma"
-check = "spessore del diaframma che chiude il foro del guscio dietro, terza vite sinistra"
-body = "Guscio dietro"
-query = "distance"
-faces = ["F6:-z#[F6:-y]", "F51:bottom"]
-
-[[checks]]
-measure = "spessore_diaframma"
-check = "spessore del diaframma che chiude il foro del guscio dietro, terza vite destra"
-body = "Guscio dietro"
-query = "distance"
-faces = ["F6:-z#[F6:-y]", "F55:bottom"]
-
-[[checks]]
-measure = "spessore_diaframma"
-check = "spessore del diaframma che chiude il foro del guscio dietro, quarta vite sinistra"
-body = "Guscio dietro"
-query = "distance"
-faces = ["F6:-z#[F6:-y]", "F59:bottom"]
-
-[[checks]]
-measure = "spessore_diaframma"
-check = "spessore del diaframma che chiude il foro del guscio dietro, quarta vite destra"
-body = "Guscio dietro"
-query = "distance"
-faces = ["F6:-z#[F6:-y]", "F63:bottom"]
-
-[[checks]]
 measure = "raggio_nervature"
 check = "raggio delle due nervature sul dorso del guscio dietro"
 body = "Guscio dietro"

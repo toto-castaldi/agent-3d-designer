@@ -3,8 +3,8 @@
 passed = true
 
 [fingerprints]
-specs = "sha256:680a68ade2c56eef93814a5122bab1fada652ae7c8ae414c410b1173a39b89b5"
-source = "sha256:bb5f4cbfcf770438ab8d9b7943e1d25d791ce7a36936613963d2aa69365d7878"
+specs = "sha256:bbad60f17be45d390eefa26252d2b4f37b514603834e17a21021ac8a2b5ab85b"
+source = "sha256:35f8ec6906d5d47b9cdf7d2e7e6450e91cc2added68360302ed011283ec92890"
 
 [[checks]]
 name = "solido"
@@ -976,78 +976,6 @@ measured = 6.7
 query = "distance body=Guscio dietro faces=['F6:-z#[F6:-y]', 'F64:bottom']"
 
 [[checks]]
-name = "spessore_diaframma"
-description = "spessore del diaframma che chiude il foro del guscio dietro, prima vite sinistra"
-outcome = "superato"
-expected = 0.4
-tolerance = 0.1
-measured = 0.4
-query = "distance body=Guscio dietro faces=['F6:-z#[F6:-y]', 'F35:bottom']"
-
-[[checks]]
-name = "spessore_diaframma"
-description = "spessore del diaframma che chiude il foro del guscio dietro, prima vite destra"
-outcome = "superato"
-expected = 0.4
-tolerance = 0.1
-measured = 0.4
-query = "distance body=Guscio dietro faces=['F6:-z#[F6:-y]', 'F39:bottom']"
-
-[[checks]]
-name = "spessore_diaframma"
-description = "spessore del diaframma che chiude il foro del guscio dietro, seconda vite sinistra"
-outcome = "superato"
-expected = 0.4
-tolerance = 0.1
-measured = 0.4
-query = "distance body=Guscio dietro faces=['F6:-z#[F6:-y]', 'F43:bottom']"
-
-[[checks]]
-name = "spessore_diaframma"
-description = "spessore del diaframma che chiude il foro del guscio dietro, seconda vite destra"
-outcome = "superato"
-expected = 0.4
-tolerance = 0.1
-measured = 0.4
-query = "distance body=Guscio dietro faces=['F6:-z#[F6:-y]', 'F47:bottom']"
-
-[[checks]]
-name = "spessore_diaframma"
-description = "spessore del diaframma che chiude il foro del guscio dietro, terza vite sinistra"
-outcome = "superato"
-expected = 0.4
-tolerance = 0.1
-measured = 0.4
-query = "distance body=Guscio dietro faces=['F6:-z#[F6:-y]', 'F51:bottom']"
-
-[[checks]]
-name = "spessore_diaframma"
-description = "spessore del diaframma che chiude il foro del guscio dietro, terza vite destra"
-outcome = "superato"
-expected = 0.4
-tolerance = 0.1
-measured = 0.4
-query = "distance body=Guscio dietro faces=['F6:-z#[F6:-y]', 'F55:bottom']"
-
-[[checks]]
-name = "spessore_diaframma"
-description = "spessore del diaframma che chiude il foro del guscio dietro, quarta vite sinistra"
-outcome = "superato"
-expected = 0.4
-tolerance = 0.1
-measured = 0.4
-query = "distance body=Guscio dietro faces=['F6:-z#[F6:-y]', 'F59:bottom']"
-
-[[checks]]
-name = "spessore_diaframma"
-description = "spessore del diaframma che chiude il foro del guscio dietro, quarta vite destra"
-outcome = "superato"
-expected = 0.4
-tolerance = 0.1
-measured = 0.4
-query = "distance body=Guscio dietro faces=['F6:-z#[F6:-y]', 'F63:bottom']"
-
-[[checks]]
 name = "raggio_nervature"
 description = "raggio delle due nervature sul dorso del guscio dietro"
 outcome = "superato"
@@ -1204,4 +1132,4 @@ query = "distance body=Anima faces=['F88:+y', 'F88:-y']"
 name = "render"
 description = "il pezzo nei render è quello descritto nelle specifiche"
 outcome = "superato"
-reason = "Tre corpi separati: guscio davanti con asola aperta da un lato e tasche per i dadi sui fianchi, guscio dietro con otto sedi per le viti e due nervature lungo il dorso, anima con due perni a costole di diametro diverso, flangia e faccia piana sotto"
+reason = "Tre corpi separati: guscio davanti con asola aperta da un lato e tasche per i dadi sui fianchi, guscio dietro con otto fori con sede per la testa e due nervature lungo il dorso, anima con due perni a costole di diametro diverso, flangia e faccia piana sotto"

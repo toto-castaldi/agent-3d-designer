@@ -1,7 +1,7 @@
 # Specifiche del progetto 3D. Lunghezze in millimetri, angoli in gradi.
 
 unit = "mm"
-description = "Giunto che ripara lo stelo spezzato di una lampada da terra IKEA nera, ricostruito dal 3MF di Bambu Studio del maker. Tre corpi: l'anima entra nei due tubi con due perni a costole, quello stretto nel tubo sotto e quello largo nel tubo sopra, divisi da una flangia; il guscio davanti e il guscio dietro si chiudono attorno ai tubi con otto viti. La sede dei due gusci è larga dal lato del tubo sotto e stretta dal lato del tubo sopra, con una gola nella parte larga. Il guscio davanti ha un'asola aperta dal lato stretto, per il tubicino curvo del cavo, e otto tasche aperte sui fianchi per i dadi; il guscio dietro ha le sedi per le teste delle viti e due nervature lungo il dorso. Il perno largo e quello stretto hanno sei costole a 60 gradi, con quella inferiore tagliata dalla faccia piana di stampa. Smussi e raccordi conici non hanno una quota propria, perché non si misurano con i controlli disponibili: seguono altre quote. Smusso delle estremità dei gusci: 0,3 volte il raggio dei bordi. Smusso della gola: un quarto del raggio dei bordi. Smusso delle estremità dell'anima: un terzo dello spessore della flangia. Raccordo conico tra le due sedi: lungo il doppio della differenza dei raggi, e sul guscio dietro comincia più vicino all'estremità larga di una differenza dei raggi. Raccordi conici dell'anima: lunghi il triplo della sporgenza delle costole."
+description = "Giunto che ripara lo stelo spezzato di una lampada da terra IKEA nera, ricostruito dal 3MF di Bambu Studio del maker e, per il guscio dietro, dal suo STL più recente. Tre corpi: l'anima entra nei due tubi con due perni a costole, quello stretto nel tubo sotto e quello largo nel tubo sopra, divisi da una flangia; il guscio davanti e il guscio dietro si chiudono attorno ai tubi con otto viti. La sede dei due gusci è larga dal lato del tubo sotto e stretta dal lato del tubo sopra, con una gola nella parte larga. Il guscio davanti ha un'asola aperta dal lato stretto, per il tubicino curvo del cavo, e otto tasche aperte sui fianchi per i dadi; il guscio dietro ha otto fori passanti con le sedi per le teste delle viti e due nervature lungo il dorso. Il perno largo e quello stretto hanno sei costole a 60 gradi, con quella inferiore tagliata dalla faccia piana di stampa. Smussi e raccordi conici non hanno una quota propria, perché non si misurano con i controlli disponibili: seguono altre quote. Smusso delle estremità dei gusci: 0,3 volte il raggio dei bordi. Smusso della gola: un quarto del raggio dei bordi. Smusso delle estremità dell'anima: un terzo dello spessore della flangia. Raccordo conico tra le due sedi: lungo il doppio della differenza dei raggi, e sul guscio dietro comincia più vicino all'estremità larga di una differenza dei raggi. Raccordi conici dell'anima: lunghi il triplo della sporgenza delle costole."
 
 # Misure necessarie ancora da chiedere al maker: che cosa serve sapere, mai un valore.
 [missing]
@@ -14,7 +14,7 @@ diametro_interno_tubo_sotto = { value = 11.5, tolerance = 0.1, tolerance_reason 
 diametro_esterno_tubo_sopra = { value = 16.0, tolerance = 0.1, tolerance_reason = "incertezza usuale di un calibro su un tubo verniciato" }
 diametro_interno_tubo_sopra = { value = 14.2, tolerance = 0.1, tolerance_reason = "incertezza usuale di un calibro su un tubo verniciato" }
 
-# Misure del pezzo, lette dal 3MF del maker; tolerance è lo scarto ammesso (±).
+# Misure del pezzo, lette dal 3MF e dall'STL del maker; tolerance è lo scarto ammesso (±).
 [measures]
 lunghezza_gusci = { value = 113.45, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
 larghezza_gusci = { value = 48.0, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
@@ -53,7 +53,6 @@ profondita_tasca_dado = { value = 11.5, tolerance = 0.1, tolerance_reason = "sca
 raggio_tasca_dado = { value = 1.8, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
 diametro_sede_testa = { value = 9.6, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
 quota_sede_testa = { value = 6.7, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
-spessore_diaframma = { value = 0.4, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
 raggio_nervature = { value = 2.5, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
 interasse_nervature = { value = 20.15, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
 quota_nervature = { value = 15.02, tolerance = 0.1, tolerance_reason = "scarto stretto: è un accoppiamento, e il pezzo stampato con queste quote funziona" }
@@ -508,38 +507,6 @@ check = "distanza tra la faccia di giunzione e il fondo della sede per la testa,
 measure = "quota_sede_testa"
 
 [[criteria]]
-check = "spessore del diaframma che chiude il foro del guscio dietro, prima vite sinistra"
-measure = "spessore_diaframma"
-
-[[criteria]]
-check = "spessore del diaframma che chiude il foro del guscio dietro, prima vite destra"
-measure = "spessore_diaframma"
-
-[[criteria]]
-check = "spessore del diaframma che chiude il foro del guscio dietro, seconda vite sinistra"
-measure = "spessore_diaframma"
-
-[[criteria]]
-check = "spessore del diaframma che chiude il foro del guscio dietro, seconda vite destra"
-measure = "spessore_diaframma"
-
-[[criteria]]
-check = "spessore del diaframma che chiude il foro del guscio dietro, terza vite sinistra"
-measure = "spessore_diaframma"
-
-[[criteria]]
-check = "spessore del diaframma che chiude il foro del guscio dietro, terza vite destra"
-measure = "spessore_diaframma"
-
-[[criteria]]
-check = "spessore del diaframma che chiude il foro del guscio dietro, quarta vite sinistra"
-measure = "spessore_diaframma"
-
-[[criteria]]
-check = "spessore del diaframma che chiude il foro del guscio dietro, quarta vite destra"
-measure = "spessore_diaframma"
-
-[[criteria]]
 check = "raggio delle due nervature sul dorso del guscio dietro"
 measure = "raggio_nervature"
 
@@ -610,4 +577,4 @@ measure = "larghezza_costole_larghe"
 # Scritta da agent-3d confirm-specs: non modificarla a mano.
 [confirmation]
 date = 2026-12-28
-fingerprint = "sha256:680a68ade2c56eef93814a5122bab1fada652ae7c8ae414c410b1173a39b89b5"
+fingerprint = "sha256:bbad60f17be45d390eefa26252d2b4f37b514603834e17a21021ac8a2b5ab85b"
