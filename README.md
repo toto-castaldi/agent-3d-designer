@@ -6,16 +6,17 @@ Un ambiente per gestire i propri progetti 3D con un agente AI. Descrivi il pezzo
 
 ## Stato
 
-In sviluppo verso la v0.1.0: per ora si possono creare ed elencare i progetti 3D, raccoglierne e confermarne le specifiche, modellarli in SolidCraft con l'agente, verificarli ed esportarli.
+La v0.1.0 copre l'intero flusso, dalla descrizione a parole ai file per la stampa. Le novità di ogni versione sono in [CHANGELOG.md](CHANGELOG.md).
 
-## Che cosa farà la v0.1.0
+## Che cosa fa
 
 - creare ed elencare i progetti 3D, uno per cartella in `projects/`;
 - progettare in dialogo con l'agente, senza misure inventate;
 - verificare il modello rispetto alle specifiche;
-- esportare in STL, 3MF e STEP.
+- esportare in STL, 3MF e STEP;
+- pubblicare i pezzi stampati in una vetrina, con foto, render e modello 3D ruotabile.
 
-Slicing, stampa, disegni 2D, assiemi e un'interfaccia grafica propria non fanno parte di questa versione.
+Slicing, stampa, disegni 2D, assiemi complessi e un'interfaccia grafica propria non sono compresi.
 
 ## Prerequisiti
 
