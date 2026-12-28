@@ -108,7 +108,7 @@ def test_entry_without_photos_or_bodies_says_how_to_fix_it(content: str) -> None
 
 def test_page_shows_entries_with_escaped_text() -> None:
     page = showcase.render_page(
-        [Entry("pezzo", "A & B", "<script>x</script>\n\nDue", 1, ("<b>", "Due"))]
+        [Entry("pezzo", "A & B", "<script>x</script>\n\nDue", 1, ("<b>", "Due"))], "maker"
     )
 
     assert "<h2>A &amp; B</h2>" in page
@@ -117,7 +117,7 @@ def test_page_shows_entries_with_escaped_text() -> None:
 
 
 def test_every_item_is_in_its_section() -> None:
-    page = showcase.render_page([entry(photos=3, bodies=("Anima", "Guscio"))])
+    page = showcase.render_page([entry(photos=3, bodies=("Anima", "Guscio"))], "maker")
 
     sections = re.findall(r'<section aria-label="([^"]*)">(.*?)</section>', page, re.DOTALL)
     assert [name for name, _ in sections] == ["Foto", "Modello 3D", "Render"]
@@ -132,7 +132,7 @@ def test_every_item_is_in_its_section() -> None:
 
 
 def test_arrows_are_only_inside_the_sections() -> None:
-    page = showcase.render_page([entry()])
+    page = showcase.render_page([entry()], "maker")
 
     outside = re.sub(r"<section.*?</section>", "", page, flags=re.DOTALL)
     assert page.count('data-step="1" aria-label') == 3
@@ -140,7 +140,7 @@ def test_arrows_are_only_inside_the_sections() -> None:
 
 
 def test_page_loads_nothing_from_other_sites() -> None:
-    page = showcase.render_page([entry()])
+    page = showcase.render_page([entry()], "maker")
 
     assert "camera-controls" in page
     assert not [url for url in re.findall(r'src="([^"]*)"', page) if "//" in url]
@@ -149,7 +149,7 @@ def test_page_loads_nothing_from_other_sites() -> None:
 def test_catalog_links_every_entry_in_order() -> None:
     names = ["uno", "due", "tre"]
 
-    page = showcase.render_page([entry(name) for name in names])
+    page = showcase.render_page([entry(name) for name in names], "maker")
 
     (catalog,) = re.findall(r"<nav.*?</nav>", page, re.DOTALL)
     assert re.findall(r'<a href="#([^"]*)"', catalog) == names
@@ -160,7 +160,7 @@ def test_catalog_links_every_entry_in_order() -> None:
 
 
 def test_every_entry_leads_to_the_catalog_and_to_its_neighbours() -> None:
-    page = showcase.render_page([entry(name) for name in ("uno", "due", "tre")])
+    page = showcase.render_page([entry(name) for name in ("uno", "due", "tre")], "maker")
 
     pagers = re.findall(r'<div class="pager">(.*?)</div>', page, re.DOTALL)
     assert [re.findall(r'href="#([^"]*)"', pager) for pager in pagers] == [
@@ -171,7 +171,7 @@ def test_every_entry_leads_to_the_catalog_and_to_its_neighbours() -> None:
 
 
 def test_single_entry_has_no_catalog() -> None:
-    page = showcase.render_page([entry()])
+    page = showcase.render_page([entry()], "maker")
 
     assert "<nav" not in page
     assert '<div class="pager">' not in page
@@ -182,3 +182,22 @@ def test_thumbnail_is_small() -> None:
 
     with Image.open(io.BytesIO(data)) as image:
         assert image.size == (240, 480)
+
+
+@pytest.mark.parametrize("names", [["uno"], ["uno", "due"]])
+def test_original_showcase_shows_the_license_outside_catalog_and_pieces(names: list[str]) -> None:
+    page = showcase.render_page([entry(name) for name in names], "Toto-Castaldi")
+
+    # The footer follows the main content, so it is visible with the catalog and with any piece.
+    footer = page.split("</main>")[1].split("</footer>")[0]
+    assert "Toto Antonio Castaldi" in footer and "CC BY-NC 4.0" in footer
+    assert "https://creativecommons.org/licenses/by-nc/4.0/" in footer
+    assert "https://github.com/toto-castaldi/agent-3d-designer/issues/new" in footer
+    assert "{{" not in page
+
+
+def test_showcase_of_another_maker_has_no_license_of_the_original() -> None:
+    page = showcase.render_page([entry()], "maker")
+
+    for text in ("Toto Antonio Castaldi", "CC BY-NC", "creativecommons", "/issues", "{{"):
+        assert text not in page

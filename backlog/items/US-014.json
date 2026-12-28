@@ -5,7 +5,8 @@
   "epic": "EPIC-003",
   "type": "User Story",
   "priority": "P1",
-  "status": "Todo",
+  "status": "Done",
+  "branch": "us/US-014-licenza-uso-non-commerciale",
   "dependencies": [],
   "requirements": [
     "REQ-PRJ-005",
@@ -26,5 +27,8 @@
     "I metadati del pacchetto in pyproject.toml dichiarano la licenza del codice e i pacchetti prodotti da uv build ne contengono il testo.",
     "La guida per usare una propria copia spiega quali condizioni valgono per gli strumenti e che i progetti del maker restano suoi.",
     "Nessun file aggiunto pubblica indirizzi email personali e i testi non definiscono il materiale open source."
-  ]
+  ],
+  "outcome": "Aggiunti LICENSE.md, con autore, ripartizione per cartella ed esclusioni (model-viewer, agile-project-template, progetti di altri maker), e i testi ufficiali non modificati in LICENSES/. Riassunto in README e guida, licenza nei metadati e nei pacchetti. Nota a fondo pagina nella vetrina, solo per l'account originale. Verificato con gate, test unitari per i due casi, test di integrazione, contenuto di wheel e sdist e pagina in Chrome a 390 e 1200 pixel, catalogo e scheda.",
+  "changelog": "Added: licenza d'uso: materiale libero per scopi non commerciali, con accordo per quelli commerciali",
+  "closed_at": "2026-12-28"
 }

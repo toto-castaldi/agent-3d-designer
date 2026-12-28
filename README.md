@@ -162,6 +162,15 @@ Facoltativo, per vedere in `git diff` le modifiche ai file `.sc` come testo:
 git config diff.solidcraft.textconv "solidcraft-cli textconv"
 ```
 
+## Licenza
+
+Il materiale di questo repository è a uso libero non commerciale: puoi usarlo, modificarlo e condividerlo gratis, citando Toto Antonio Castaldi come autore.
+
+- **Puoi**, per esempio, stampare un pezzo per te o per regalarlo, o adattarlo alle tue misure e condividere il risultato gratis.
+- **Serve un accordo** se vuoi guadagnarci, per esempio vendendo i pezzi stampati o i file: [apri una issue](https://github.com/toto-castaldi/agent-3d-designer/issues/new) e ne parliamo.
+
+Il codice ha licenza [PolyForm Noncommercial 1.0.0](LICENSES/PolyForm-Noncommercial-1.0.0.md); progetti 3D, immagini e documentazione [CC BY-NC 4.0](LICENSES/CC-BY-NC-4.0.txt). Il dettaglio per cartella e le esclusioni sono in [LICENSE.md](LICENSE.md).
+
 ## Documentazione
 
 - [Guida per usare una propria copia](docs/guide.md)

@@ -153,6 +153,13 @@ Gli aggiornamenti cambiano gli strumenti e gli esempi; i tuoi file stanno solo n
 
 Se git segnala comunque un conflitto, `git merge --abort` riporta tutto a prima dell'aggiornamento. `git diff --stat upstream/main...HEAD` elenca i file cambiati nella tua copia: quelli fuori dai tuoi progetti sono la causa.
 
+## Licenza
+
+- **Strumenti ed esempi** del repository originale sono a uso libero non commerciale: puoi usarli, modificarli e condividerli gratis citando l'autore, e lasciando al loro posto `LICENSE.md` e `LICENSES/`. Se vuoi guadagnarci serve un accordo, da chiedere con una [issue](https://github.com/toto-castaldi/agent-3d-designer/issues/new). Le condizioni complete sono in [LICENSE.md](../LICENSE.md).
+- **I tuoi progetti restano tuoi**, con le loro foto e le loro voci della vetrina: decidi tu come farli usare. Fa eccezione un progetto ricavato da un esempio, che ne conserva le condizioni.
+
+La tua vetrina non mostra una licenza. Se vuoi indicarne una, scrivila nella descrizione dei pezzi.
+
 ## Usare la copia su un altro computer
 
 Clona il tuo repository, ricollega l'originale e ripeti l'installazione del punto 3:
