@@ -19,8 +19,9 @@ Add a topic by copying `_TEMPLATE.md` to `<topic>.md` (lowercase kebab-case); sp
 | Script di supporto | Python 3.12 con uv, un solo comando `agent-3d` con sottocomandi | Coerente con la CLI del backlog, ambiente riproducibile |
 | Agenti | Claude Code e pi, skill condivise in `.agents/skills/` | Una sola versione delle istruzioni |
 | Vetrina | Voci in `showcase/<account>/<progetto>/`, pagina generata e pubblicata da GitHub Actions (`design/showcase`) | `docs/` non finisce online, niente HTML in git, nessun conflitto nelle copie |
+| Licenza | PolyForm Noncommercial 1.0.0 per il codice, CC BY-NC 4.0 per il resto; ripartizione in `LICENSE.md` | Testi standard, ognuno adatto al suo materiale; l'uso commerciale richiede un accordo |
 | Export | Non versionati | Si rigenerano dal sorgente; niente file disallineati |
 
 ## Open decisions
 
-- Nota di licenza nella vetrina: da dove il generatore ricava autore, licenza e contatto, in modo che la copia di un altro maker non mostri quelli dell'originale (US-014).
+Nessuna.

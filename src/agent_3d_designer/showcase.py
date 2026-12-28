@@ -29,6 +29,8 @@ PHOTO_MAX_SIDE = 1600
 THUMBNAIL_FILE = "thumbnail.jpg"
 THUMBNAIL_MAX_SIDE = 480
 MAIN_BRANCH = "main"
+# The license note is only for the pieces of this account: other makers choose their own terms.
+ORIGINAL_OWNER = "toto-castaldi"
 
 _GITHUB_URL = re.compile(
     r"(?:https://(?:[^/@]+@)?|ssh://git@|git@)github\.com[:/](?P<owner>[A-Za-z0-9-]+)/[^/]+/?"
@@ -136,8 +138,8 @@ def parse_entry(name: str, content: str) -> Entry:
     return Entry(name, title, description, photos, tuple(bodies))
 
 
-def render_page(entries: list[Entry]) -> str:
-    """Return the whole page; every text is escaped."""
+def render_page(entries: list[Entry], owner: str) -> str:
+    """Return the whole page of `owner`; every text is escaped."""
     articles = []
     for index, entry in enumerate(entries):
         paragraphs = "".join(
@@ -188,7 +190,8 @@ def render_page(entries: list[Entry]) -> str:
         )
         articles.insert(0, f'<nav aria-label="Tutti i pezzi">\n{links}\n</nav>')
     content = "\n".join(articles) or "<p>Nessun progetto stampato, per ora.</p>"
-    return _PAGE.replace("{{content}}", content)
+    license_note = _LICENSE_NOTE if owner.lower() == ORIGINAL_OWNER else ""
+    return _PAGE.replace("{{license}}", license_note).replace("{{content}}", content)
 
 
 def build_site(root: Path, owner: str, output: Path) -> list[Entry]:
@@ -217,7 +220,7 @@ def build_site(root: Path, owner: str, output: Path) -> list[Entry]:
         assets = resources.files("agent_3d_designer") / "assets"
         for name in VIEWER_FILES:
             (output / name).write_bytes((assets / name).read_bytes())
-        (output / "index.html").write_text(render_page(entries), encoding="utf-8")
+        (output / "index.html").write_text(render_page(entries, owner), encoding="utf-8")
     except OSError as error:
         raise Agent3dError(f"impossibile creare il sito: {error}.") from error
     return entries
@@ -383,6 +386,13 @@ _ARTICLE = """\
 <div><h2>{title}</h2>{text}</div>
 </article>"""
 
+_LICENSE_NOTE = """
+<p>Foto, render e modelli 3D di Toto Antonio Castaldi, a uso libero non commerciale con licenza
+<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.it" rel="license">CC BY-NC 4.0</a>.
+Vuoi guadagnarci, per esempio vendendo i pezzi?
+<a href="https://github.com/toto-castaldi/agent-3d-designer/issues/new">Chiedi un accordo</a>.
+</p>"""
+
 _PAGE = """\
 <!DOCTYPE html>
 <html lang="it">
@@ -453,6 +463,7 @@ a:focus-visible, button:focus-visible, model-viewer:focus-visible, article:focus
   outline: 3px solid var(--accent); outline-offset: 3px; }
 footer { padding-top: .5rem; padding-bottom: 3rem;
   color: var(--soft); font-size: .9375rem; }
+footer p { max-width: 38rem; margin: 0 0 .75rem; }
 @media (min-width: 40rem) {
   nav { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 1.75rem 1.25rem; }
 }
@@ -469,8 +480,10 @@ footer { padding-top: .5rem; padding-bottom: 3rem;
 <main>
 {{content}}
 </main>
-<footer>Fatto con
-<a href="https://github.com/toto-castaldi/agent-3d-designer">agent-3d-designer</a>.</footer>
+<footer>{{license}}
+<p>Fatto con
+<a href="https://github.com/toto-castaldi/agent-3d-designer">agent-3d-designer</a>.</p>
+</footer>
 <script>
 const restart = new Map();
 // Shows one item at a time and returns how to go back to the first one.

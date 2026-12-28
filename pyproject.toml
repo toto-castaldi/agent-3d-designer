@@ -6,6 +6,13 @@ build-backend = "hatchling.build"
 name = "agent-3d-designer"
 description = "Script di supporto per gestire progetti 3D con un agente AI"
 readme = "README.md"
+license = "PolyForm-Noncommercial-1.0.0 AND Apache-2.0"
+license-files = [
+    "LICENSE.md",
+    "LICENSES/*",
+    "src/agent_3d_designer/assets/model-viewer.LICENSE",
+]
+authors = [{ name = "Toto Antonio Castaldi" }]
 requires-python = "==3.12.*"
 dependencies = [
     "pillow>=11",

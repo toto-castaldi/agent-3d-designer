@@ -36,6 +36,10 @@ Le tre sezioni occupano lo stesso riquadro e si cambia dall'una all'altra solo c
 
 Senza JavaScript il catalogo sta in cima e i suoi collegamenti portano alle schede, elencate sotto; pulsanti e frecce non compaiono, le sezioni stanno una sotto l'altra e si scorrono lo stesso; si vedono foto e render.
 
+## Nota di licenza
+
+A fondo pagina, sotto il catalogo e sotto ogni scheda, il sito dell'account originale mostra autore, licenza CC BY-NC 4.0 e collegamento alle issue per gli accordi commerciali. L'account è la costante `ORIGINAL_OWNER` del generatore, confrontata con quello per cui si genera il sito: la vetrina di un altro maker non mostra la nota, quindi non attribuisce i suoi pezzi all'autore originale. Le condizioni complete sono in `LICENSE.md`.
+
 ## Pubblicazione
 
 `agent-3d showcase-publish` rifiuta di lavorare fuori da `main`, con modifiche non salvate o con commit non pubblicati; se `main` è indietro lo avanza con fast-forward. Poi ricava render e modello 3D, scrive la voce, crea un commit con i soli file della voce e ne fa il push su `origin`. Se fallisce prima del commit ripristina i file; se fallisce il push, il commit resta locale e l'errore lo dice. Senza differenze non crea commit.
