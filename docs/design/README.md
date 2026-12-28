@@ -23,4 +23,4 @@ Add a topic by copying `_TEMPLATE.md` to `<topic>.md` (lowercase kebab-case); sp
 
 ## Open decisions
 
-Nessuna.
+- Nota di licenza nella vetrina: da dove il generatore ricava autore, licenza e contatto, in modo che la copia di un altro maker non mostri quelli dell'originale (US-014).

@@ -1,0 +1,30 @@
+{
+  "id": "US-014",
+  "title": "Licenza d'uso non commerciale del materiale",
+  "version": "v0.2.0",
+  "epic": "EPIC-003",
+  "type": "User Story",
+  "priority": "P1",
+  "status": "Todo",
+  "dependencies": [],
+  "requirements": [
+    "REQ-PRJ-005",
+    "REQ-PRJ-003",
+    "REQ-PRJ-004"
+  ],
+  "design_references": [
+    "design/showcase",
+    "design/configuration"
+  ],
+  "description": "Come visitatore o maker voglio sapere a quali condizioni posso usare il materiale del repository, così da riusarlo liberamente senza guadagnarci o da accordarmi con l'autore per un uso commerciale.",
+  "acceptance_criteria": [
+    "Il repository contiene i testi integrali e non modificati di PolyForm Noncommercial 1.0.0 e CC BY-NC 4.0, con l'autore indicato.",
+    "Un file nella radice indica quale licenza vale per ogni parte del repository e quali componenti di terzi, tra cui model-viewer (Apache 2.0), sono esclusi.",
+    "Il README ha una sezione che riassume le condizioni in parole semplici, con almeno un esempio di uso ammesso e uno che richiede un accordo, il collegamento alle licenze e quello alle issue di GitHub per gli accordi commerciali.",
+    "Ogni pagina della vetrina, catalogo e scheda, mostra la nota con licenza CC BY-NC 4.0 e collegamento per gli accordi commerciali, leggibile da telefono e da computer; un test copre la nota generata.",
+    "La vetrina generata per un account diverso dall'originale non attribuisce i pezzi all'autore originale né applica loro le sue licenze; un test lo copre.",
+    "I metadati del pacchetto in pyproject.toml dichiarano la licenza del codice e i pacchetti prodotti da uv build ne contengono il testo.",
+    "La guida per usare una propria copia spiega quali condizioni valgono per gli strumenti e che i progetti del maker restano suoi.",
+    "Nessun file aggiunto pubblica indirizzi email personali e i testi non definiscono il materiale open source."
+  ]
+}
