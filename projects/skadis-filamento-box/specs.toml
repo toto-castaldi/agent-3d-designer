@@ -1,0 +1,375 @@
+# Specifiche del progetto 3D. Lunghezze in millimetri, angoli in gradi.
+
+unit = "mm"
+description = "Supporto per appendere a un pannello forato IKEA Skådis una scatola con bobina di filamento, più quattro targhette per riconoscere il materiale, ricostruiti dal 3MF di Bambu Studio del maker. Cinque corpi distinti. Il supporto è modellato come si stampa, cioè capovolto rispetto all'uso: una cornice di base con una grande apertura, due fianchi sottili chiusi da due binari sporgenti verso l'interno, a cui resta appeso il bordo del coperchio della scatola, due telai triangolari e uno schienale con una finestra ad arco e tre ganci. Le targhette PLA Sparkle, PLA Matte, PETG HF e ABS hanno la stessa piastra forata per la fascetta e la scritta in rilievo; i contorni delle lettere sono copiati dalle mesh originali e non hanno quote proprie. I due riempitivi sotto i binari presenti nel 3MF sono supporti di stampa da staccare e non fanno parte del modello. Quote senza misura propria, perché non si misurano con i controlli disponibili, che seguono altre quote: smusso degli spigoli esterni, un decimo dello spessore della base; smussi interni, pari allo spessore dei fianchi, o alla metà sotto i binari; smusso inferiore dei ganci, metà dello spessore dello schienale; finestra dello schienale, lati diritti fino a 7/3 della sua quota e arco ellittico alto metà della sua quota; il bordo inclinato dei fianchi incontra la quota massima sul filo del montante posteriore."
+
+# Misure necessarie ancora da chiedere al maker: che cosa serve sapere, mai un valore.
+[missing]
+
+# Le misure delle scatole e del pannello non sono nei file originali: le quote riprendono il pezzo stampato.
+[object]
+
+# Misure del pezzo, lette dal 3MF originale del maker; tolerance è lo scarto ammesso (±).
+[measures]
+larghezza = { value = 119.0, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri progetti" }
+profondita = { value = 167.45, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri progetti" }
+altezza = { value = 177.45, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri progetti" }
+spessore_base = { value = 5.0, tolerance = 0.1, tolerance_reason = "spessore o accoppiamento: scarto più stretto" }
+spessore_fianchi = { value = 2.0, tolerance = 0.1, tolerance_reason = "spessore o accoppiamento: scarto più stretto" }
+spessore_schienale = { value = 3.0, tolerance = 0.1, tolerance_reason = "spessore o accoppiamento: scarto più stretto" }
+quota_binari = { value = 40.0, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri progetti" }
+altezza_binari = { value = 7.5, tolerance = 0.1, tolerance_reason = "spessore o accoppiamento: scarto più stretto" }
+larghezza_binari = { value = 9.5, tolerance = 0.1, tolerance_reason = "spessore o accoppiamento: scarto più stretto" }
+larghezza_apertura_base = { value = 98.0, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri progetti" }
+lunghezza_apertura_base = { value = 141.95, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri progetti" }
+distanza_apertura_base = { value = 13.0, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri progetti" }
+raggio_apertura_base = { value = 5.0, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri progetti" }
+inclinazione_fianchi = { value = 38.93, tolerance = 0.3, unit = "deg", tolerance_reason = "scarto piccolo rispetto alla lunghezza del bordo" }
+larghezza_montanti = { value = 11.5, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri progetti" }
+raggio_spigoli_fianchi = { value = 20.0, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri progetti" }
+raggio_finestre_dietro = { value = 5.0, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri progetti" }
+raggio_finestre_davanti = { value = 3.0, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri progetti" }
+larghezza_finestra_schienale = { value = 88.0, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri progetti" }
+quota_finestra_schienale = { value = 60.0, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri progetti" }
+passo_ganci = { value = 40.0, tolerance = 0.1, tolerance_reason = "spessore o accoppiamento: scarto più stretto" }
+larghezza_ganci = { value = 4.7, tolerance = 0.1, tolerance_reason = "spessore o accoppiamento: scarto più stretto" }
+sporgenza_ganci = { value = 10.1, tolerance = 0.1, tolerance_reason = "spessore o accoppiamento: scarto più stretto" }
+quota_ganci = { value = 34.0, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri progetti" }
+spessore_ganci = { value = 8.0, tolerance = 0.1, tolerance_reason = "spessore o accoppiamento: scarto più stretto" }
+altezza_ganci = { value = 13.0, tolerance = 0.1, tolerance_reason = "spessore o accoppiamento: scarto più stretto" }
+spessore_dente_ganci = { value = 5.0, tolerance = 0.1, tolerance_reason = "spessore o accoppiamento: scarto più stretto" }
+raggio_ganci = { value = 2.0, tolerance = 0.1, tolerance_reason = "spessore o accoppiamento: scarto più stretto" }
+lunghezza_targhetta = { value = 50.0, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri progetti" }
+larghezza_targhetta = { value = 30.0, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri progetti" }
+spessore_targhetta = { value = 3.0, tolerance = 0.1, tolerance_reason = "spessore o accoppiamento: scarto più stretto" }
+rilievo_scritte = { value = 3.0, tolerance = 0.1, tolerance_reason = "spessore o accoppiamento: scarto più stretto" }
+rilievo_petg = { value = 2.58, tolerance = 0.1, tolerance_reason = "spessore o accoppiamento: scarto più stretto" }
+diametro_foro_targhetta = { value = 6.0, tolerance = 0.1, tolerance_reason = "spessore o accoppiamento: scarto più stretto" }
+distanza_foro_lato = { value = 4.95, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri progetti" }
+distanza_foro_alto = { value = 5.36, tolerance = 0.3, tolerance_reason = "scarto usuale per una stampa FDM, come negli altri progetti" }
+
+# Misure proposte dall'agente e accettate dal maker, con il motivo.
+[assumptions]
+
+[printing]
+constraints = ["materiali PLA Matte e PETG Basic, come nel 3MF originale", "stampante Bambu Lab P1S, volume 256 x 256 x 250 mm", "ugello 0.4 mm", "supporti ad albero attivi, come nel 3MF originale", "supporto stampato capovolto, con la cornice di base sul piatto"]
+no_constraints = false
+
+# Criteri di verifica
+
+[[criteria]]
+check = "ingombro del supporto lungo X"
+measure = "larghezza"
+
+[[criteria]]
+check = "distanza tra il fronte della base e il retro dello schienale, ganci esclusi"
+measure = "profondita"
+
+[[criteria]]
+check = "ingombro del supporto lungo Z"
+measure = "altezza"
+
+[[criteria]]
+check = "spessore della cornice di base"
+measure = "spessore_base"
+
+[[criteria]]
+check = "spessore del fianco sinistro sotto il binario"
+measure = "spessore_fianchi"
+
+[[criteria]]
+check = "spessore del fianco destro sotto il binario"
+measure = "spessore_fianchi"
+
+[[criteria]]
+check = "spessore dello schienale"
+measure = "spessore_schienale"
+
+[[criteria]]
+check = "distanza tra la faccia esterna della base e la faccia inferiore del binario sinistro"
+measure = "quota_binari"
+
+[[criteria]]
+check = "distanza tra la faccia esterna della base e la faccia inferiore del binario destro"
+measure = "quota_binari"
+
+[[criteria]]
+check = "distanza tra la faccia inferiore del binario sinistro e il lato orizzontale della finestra del fianco sinistro"
+measure = "altezza_binari"
+
+[[criteria]]
+check = "distanza tra la faccia inferiore del binario destro e il lato orizzontale della finestra del fianco destro"
+measure = "altezza_binari"
+
+[[criteria]]
+check = "larghezza del binario sinistro, fianco compreso"
+measure = "larghezza_binari"
+
+[[criteria]]
+check = "larghezza del binario destro, fianco compreso"
+measure = "larghezza_binari"
+
+[[criteria]]
+check = "larghezza dell'apertura della base lungo X"
+measure = "larghezza_apertura_base"
+
+[[criteria]]
+check = "lunghezza dell'apertura della base lungo Y"
+measure = "lunghezza_apertura_base"
+
+[[criteria]]
+check = "distanza tra il fronte della base e l'apertura"
+measure = "distanza_apertura_base"
+
+[[criteria]]
+check = "raggio dei quattro angoli dell'apertura della base"
+measure = "raggio_apertura_base"
+
+[[criteria]]
+check = "angolo tra il bordo inclinato del fianco sinistro e la faccia esterna della base"
+measure = "inclinazione_fianchi"
+
+[[criteria]]
+check = "angolo tra il bordo inclinato del fianco destro e la faccia esterna della base"
+measure = "inclinazione_fianchi"
+
+[[criteria]]
+check = "larghezza del montante posteriore del fianco sinistro, schienale compreso"
+measure = "larghezza_montanti"
+
+[[criteria]]
+check = "larghezza del montante inclinato del fianco sinistro"
+measure = "larghezza_montanti"
+
+[[criteria]]
+check = "larghezza del montante posteriore del fianco destro, schienale compreso"
+measure = "larghezza_montanti"
+
+[[criteria]]
+check = "larghezza del montante inclinato del fianco destro"
+measure = "larghezza_montanti"
+
+[[criteria]]
+check = "raggio dei due spigoli arrotondati del bordo di ognuno dei fianchi"
+measure = "raggio_spigoli_fianchi"
+
+[[criteria]]
+check = "raggio dei due angoli posteriori delle finestre dei fianchi"
+measure = "raggio_finestre_dietro"
+
+[[criteria]]
+check = "raggio dell'angolo anteriore delle finestre dei fianchi"
+measure = "raggio_finestre_davanti"
+
+[[criteria]]
+check = "larghezza della finestra dello schienale"
+measure = "larghezza_finestra_schienale"
+
+[[criteria]]
+check = "distanza tra la faccia esterna della base e il lato inferiore della finestra dello schienale"
+measure = "quota_finestra_schienale"
+
+[[criteria]]
+check = "distanza tra il gancio sinistro e quello centrale"
+measure = "passo_ganci"
+
+[[criteria]]
+check = "distanza tra il gancio centrale e quello destro"
+measure = "passo_ganci"
+
+[[criteria]]
+check = "larghezza del gancio sinistro"
+measure = "larghezza_ganci"
+
+[[criteria]]
+check = "larghezza del gancio centrale"
+measure = "larghezza_ganci"
+
+[[criteria]]
+check = "larghezza del gancio destro"
+measure = "larghezza_ganci"
+
+[[criteria]]
+check = "sporgenza del gancio sinistro dal retro dello schienale"
+measure = "sporgenza_ganci"
+
+[[criteria]]
+check = "sporgenza del gancio centrale dal retro dello schienale"
+measure = "sporgenza_ganci"
+
+[[criteria]]
+check = "sporgenza del gancio destro dal retro dello schienale"
+measure = "sporgenza_ganci"
+
+[[criteria]]
+check = "distanza tra la faccia esterna della base e la faccia inferiore del gancio sinistro"
+measure = "quota_ganci"
+
+[[criteria]]
+check = "distanza tra la faccia esterna della base e la faccia inferiore del gancio centrale"
+measure = "quota_ganci"
+
+[[criteria]]
+check = "distanza tra la faccia esterna della base e la faccia inferiore del gancio destro"
+measure = "quota_ganci"
+
+[[criteria]]
+check = "spessore del gancio sinistro lungo Z, dente escluso"
+measure = "spessore_ganci"
+
+[[criteria]]
+check = "spessore del gancio centrale lungo Z, dente escluso"
+measure = "spessore_ganci"
+
+[[criteria]]
+check = "spessore del gancio destro lungo Z, dente escluso"
+measure = "spessore_ganci"
+
+[[criteria]]
+check = "altezza del gancio sinistro lungo Z, dente compreso"
+measure = "altezza_ganci"
+
+[[criteria]]
+check = "altezza del gancio centrale lungo Z, dente compreso"
+measure = "altezza_ganci"
+
+[[criteria]]
+check = "altezza del gancio destro lungo Z, dente compreso"
+measure = "altezza_ganci"
+
+[[criteria]]
+check = "spessore del dente del gancio sinistro lungo Y"
+measure = "spessore_dente_ganci"
+
+[[criteria]]
+check = "spessore del dente del gancio centrale lungo Y"
+measure = "spessore_dente_ganci"
+
+[[criteria]]
+check = "spessore del dente del gancio destro lungo Y"
+measure = "spessore_dente_ganci"
+
+[[criteria]]
+check = "raggio degli spigoli arrotondati dei tre ganci"
+measure = "raggio_ganci"
+
+[[criteria]]
+check = "ingombro della targhetta PLA Sparkle lungo X"
+measure = "lunghezza_targhetta"
+
+[[criteria]]
+check = "ingombro della targhetta PLA Matte lungo X"
+measure = "lunghezza_targhetta"
+
+[[criteria]]
+check = "ingombro della targhetta PETG HF lungo X"
+measure = "lunghezza_targhetta"
+
+[[criteria]]
+check = "ingombro della targhetta ABS lungo X"
+measure = "lunghezza_targhetta"
+
+[[criteria]]
+check = "ingombro della targhetta PLA Sparkle lungo Y"
+measure = "larghezza_targhetta"
+
+[[criteria]]
+check = "ingombro della targhetta PLA Matte lungo Y"
+measure = "larghezza_targhetta"
+
+[[criteria]]
+check = "ingombro della targhetta PETG HF lungo Y"
+measure = "larghezza_targhetta"
+
+[[criteria]]
+check = "ingombro della targhetta ABS lungo Y"
+measure = "larghezza_targhetta"
+
+[[criteria]]
+check = "spessore della piastra della targhetta PLA Sparkle"
+measure = "spessore_targhetta"
+
+[[criteria]]
+check = "spessore della piastra della targhetta PLA Matte"
+measure = "spessore_targhetta"
+
+[[criteria]]
+check = "spessore della piastra della targhetta PETG HF"
+measure = "spessore_targhetta"
+
+[[criteria]]
+check = "spessore della piastra della targhetta ABS"
+measure = "spessore_targhetta"
+
+[[criteria]]
+check = "rilievo della scritta sulla piastra della targhetta PLA Sparkle"
+measure = "rilievo_scritte"
+
+[[criteria]]
+check = "rilievo della scritta sulla piastra della targhetta PLA Matte"
+measure = "rilievo_scritte"
+
+[[criteria]]
+check = "rilievo della scritta HF sulla piastra della targhetta PETG HF"
+measure = "rilievo_scritte"
+
+[[criteria]]
+check = "rilievo della scritta sulla piastra della targhetta ABS"
+measure = "rilievo_scritte"
+
+[[criteria]]
+check = "rilievo della scritta PETG sulla piastra della targhetta PETG HF"
+measure = "rilievo_petg"
+
+[[criteria]]
+check = "diametro del foro della targhetta PLA Sparkle"
+measure = "diametro_foro_targhetta"
+
+[[criteria]]
+check = "diametro del foro della targhetta PLA Matte"
+measure = "diametro_foro_targhetta"
+
+[[criteria]]
+check = "diametro del foro della targhetta PETG HF"
+measure = "diametro_foro_targhetta"
+
+[[criteria]]
+check = "diametro del foro della targhetta ABS"
+measure = "diametro_foro_targhetta"
+
+[[criteria]]
+check = "distanza tra l'asse del foro e il lato destro della targhetta PLA Sparkle"
+measure = "distanza_foro_lato"
+
+[[criteria]]
+check = "distanza tra l'asse del foro e il lato destro della targhetta PLA Matte"
+measure = "distanza_foro_lato"
+
+[[criteria]]
+check = "distanza tra l'asse del foro e il lato destro della targhetta PETG HF"
+measure = "distanza_foro_lato"
+
+[[criteria]]
+check = "distanza tra l'asse del foro e il lato destro della targhetta ABS"
+measure = "distanza_foro_lato"
+
+[[criteria]]
+check = "distanza tra l'asse del foro e il lato superiore della targhetta PLA Sparkle"
+measure = "distanza_foro_alto"
+
+[[criteria]]
+check = "distanza tra l'asse del foro e il lato superiore della targhetta PLA Matte"
+measure = "distanza_foro_alto"
+
+[[criteria]]
+check = "distanza tra l'asse del foro e il lato superiore della targhetta PETG HF"
+measure = "distanza_foro_alto"
+
+[[criteria]]
+check = "distanza tra l'asse del foro e il lato superiore della targhetta ABS"
+measure = "distanza_foro_alto"
+
+# Scritta da agent-3d confirm-specs: non modificarla a mano.
+[confirmation]
+date = 2026-12-28
+fingerprint = "sha256:77238c6b1162f87a0d4cfddeb7a1dc117c29aeada355aa52a2e415a61d556ac1"

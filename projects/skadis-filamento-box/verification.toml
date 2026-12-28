@@ -1,0 +1,723 @@
+# Scritto da agent-3d verify e review-renders: non modificarlo a mano.
+# Misure in mm; angoli, con unit = "deg", in gradi.
+passed = true
+
+[fingerprints]
+specs = "sha256:77238c6b1162f87a0d4cfddeb7a1dc117c29aeada355aa52a2e415a61d556ac1"
+source = "sha256:39350328394f68707287778a46103ee124b114ac3b234e0657238e807816bf43"
+
+[[checks]]
+name = "solido"
+description = "tutti i corpi sono solidi chiusi"
+outcome = "superato"
+reason = "corpi: 5"
+
+[[checks]]
+name = "larghezza"
+description = "ingombro del supporto lungo X"
+outcome = "superato"
+expected = 119.0
+tolerance = 0.3
+measured = 119.0
+query = "size body=Supporto axis=x"
+
+[[checks]]
+name = "profondita"
+description = "distanza tra il fronte della base e il retro dello schienale, ganci esclusi"
+outcome = "superato"
+expected = 167.45
+tolerance = 0.3
+measured = 167.45
+query = "distance body=Supporto faces=['F2:side:l5', 'F2:side:l2']"
+
+[[checks]]
+name = "altezza"
+description = "ingombro del supporto lungo Z"
+outcome = "superato"
+expected = 177.45
+tolerance = 0.3
+measured = 177.45
+query = "size body=Supporto axis=z"
+
+[[checks]]
+name = "spessore_base"
+description = "spessore della cornice di base"
+outcome = "superato"
+expected = 5.0
+tolerance = 0.1
+measured = 5.0
+query = "distance body=Supporto faces=['F2:side:l1', 'F4:-z']"
+
+[[checks]]
+name = "spessore_fianchi"
+description = "spessore del fianco sinistro sotto il binario"
+outcome = "superato"
+expected = 2.0
+tolerance = 0.1
+measured = 2.0
+query = "distance body=Supporto faces=['F2:start', 'F4:-x']"
+
+[[checks]]
+name = "spessore_fianchi"
+description = "spessore del fianco destro sotto il binario"
+outcome = "superato"
+expected = 2.0
+tolerance = 0.1
+measured = 2.0
+query = "distance body=Supporto faces=['F4:+x', 'F2:top']"
+
+[[checks]]
+name = "spessore_schienale"
+description = "spessore dello schienale"
+outcome = "superato"
+expected = 3.0
+tolerance = 0.1
+measured = 3.0
+query = "distance body=Supporto faces=['F4:+y', 'F2:side:l2']"
+
+[[checks]]
+name = "quota_binari"
+description = "distanza tra la faccia esterna della base e la faccia inferiore del binario sinistro"
+outcome = "superato"
+expected = 40.0
+tolerance = 0.3
+measured = 40.0
+query = "distance body=Supporto faces=['F2:side:l1', 'F4:+z#[F4:-x,F5:-x]']"
+
+[[checks]]
+name = "quota_binari"
+description = "distanza tra la faccia esterna della base e la faccia inferiore del binario destro"
+outcome = "superato"
+expected = 40.0
+tolerance = 0.3
+measured = 40.0
+query = "distance body=Supporto faces=['F2:side:l1', 'F4:+z#[F4:+x,F5:+x]']"
+
+[[checks]]
+name = "altezza_binari"
+description = "distanza tra la faccia inferiore del binario sinistro e il lato orizzontale della finestra del fianco sinistro"
+outcome = "superato"
+expected = 7.5
+tolerance = 0.1
+measured = 7.5
+query = "distance body=Supporto faces=['F4:+z#[F4:-x,F5:-x]', 'F7:side:l1#[F2:start,F5:-x]']"
+
+[[checks]]
+name = "altezza_binari"
+description = "distanza tra la faccia inferiore del binario destro e il lato orizzontale della finestra del fianco destro"
+outcome = "superato"
+expected = 7.5
+tolerance = 0.1
+measured = 7.5
+query = "distance body=Supporto faces=['F4:+z#[F4:+x,F5:+x]', 'F7:side:l1#[F2:top,F5:+x]']"
+
+[[checks]]
+name = "larghezza_binari"
+description = "larghezza del binario sinistro, fianco compreso"
+outcome = "superato"
+expected = 9.5
+tolerance = 0.1
+measured = 9.5
+query = "distance body=Supporto faces=['F2:start', 'F5:-x']"
+
+[[checks]]
+name = "larghezza_binari"
+description = "larghezza del binario destro, fianco compreso"
+outcome = "superato"
+expected = 9.5
+tolerance = 0.1
+measured = 9.5
+query = "distance body=Supporto faces=['F5:+x', 'F2:top']"
+
+[[checks]]
+name = "larghezza_apertura_base"
+description = "larghezza dell'apertura della base lungo X"
+outcome = "superato"
+expected = 98.0
+tolerance = 0.3
+measured = 98.0
+query = "distance body=Supporto faces=['F10:-x', 'F10:+x']"
+
+[[checks]]
+name = "lunghezza_apertura_base"
+description = "lunghezza dell'apertura della base lungo Y"
+outcome = "superato"
+expected = 141.95
+tolerance = 0.3
+measured = 141.95
+query = "distance body=Supporto faces=['F10:-y', 'F10:+y']"
+
+[[checks]]
+name = "distanza_apertura_base"
+description = "distanza tra il fronte della base e l'apertura"
+outcome = "superato"
+expected = 13.0
+tolerance = 0.3
+measured = 13.0
+query = "distance body=Supporto faces=['F2:side:l5', 'F10:-y']"
+
+[[checks]]
+name = "raggio_apertura_base"
+description = "raggio dei quattro angoli dell'apertura della base"
+outcome = "superato"
+expected = 5.0
+tolerance = 0.3
+measured = 5.0
+query = "radius body=Supporto faces=['F11:blend(F10:+x|F10:-y)', 'F11:blend(F10:-x|F10:-y)', 'F11:blend(F10:+y|F10:-x)', 'F11:blend(F10:+x|F10:+y)']"
+
+[[checks]]
+name = "inclinazione_fianchi"
+description = "angolo tra il bordo inclinato del fianco sinistro e la faccia esterna della base"
+outcome = "superato"
+expected = 38.93
+tolerance = 0.3
+measured = 38.93
+query = "angle body=Supporto faces=['F2:side:l4#[F2:start,F5:-x]', 'F2:side:l1']"
+unit = "deg"
+
+[[checks]]
+name = "inclinazione_fianchi"
+description = "angolo tra il bordo inclinato del fianco destro e la faccia esterna della base"
+outcome = "superato"
+expected = 38.93
+tolerance = 0.3
+measured = 38.93
+query = "angle body=Supporto faces=['F2:side:l4#[F2:top,F5:+x]', 'F2:side:l1']"
+unit = "deg"
+
+[[checks]]
+name = "larghezza_montanti"
+description = "larghezza del montante posteriore del fianco sinistro, schienale compreso"
+outcome = "superato"
+expected = 11.5
+tolerance = 0.3
+measured = 11.5
+query = "distance body=Supporto faces=['F7:side:l2#[F2:start,F5:-x]', 'F2:side:l2']"
+
+[[checks]]
+name = "larghezza_montanti"
+description = "larghezza del montante inclinato del fianco sinistro"
+outcome = "superato"
+expected = 11.5
+tolerance = 0.3
+measured = 11.5
+query = "distance body=Supporto faces=['F7:side:l3#[F2:start,F5:-x]', 'F2:side:l4#[F2:start,F5:-x]']"
+
+[[checks]]
+name = "larghezza_montanti"
+description = "larghezza del montante posteriore del fianco destro, schienale compreso"
+outcome = "superato"
+expected = 11.5
+tolerance = 0.3
+measured = 11.5
+query = "distance body=Supporto faces=['F7:side:l2#[F2:top,F5:+x]', 'F2:side:l2']"
+
+[[checks]]
+name = "larghezza_montanti"
+description = "larghezza del montante inclinato del fianco destro"
+outcome = "superato"
+expected = 11.5
+tolerance = 0.3
+measured = 11.5
+query = "distance body=Supporto faces=['F7:side:l3#[F2:top,F5:+x]', 'F2:side:l4#[F2:top,F5:+x]']"
+
+[[checks]]
+name = "raggio_spigoli_fianchi"
+description = "raggio dei due spigoli arrotondati del bordo di ognuno dei fianchi"
+outcome = "superato"
+expected = 20.0
+tolerance = 0.3
+measured = 20.0
+query = "radius body=Supporto faces=['F19:blend(F2:side:l3|F2:side:l4#[F2:top,F5:+x])#[F2:side:l4,F2:top,F5:+x]', 'F19:blend(F2:side:l4#[F2:top,F5:+x]|F2:side:l5)', 'F19:blend(F2:side:l4#[F2:start,F5:-x]|F2:side:l5)', 'F19:blend(F2:side:l3|F2:side:l4#[F2:start,F5:-x])#[F2:side:l4,F2:start,F5:-x]']"
+
+[[checks]]
+name = "raggio_finestre_dietro"
+description = "raggio dei due angoli posteriori delle finestre dei fianchi"
+outcome = "superato"
+expected = 5.0
+tolerance = 0.3
+measured = 5.0
+query = "radius body=Supporto faces=['F8:blend(F7:side:l2#[F2:start,F5:-x]|F7:side:l3#[F2:start,F5:-x])', 'F8:blend(F7:side:l1#[F2:start,F5:-x]|F7:side:l2#[F2:start,F5:-x])', 'F8:blend(F7:side:l2#[F2:top,F5:+x]|F7:side:l3#[F2:top,F5:+x])', 'F8:blend(F7:side:l1#[F2:top,F5:+x]|F7:side:l2#[F2:top,F5:+x])']"
+
+[[checks]]
+name = "raggio_finestre_davanti"
+description = "raggio dell'angolo anteriore delle finestre dei fianchi"
+outcome = "superato"
+expected = 3.0
+tolerance = 0.3
+measured = 3.0
+query = "radius body=Supporto faces=['F9:blend(F7:side:l1#[F2:start,F5:-x]|F7:side:l3#[F2:start,F5:-x])', 'F9:blend(F7:side:l1#[F2:top,F5:+x]|F7:side:l3#[F2:top,F5:+x])']"
+
+[[checks]]
+name = "larghezza_finestra_schienale"
+description = "larghezza della finestra dello schienale"
+outcome = "superato"
+expected = 88.0
+tolerance = 0.3
+measured = 88.0
+query = "distance body=Supporto faces=['F12:-x', 'F12:+x']"
+
+[[checks]]
+name = "quota_finestra_schienale"
+description = "distanza tra la faccia esterna della base e il lato inferiore della finestra dello schienale"
+outcome = "superato"
+expected = 60.0
+tolerance = 0.3
+measured = 60.0
+query = "distance body=Supporto faces=['F2:side:l1', 'F12:-z']"
+
+[[checks]]
+name = "passo_ganci"
+description = "distanza tra il gancio sinistro e quello centrale"
+outcome = "superato"
+expected = 40.0
+tolerance = 0.1
+measured = 40.0
+query = "distance body=Supporto faces=['F28:start', 'F28:start@F32.1']"
+
+[[checks]]
+name = "passo_ganci"
+description = "distanza tra il gancio centrale e quello destro"
+outcome = "superato"
+expected = 40.0
+tolerance = 0.1
+measured = 40.0
+query = "distance body=Supporto faces=['F28:start@F32.1', 'F28:start@F32.2']"
+
+[[checks]]
+name = "larghezza_ganci"
+description = "larghezza del gancio sinistro"
+outcome = "superato"
+expected = 4.7
+tolerance = 0.1
+measured = 4.7
+query = "distance body=Supporto faces=['F28:start', 'F28:top']"
+
+[[checks]]
+name = "larghezza_ganci"
+description = "larghezza del gancio centrale"
+outcome = "superato"
+expected = 4.7
+tolerance = 0.1
+measured = 4.7
+query = "distance body=Supporto faces=['F28:start@F32.1', 'F28:top@F32.1']"
+
+[[checks]]
+name = "larghezza_ganci"
+description = "larghezza del gancio destro"
+outcome = "superato"
+expected = 4.7
+tolerance = 0.1
+measured = 4.7
+query = "distance body=Supporto faces=['F28:start@F32.2', 'F28:top@F32.2']"
+
+[[checks]]
+name = "sporgenza_ganci"
+description = "sporgenza del gancio sinistro dal retro dello schienale"
+outcome = "superato"
+expected = 10.1
+tolerance = 0.1
+measured = 10.1
+query = "distance body=Supporto faces=['F2:side:l2', 'F28:side:l2']"
+
+[[checks]]
+name = "sporgenza_ganci"
+description = "sporgenza del gancio centrale dal retro dello schienale"
+outcome = "superato"
+expected = 10.1
+tolerance = 0.1
+measured = 10.1
+query = "distance body=Supporto faces=['F2:side:l2', 'F28:side:l2@F32.1']"
+
+[[checks]]
+name = "sporgenza_ganci"
+description = "sporgenza del gancio destro dal retro dello schienale"
+outcome = "superato"
+expected = 10.1
+tolerance = 0.1
+measured = 10.1
+query = "distance body=Supporto faces=['F2:side:l2', 'F28:side:l2@F32.2']"
+
+[[checks]]
+name = "quota_ganci"
+description = "distanza tra la faccia esterna della base e la faccia inferiore del gancio sinistro"
+outcome = "superato"
+expected = 34.0
+tolerance = 0.3
+measured = 34.0
+query = "distance body=Supporto faces=['F2:side:l1', 'F28:side:l1']"
+
+[[checks]]
+name = "quota_ganci"
+description = "distanza tra la faccia esterna della base e la faccia inferiore del gancio centrale"
+outcome = "superato"
+expected = 34.0
+tolerance = 0.3
+measured = 34.0
+query = "distance body=Supporto faces=['F2:side:l1', 'F28:side:l1@F32.1']"
+
+[[checks]]
+name = "quota_ganci"
+description = "distanza tra la faccia esterna della base e la faccia inferiore del gancio destro"
+outcome = "superato"
+expected = 34.0
+tolerance = 0.3
+measured = 34.0
+query = "distance body=Supporto faces=['F2:side:l1', 'F28:side:l1@F32.2']"
+
+[[checks]]
+name = "spessore_ganci"
+description = "spessore del gancio sinistro lungo Z, dente escluso"
+outcome = "superato"
+expected = 8.0
+tolerance = 0.1
+measured = 8.0
+query = "distance body=Supporto faces=['F28:side:l1', 'F28:side:l5']"
+
+[[checks]]
+name = "spessore_ganci"
+description = "spessore del gancio centrale lungo Z, dente escluso"
+outcome = "superato"
+expected = 8.0
+tolerance = 0.1
+measured = 8.0
+query = "distance body=Supporto faces=['F28:side:l1@F32.1', 'F28:side:l5@F32.1']"
+
+[[checks]]
+name = "spessore_ganci"
+description = "spessore del gancio destro lungo Z, dente escluso"
+outcome = "superato"
+expected = 8.0
+tolerance = 0.1
+measured = 8.0
+query = "distance body=Supporto faces=['F28:side:l1@F32.2', 'F28:side:l5@F32.2']"
+
+[[checks]]
+name = "altezza_ganci"
+description = "altezza del gancio sinistro lungo Z, dente compreso"
+outcome = "superato"
+expected = 13.0
+tolerance = 0.1
+measured = 13.0
+query = "distance body=Supporto faces=['F28:side:l1', 'F28:side:l3']"
+
+[[checks]]
+name = "altezza_ganci"
+description = "altezza del gancio centrale lungo Z, dente compreso"
+outcome = "superato"
+expected = 13.0
+tolerance = 0.1
+measured = 13.0
+query = "distance body=Supporto faces=['F28:side:l1@F32.1', 'F28:side:l3@F32.1']"
+
+[[checks]]
+name = "altezza_ganci"
+description = "altezza del gancio destro lungo Z, dente compreso"
+outcome = "superato"
+expected = 13.0
+tolerance = 0.1
+measured = 13.0
+query = "distance body=Supporto faces=['F28:side:l1@F32.2', 'F28:side:l3@F32.2']"
+
+[[checks]]
+name = "spessore_dente_ganci"
+description = "spessore del dente del gancio sinistro lungo Y"
+outcome = "superato"
+expected = 5.0
+tolerance = 0.1
+measured = 5.0
+query = "distance body=Supporto faces=['F28:side:l4', 'F28:side:l2']"
+
+[[checks]]
+name = "spessore_dente_ganci"
+description = "spessore del dente del gancio centrale lungo Y"
+outcome = "superato"
+expected = 5.0
+tolerance = 0.1
+measured = 5.0
+query = "distance body=Supporto faces=['F28:side:l4@F32.1', 'F28:side:l2@F32.1']"
+
+[[checks]]
+name = "spessore_dente_ganci"
+description = "spessore del dente del gancio destro lungo Y"
+outcome = "superato"
+expected = 5.0
+tolerance = 0.1
+measured = 5.0
+query = "distance body=Supporto faces=['F28:side:l4@F32.2', 'F28:side:l2@F32.2']"
+
+[[checks]]
+name = "raggio_ganci"
+description = "raggio degli spigoli arrotondati dei tre ganci"
+outcome = "superato"
+expected = 2.0
+tolerance = 0.1
+measured = 2.0
+query = "radius body=Supporto faces=['F29:blend(F28:side:l3|F28:start)', 'F29:blend(F28:side:l5|F28:start)', 'F29:blend(F28:side:l5|F28:top)', 'F29:blend(F28:side:l3|F28:top)', 'F29:blend(F28:side:l3|F28:start)@F32.1', 'F29:blend(F28:side:l5|F28:start)@F32.1', 'F29:blend(F28:side:l5|F28:top)@F32.1', 'F29:blend(F28:side:l3|F28:top)@F32.1', 'F29:blend(F28:side:l3|F28:start)@F32.2', 'F29:blend(F28:side:l5|F28:start)@F32.2', 'F29:blend(F28:side:l5|F28:top)@F32.2', 'F29:blend(F28:side:l3|F28:top)@F32.2']"
+
+[[checks]]
+name = "lunghezza_targhetta"
+description = "ingombro della targhetta PLA Sparkle lungo X"
+outcome = "superato"
+expected = 50.0
+tolerance = 0.3
+measured = 50.0
+query = "size body=Targhetta PLA Sparkle axis=x"
+
+[[checks]]
+name = "lunghezza_targhetta"
+description = "ingombro della targhetta PLA Matte lungo X"
+outcome = "superato"
+expected = 50.0
+tolerance = 0.3
+measured = 50.0
+query = "size body=Targhetta PLA Matte axis=x"
+
+[[checks]]
+name = "lunghezza_targhetta"
+description = "ingombro della targhetta PETG HF lungo X"
+outcome = "superato"
+expected = 50.0
+tolerance = 0.3
+measured = 50.0
+query = "size body=Targhetta PETG HF axis=x"
+
+[[checks]]
+name = "lunghezza_targhetta"
+description = "ingombro della targhetta ABS lungo X"
+outcome = "superato"
+expected = 50.0
+tolerance = 0.3
+measured = 50.0
+query = "size body=Targhetta ABS axis=x"
+
+[[checks]]
+name = "larghezza_targhetta"
+description = "ingombro della targhetta PLA Sparkle lungo Y"
+outcome = "superato"
+expected = 30.0
+tolerance = 0.3
+measured = 30.0
+query = "size body=Targhetta PLA Sparkle axis=y"
+
+[[checks]]
+name = "larghezza_targhetta"
+description = "ingombro della targhetta PLA Matte lungo Y"
+outcome = "superato"
+expected = 30.0
+tolerance = 0.3
+measured = 30.0
+query = "size body=Targhetta PLA Matte axis=y"
+
+[[checks]]
+name = "larghezza_targhetta"
+description = "ingombro della targhetta PETG HF lungo Y"
+outcome = "superato"
+expected = 30.0
+tolerance = 0.3
+measured = 30.0
+query = "size body=Targhetta PETG HF axis=y"
+
+[[checks]]
+name = "larghezza_targhetta"
+description = "ingombro della targhetta ABS lungo Y"
+outcome = "superato"
+expected = 30.0
+tolerance = 0.3
+measured = 30.0
+query = "size body=Targhetta ABS axis=y"
+
+[[checks]]
+name = "spessore_targhetta"
+description = "spessore della piastra della targhetta PLA Sparkle"
+outcome = "superato"
+expected = 3.0
+tolerance = 0.1
+measured = 3.0
+query = "distance body=Targhetta PLA Sparkle faces=['F38:-z', 'F38:+z#[F38:+x,F38:+y,F38:-x,F38:-y,F39:side,F57:side:l1,F57:side:l10,F57:side:l100,F57:side:l101,F57:side:l1011,F57:side:l1012,F57:side:l1013,F57:side:l1014,F57:side:l1015,F57:side:l1016,F57:side:l1017,F57:side:l1018,F57:side:l1019,F57:side:l102,F57:side:l1020,F57:side:l1021,F57:side:l1022,F57:side:l1023,F57:side:l1024,F57:side:l1025,F57:side:l1026,F57:side:l1027,F57:side:l1028,F57:side:l1029,F57:side:l103,F57:side:l1030,F57:side:l1031,F57:side:l1032,F57:side:l1033,F57:side:l1034,F57:side:l1035]']"
+
+[[checks]]
+name = "spessore_targhetta"
+description = "spessore della piastra della targhetta PLA Matte"
+outcome = "superato"
+expected = 3.0
+tolerance = 0.1
+measured = 3.0
+query = "distance body=Targhetta PLA Matte faces=['F42:-z', 'F42:+z#[F42:+x,F42:+y,F42:-x,F42:-y,F43:side,F59:side:l1,F59:side:l10,F59:side:l100,F59:side:l101,F59:side:l102,F59:side:l103,F59:side:l104,F59:side:l105,F59:side:l106,F59:side:l107,F59:side:l108,F59:side:l109,F59:side:l11,F59:side:l110,F59:side:l111,F59:side:l112,F59:side:l113,F59:side:l114,F59:side:l115,F59:side:l116,F59:side:l117,F59:side:l118,F59:side:l119,F59:side:l12,F59:side:l120,F59:side:l121,F59:side:l122,F59:side:l123,F59:side:l124,F59:side:l125,F59:side:l126,F59:side:l127,F59:side:l13]']"
+
+[[checks]]
+name = "spessore_targhetta"
+description = "spessore della piastra della targhetta PETG HF"
+outcome = "superato"
+expected = 3.0
+tolerance = 0.1
+measured = 3.0
+query = "distance body=Targhetta PETG HF faces=['F46:-z', 'F46:+z#[F46:+x,F46:+y,F46:-x,F46:-y,F47:side,F61:side:l1,F61:side:l10,F61:side:l100,F61:side:l101,F61:side:l102,F61:side:l103,F61:side:l104,F61:side:l105,F61:side:l106,F61:side:l107,F61:side:l108,F61:side:l109,F61:side:l11,F61:side:l110,F61:side:l111,F61:side:l112,F61:side:l113,F61:side:l114,F61:side:l115,F61:side:l116,F61:side:l117,F61:side:l118,F61:side:l119,F61:side:l12,F61:side:l120,F61:side:l121,F61:side:l122,F61:side:l123,F61:side:l124,F61:side:l125,F61:side:l126,F61:side:l127,F61:side:l13]']"
+
+[[checks]]
+name = "spessore_targhetta"
+description = "spessore della piastra della targhetta ABS"
+outcome = "superato"
+expected = 3.0
+tolerance = 0.1
+measured = 3.0
+query = "distance body=Targhetta ABS faces=['F52:-z', 'F52:+z#[F52:+x,F52:+y,F52:-x,F52:-y,F53:side,F65:side:l1,F65:side:l10,F65:side:l100,F65:side:l101,F65:side:l102,F65:side:l103,F65:side:l104,F65:side:l105,F65:side:l106,F65:side:l107,F65:side:l108,F65:side:l109,F65:side:l11,F65:side:l110,F65:side:l111,F65:side:l112,F65:side:l113,F65:side:l114,F65:side:l115,F65:side:l116,F65:side:l117,F65:side:l118,F65:side:l119,F65:side:l12,F65:side:l120,F65:side:l121,F65:side:l122,F65:side:l123,F65:side:l124,F65:side:l125,F65:side:l13,F65:side:l14,F65:side:l147]']"
+
+[[checks]]
+name = "rilievo_scritte"
+description = "rilievo della scritta sulla piastra della targhetta PLA Sparkle"
+outcome = "superato"
+expected = 3.0
+tolerance = 0.1
+measured = 3.0
+query = "distance body=Targhetta PLA Sparkle faces=['F38:+z#[F38:+x,F38:+y,F38:-x,F38:-y,F39:side,F57:side:l1,F57:side:l10,F57:side:l100,F57:side:l101,F57:side:l1011,F57:side:l1012,F57:side:l1013,F57:side:l1014,F57:side:l1015,F57:side:l1016,F57:side:l1017,F57:side:l1018,F57:side:l1019,F57:side:l102,F57:side:l1020,F57:side:l1021,F57:side:l1022,F57:side:l1023,F57:side:l1024,F57:side:l1025,F57:side:l1026,F57:side:l1027,F57:side:l1028,F57:side:l1029,F57:side:l103,F57:side:l1030,F57:side:l1031,F57:side:l1032,F57:side:l1033,F57:side:l1034,F57:side:l1035]', 'F57:top#[F57:side:l1156,F57:side:l1157,F57:side:l1158,F57:side:l1159,F57:side:l1160,F57:side:l1161,F57:side:l1162,F57:side:l1163,F57:side:l1164,F57:side:l1165,F57:side:l1166,F57:side:l1167,F57:side:l1168,F57:side:l1169,F57:side:l1170,F57:side:l1171,F57:side:l1172,F57:side:l1173,F57:side:l1174,F57:side:l1175,F57:side:l1176,F57:side:l1177,F57:side:l1178,F57:side:l1179,F57:side:l1180,F57:side:l1181,F57:side:l1182,F57:side:l1183,F57:side:l1184,F57:side:l1185,F57:side:l1186,F57:side:l1187,F57:side:l1188]']"
+
+[[checks]]
+name = "rilievo_scritte"
+description = "rilievo della scritta sulla piastra della targhetta PLA Matte"
+outcome = "superato"
+expected = 3.0
+tolerance = 0.1
+measured = 3.0
+query = "distance body=Targhetta PLA Matte faces=['F42:+z#[F42:+x,F42:+y,F42:-x,F42:-y,F43:side,F59:side:l1,F59:side:l10,F59:side:l100,F59:side:l101,F59:side:l102,F59:side:l103,F59:side:l104,F59:side:l105,F59:side:l106,F59:side:l107,F59:side:l108,F59:side:l109,F59:side:l11,F59:side:l110,F59:side:l111,F59:side:l112,F59:side:l113,F59:side:l114,F59:side:l115,F59:side:l116,F59:side:l117,F59:side:l118,F59:side:l119,F59:side:l12,F59:side:l120,F59:side:l121,F59:side:l122,F59:side:l123,F59:side:l124,F59:side:l125,F59:side:l126,F59:side:l127,F59:side:l13]', 'F59:top#[F59:side:l624,F59:side:l625,F59:side:l626,F59:side:l627,F59:side:l628,F59:side:l629,F59:side:l630,F59:side:l631,F59:side:l632,F59:side:l633,F59:side:l634,F59:side:l635,F59:side:l636,F59:side:l637,F59:side:l638,F59:side:l639,F59:side:l640,F59:side:l641,F59:side:l642,F59:side:l643,F59:side:l644,F59:side:l645,F59:side:l646,F59:side:l647,F59:side:l648,F59:side:l649,F59:side:l650,F59:side:l651,F59:side:l652,F59:side:l653,F59:side:l654,F59:side:l655,F59:side:l656,F59:side:l657,F59:side:l658]']"
+
+[[checks]]
+name = "rilievo_scritte"
+description = "rilievo della scritta HF sulla piastra della targhetta PETG HF"
+outcome = "superato"
+expected = 3.0
+tolerance = 0.1
+measured = 3.0
+query = "distance body=Targhetta PETG HF faces=['F46:+z#[F46:+x,F46:+y,F46:-x,F46:-y,F47:side,F61:side:l1,F61:side:l10,F61:side:l100,F61:side:l101,F61:side:l102,F61:side:l103,F61:side:l104,F61:side:l105,F61:side:l106,F61:side:l107,F61:side:l108,F61:side:l109,F61:side:l11,F61:side:l110,F61:side:l111,F61:side:l112,F61:side:l113,F61:side:l114,F61:side:l115,F61:side:l116,F61:side:l117,F61:side:l118,F61:side:l119,F61:side:l12,F61:side:l120,F61:side:l121,F61:side:l122,F61:side:l123,F61:side:l124,F61:side:l125,F61:side:l126,F61:side:l127,F61:side:l13]', 'F63:top#[F63:side:l1,F63:side:l10,F63:side:l100,F63:side:l101,F63:side:l102,F63:side:l103,F63:side:l104,F63:side:l105,F63:side:l106,F63:side:l107,F63:side:l108,F63:side:l109,F63:side:l11,F63:side:l110,F63:side:l111,F63:side:l112,F63:side:l113,F63:side:l114,F63:side:l115,F63:side:l116,F63:side:l117,F63:side:l118,F63:side:l119,F63:side:l12,F63:side:l120,F63:side:l121,F63:side:l122,F63:side:l123,F63:side:l124,F63:side:l125,F63:side:l126,F63:side:l127,F63:side:l128,F63:side:l129,F63:side:l13,F63:side:l130]']"
+
+[[checks]]
+name = "rilievo_scritte"
+description = "rilievo della scritta sulla piastra della targhetta ABS"
+outcome = "superato"
+expected = 3.0
+tolerance = 0.1
+measured = 3.0
+query = "distance body=Targhetta ABS faces=['F52:+z#[F52:+x,F52:+y,F52:-x,F52:-y,F53:side,F65:side:l1,F65:side:l10,F65:side:l100,F65:side:l101,F65:side:l102,F65:side:l103,F65:side:l104,F65:side:l105,F65:side:l106,F65:side:l107,F65:side:l108,F65:side:l109,F65:side:l11,F65:side:l110,F65:side:l111,F65:side:l112,F65:side:l113,F65:side:l114,F65:side:l115,F65:side:l116,F65:side:l117,F65:side:l118,F65:side:l119,F65:side:l12,F65:side:l120,F65:side:l121,F65:side:l122,F65:side:l123,F65:side:l124,F65:side:l125,F65:side:l13,F65:side:l14,F65:side:l147]', 'F65:top#[F65:side:l147,F65:side:l148,F65:side:l149,F65:side:l150,F65:side:l151,F65:side:l152,F65:side:l153,F65:side:l154,F65:side:l155,F65:side:l156,F65:side:l157,F65:side:l158,F65:side:l159,F65:side:l160,F65:side:l161,F65:side:l162,F65:side:l163,F65:side:l164,F65:side:l165,F65:side:l166,F65:side:l167,F65:side:l168,F65:side:l169,F65:side:l170,F65:side:l171,F65:side:l172,F65:side:l173,F65:side:l174,F65:side:l175,F65:side:l176,F65:side:l177,F65:side:l178,F65:side:l179,F65:side:l180,F65:side:l181]']"
+
+[[checks]]
+name = "rilievo_petg"
+description = "rilievo della scritta PETG sulla piastra della targhetta PETG HF"
+outcome = "superato"
+expected = 2.58
+tolerance = 0.1
+measured = 2.58
+query = "distance body=Targhetta PETG HF faces=['F46:+z#[F46:+x,F46:+y,F46:-x,F46:-y,F47:side,F61:side:l1,F61:side:l10,F61:side:l100,F61:side:l101,F61:side:l102,F61:side:l103,F61:side:l104,F61:side:l105,F61:side:l106,F61:side:l107,F61:side:l108,F61:side:l109,F61:side:l11,F61:side:l110,F61:side:l111,F61:side:l112,F61:side:l113,F61:side:l114,F61:side:l115,F61:side:l116,F61:side:l117,F61:side:l118,F61:side:l119,F61:side:l12,F61:side:l120,F61:side:l121,F61:side:l122,F61:side:l123,F61:side:l124,F61:side:l125,F61:side:l126,F61:side:l127,F61:side:l13]', 'F61:top#[F61:side:l1,F61:side:l10,F61:side:l100,F61:side:l101,F61:side:l102,F61:side:l103,F61:side:l104,F61:side:l105,F61:side:l106,F61:side:l107,F61:side:l108,F61:side:l109,F61:side:l11,F61:side:l110,F61:side:l111,F61:side:l112,F61:side:l113,F61:side:l114,F61:side:l115,F61:side:l116,F61:side:l117,F61:side:l118,F61:side:l119,F61:side:l12,F61:side:l120,F61:side:l121,F61:side:l122,F61:side:l123,F61:side:l124,F61:side:l125,F61:side:l126,F61:side:l127,F61:side:l128,F61:side:l129,F61:side:l13,F61:side:l130]']"
+
+[[checks]]
+name = "diametro_foro_targhetta"
+description = "diametro del foro della targhetta PLA Sparkle"
+outcome = "superato"
+expected = 6.0
+tolerance = 0.1
+measured = 6.0
+query = "diameter body=Targhetta PLA Sparkle faces=['F39:side']"
+
+[[checks]]
+name = "diametro_foro_targhetta"
+description = "diametro del foro della targhetta PLA Matte"
+outcome = "superato"
+expected = 6.0
+tolerance = 0.1
+measured = 6.0
+query = "diameter body=Targhetta PLA Matte faces=['F43:side']"
+
+[[checks]]
+name = "diametro_foro_targhetta"
+description = "diametro del foro della targhetta PETG HF"
+outcome = "superato"
+expected = 6.0
+tolerance = 0.1
+measured = 6.0
+query = "diameter body=Targhetta PETG HF faces=['F47:side']"
+
+[[checks]]
+name = "diametro_foro_targhetta"
+description = "diametro del foro della targhetta ABS"
+outcome = "superato"
+expected = 6.0
+tolerance = 0.1
+measured = 6.0
+query = "diameter body=Targhetta ABS faces=['F53:side']"
+
+[[checks]]
+name = "distanza_foro_lato"
+description = "distanza tra l'asse del foro e il lato destro della targhetta PLA Sparkle"
+outcome = "superato"
+expected = 4.95
+tolerance = 0.3
+measured = 4.95
+query = "distance body=Targhetta PLA Sparkle faces=['F39:side', 'F38:+x']"
+
+[[checks]]
+name = "distanza_foro_lato"
+description = "distanza tra l'asse del foro e il lato destro della targhetta PLA Matte"
+outcome = "superato"
+expected = 4.95
+tolerance = 0.3
+measured = 4.95
+query = "distance body=Targhetta PLA Matte faces=['F43:side', 'F42:+x']"
+
+[[checks]]
+name = "distanza_foro_lato"
+description = "distanza tra l'asse del foro e il lato destro della targhetta PETG HF"
+outcome = "superato"
+expected = 4.95
+tolerance = 0.3
+measured = 4.95
+query = "distance body=Targhetta PETG HF faces=['F47:side', 'F46:+x']"
+
+[[checks]]
+name = "distanza_foro_lato"
+description = "distanza tra l'asse del foro e il lato destro della targhetta ABS"
+outcome = "superato"
+expected = 4.95
+tolerance = 0.3
+measured = 4.95
+query = "distance body=Targhetta ABS faces=['F53:side', 'F52:+x']"
+
+[[checks]]
+name = "distanza_foro_alto"
+description = "distanza tra l'asse del foro e il lato superiore della targhetta PLA Sparkle"
+outcome = "superato"
+expected = 5.36
+tolerance = 0.3
+measured = 5.36
+query = "distance body=Targhetta PLA Sparkle faces=['F39:side', 'F38:+y']"
+
+[[checks]]
+name = "distanza_foro_alto"
+description = "distanza tra l'asse del foro e il lato superiore della targhetta PLA Matte"
+outcome = "superato"
+expected = 5.36
+tolerance = 0.3
+measured = 5.36
+query = "distance body=Targhetta PLA Matte faces=['F43:side', 'F42:+y']"
+
+[[checks]]
+name = "distanza_foro_alto"
+description = "distanza tra l'asse del foro e il lato superiore della targhetta PETG HF"
+outcome = "superato"
+expected = 5.36
+tolerance = 0.3
+measured = 5.36
+query = "distance body=Targhetta PETG HF faces=['F47:side', 'F46:+y']"
+
+[[checks]]
+name = "distanza_foro_alto"
+description = "distanza tra l'asse del foro e il lato superiore della targhetta ABS"
+outcome = "superato"
+expected = 5.36
+tolerance = 0.3
+measured = 5.36
+query = "distance body=Targhetta ABS faces=['F53:side', 'F52:+y']"
+
+[[checks]]
+name = "render"
+description = "il pezzo nei render è quello descritto nelle specifiche"
+outcome = "superato"
+reason = "Supporto con cornice di base aperta, due binari interni, due telai triangolari con spigoli arrotondati, schienale con finestra ad arco e tre ganci sul retro; quattro targhette separate con foro e scritte PLA SPARKLE, PLA MATTE, PETG HF e ABS leggibili. Nessuna parte mancante o staccata."
