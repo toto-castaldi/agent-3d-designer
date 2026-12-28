@@ -12,7 +12,7 @@ Per ogni progetto il sito mostra nome, descrizione e sempre tutte e tre queste s
 
 Una sezione con più elementi ne mostra uno alla volta e ha al suo interno le frecce sinistra e destra per scorrerli; con un solo elemento le frecce non compaiono. Le frecce non cambiano mai sezione.
 
-La pagina mostra un solo progetto alla volta e un selettore per passare agli altri. All'arrivo ne mostra uno casuale; un indirizzo che indica un progetto apre quello.
+All'arrivo il sito mostra il catalogo: una griglia con miniatura e titolo di tutti i progetti, in ordine alfabetico, leggibile da telefono e da computer anche con decine di progetti e senza scorrimento orizzontale. Scegliendo un progetto si apre la sua scheda, l'unica visibile, da cui si torna al catalogo o si passa al progetto precedente o successivo. Un indirizzo che indica un progetto apre direttamente la sua scheda. Con un solo progetto si vede subito la scheda, senza catalogo.
 
 Una voce a cui manca una delle tre sezioni, o il modello o il render di un corpo, non si pubblica. Render e modelli 3D sono ricavati dal sorgente verificato, mai preparati a mano, e si rigenerano a ogni aggiornamento della voce. I modelli 3D del sito servono solo a guardare il pezzo: non sono un export per la stampa.
 

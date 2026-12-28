@@ -1,0 +1,33 @@
+{
+  "id": "US-013",
+  "title": "Catalogo a griglia dei pezzi in vetrina",
+  "version": "v0.2.0",
+  "epic": "EPIC-003",
+  "type": "User Story",
+  "priority": "P1",
+  "status": "Todo",
+  "dependencies": [
+    "US-012"
+  ],
+  "requirements": [
+    "REQ-PRJ-004"
+  ],
+  "design_references": [
+    "design/showcase"
+  ],
+  "description": "Come visitatore della vetrina voglio scegliere il pezzo da un catalogo a griglia, per trovarlo facilmente anche da telefono e quando i pezzi saranno decine. Oggi il selettore è una fila orizzontale che su telefono scorre di lato e mostra una scrollbar.",
+  "acceptance_criteria": [
+    "All'arrivo, senza un progetto nell'indirizzo, la pagina mostra il catalogo: una griglia con miniatura e titolo di tutti i pezzi, in ordine alfabetico; la fila di pezzi in alto e il pezzo casuale non ci sono più.",
+    "Con una prova di almeno 30 pezzi, anche con titoli lunghi, a 360 px di larghezza la griglia ha due colonne e a 1280 px ne ha di più; in entrambi i casi né la pagina né il catalogo scorrono in orizzontale.",
+    "Scegliendo un pezzo si vede solo la sua scheda, dall'inizio, con i comandi per tornare a tutti i pezzi e per passare al precedente e al successivo nell'ordine del catalogo; dopo l'ultimo si torna al primo.",
+    "Tornando al catalogo, con il comando della scheda o con il tasto indietro del browser, si ritrova la posizione di scorrimento da cui si era partiti.",
+    "Un indirizzo con #<progetto> apre direttamente la scheda di quel pezzo; se il progetto non esiste si vede il catalogo.",
+    "Con un solo pezzo si vede subito la sua scheda, senza catalogo né comandi per cambiare pezzo.",
+    "Catalogo e comandi della scheda si usano con dita, mouse e tastiera, con il focus visibile.",
+    "Aprendo il catalogo si scaricano solo le miniature, non foto, render e modelli 3D dei pezzi.",
+    "Senza JavaScript il catalogo resta visibile e i suoi collegamenti portano alle schede, elencate sotto."
+  ],
+  "remarks": [
+    "Il maker ha scelto il catalogo a griglia come pagina iniziale, rinunciando al pezzo casuale all'arrivo; scartati il pulsante con pannello a tutto schermo e la griglia sotto il pezzo. La ricerca per testo è rimandata."
+  ]
+}
