@@ -35,6 +35,7 @@
   "manual_checks": [
     "Aprire l'anteprima locale da un telefono vero: il catalogo ha due colonne e nessuna scrollbar orizzontale; i pezzi si aprono al tocco e si passa al precedente e al successivo; «Tutti i pezzi» e il tasto indietro riportano al catalogo nella posizione di prima"
   ],
+  "manual_check_result": "Il maker ha provato l'anteprima locale e ha confermato che è tutto a posto",
   "changelog": "Changed: la vetrina si apre su un catalogo a griglia di tutti i pezzi, comodo anche da telefono",
   "closed_at": "2026-12-28"
 }
