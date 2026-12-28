@@ -1,0 +1,4 @@
+title = "Giunto per lampada IKEA"
+description = "Una lampada da terra IKEA con lo stelo spezzato, tornata in piedi con tre pezzi stampati. L'anima a costole entra nei due tubi e li tiene in asse; due gusci si chiudono attorno con otto viti e dadi. Un'asola nel guscio davanti lascia passare il tubicino curvo."
+photos = 3
+bodies = ["Guscio davanti", "Guscio dietro", "Anima"]

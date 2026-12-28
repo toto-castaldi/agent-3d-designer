@@ -1,0 +1,1207 @@
+# Scritto da agent-3d verify e review-renders: non modificarlo a mano.
+# Misure in mm; angoli, con unit = "deg", in gradi.
+passed = true
+
+[fingerprints]
+specs = "sha256:680a68ade2c56eef93814a5122bab1fada652ae7c8ae414c410b1173a39b89b5"
+source = "sha256:bb5f4cbfcf770438ab8d9b7943e1d25d791ce7a36936613963d2aa69365d7878"
+
+[[checks]]
+name = "solido"
+description = "tutti i corpi sono solidi chiusi"
+outcome = "superato"
+reason = "corpi: 3"
+
+[[checks]]
+name = "lunghezza_gusci"
+description = "ingombro del guscio davanti lungo X"
+outcome = "superato"
+expected = 113.45
+tolerance = 0.1
+measured = 113.45
+query = "size body=Guscio davanti axis=x"
+
+[[checks]]
+name = "lunghezza_gusci"
+description = "ingombro del guscio dietro lungo X"
+outcome = "superato"
+expected = 113.45
+tolerance = 0.1
+measured = 113.45
+query = "size body=Guscio dietro axis=x"
+
+[[checks]]
+name = "larghezza_gusci"
+description = "ingombro del guscio davanti lungo Y"
+outcome = "superato"
+expected = 48.0
+tolerance = 0.1
+measured = 48.0
+query = "size body=Guscio davanti axis=y"
+
+[[checks]]
+name = "larghezza_gusci"
+description = "ingombro del guscio dietro lungo Y"
+outcome = "superato"
+expected = 48.0
+tolerance = 0.1
+measured = 48.0
+query = "size body=Guscio dietro axis=y"
+
+[[checks]]
+name = "altezza_gusci"
+description = "ingombro del guscio davanti lungo Z, dorso curvo compreso"
+outcome = "superato"
+expected = 19.0
+tolerance = 0.1
+measured = 19.0
+query = "size body=Guscio davanti axis=z"
+
+[[checks]]
+name = "altezza_gusci"
+description = "ingombro del guscio dietro lungo Z, dorso curvo compreso"
+outcome = "superato"
+expected = 19.0
+tolerance = 0.1
+measured = 19.0
+query = "size body=Guscio dietro axis=z"
+
+[[checks]]
+name = "altezza_fianchi_davanti"
+description = "distanza tra la faccia di giunzione e la parte piana del dorso del guscio davanti"
+outcome = "superato"
+expected = 17.5
+tolerance = 0.1
+measured = 17.5
+query = "distance body=Guscio davanti faces=['F1:-z#[F1:-y]', 'F1:+z#[F2:blend(F1:+y|F1:+z)]']"
+
+[[checks]]
+name = "altezza_fianchi_dietro"
+description = "distanza tra la faccia di giunzione e la parte piana del dorso del guscio dietro"
+outcome = "superato"
+expected = 15.5
+tolerance = 0.1
+measured = 15.5
+query = "distance body=Guscio dietro faces=['F6:-z#[F6:-y]', 'F6:+z#[F15:blend(F6:+z#[F7:blend(F6:+y|F6:+z)]|F6:-x),F7:blend(F6:+y|F6:+z)]']"
+
+[[checks]]
+name = "raggio_bordi"
+description = "raggio dei due bordi lunghi del dorso del guscio davanti"
+outcome = "superato"
+expected = 4.0
+tolerance = 0.1
+measured = 4.0
+query = "radius body=Guscio davanti faces=['F2:blend(F1:+y|F1:+z)', 'F2:blend(F1:+z|F1:-y)']"
+
+[[checks]]
+name = "raggio_bordi"
+description = "raggio dei due bordi lunghi del dorso del guscio dietro"
+outcome = "superato"
+expected = 4.0
+tolerance = 0.1
+measured = 4.0
+query = "radius body=Guscio dietro faces=['F7:blend(F6:+z|F6:-y)', 'F7:blend(F6:+y|F6:+z)']"
+
+[[checks]]
+name = "scostamento_asse"
+description = "distanza tra l'asse della sede dei tubi e la faccia di giunzione del guscio davanti"
+outcome = "superato"
+expected = 0.5
+tolerance = 0.1
+measured = 0.5
+query = "distance body=Guscio davanti faces=['F21:side#[F20:side,F22:bottom]#2', 'F1:-z#[F1:-y]']"
+
+[[checks]]
+name = "scostamento_asse"
+description = "distanza tra l'asse della sede dei tubi e la faccia di giunzione del guscio dietro"
+outcome = "superato"
+expected = 0.5
+tolerance = 0.1
+measured = 0.5
+query = "distance body=Guscio dietro faces=['F27:side#[F15:blend(F6:-x|F6:-z#[F6:-y]),F28:top,F6:-x]#2', 'F6:-z#[F6:-y]']"
+
+[[checks]]
+name = "raggio_sede_stretta_davanti"
+description = "raggio della sede stretta del guscio davanti"
+outcome = "superato"
+expected = 8.15
+tolerance = 0.1
+measured = 8.15
+query = "radius body=Guscio davanti faces=['F19:side#[F14:blend(F1:-x|F1:-z#[F1:-y]),F16:+y,F17:blend(F16:+x|F16:+y),F1:-x,F20:side]', 'F19:side#[F14:blend(F1:-x|F1:-z#[F1:-y]),F16:+x,F16:-y,F17:blend(F16:+x|F16:+y),F17:blend(F16:+x|F16:-y),F1:-x,F20:side]']"
+
+[[checks]]
+name = "raggio_sede_larga_davanti"
+description = "raggio della sede larga del guscio davanti"
+outcome = "superato"
+expected = 9.64
+tolerance = 0.1
+measured = 9.64
+query = "radius body=Guscio davanti faces=['F21:side#[F20:side,F22:bottom]#2', 'F21:side#[F20:side,F22:bottom]#1', 'F21:side#[F14:blend(F1:+x|F1:-z#[F1:-y]),F1:+x,F22:top]#1', 'F21:side#[F14:blend(F1:+x|F1:-z#[F1:-y]),F1:+x,F22:top]#2']"
+
+[[checks]]
+name = "raggio_sede_stretta_dietro"
+description = "raggio della sede stretta del guscio dietro"
+outcome = "superato"
+expected = 8.05
+tolerance = 0.1
+measured = 8.05
+query = "radius body=Guscio dietro faces=['F25:side#[F15:blend(F6:+x|F6:-z#[F6:-y]),F26:side,F6:+x]#1', 'F25:side#[F15:blend(F6:+x|F6:-z#[F6:-y]),F26:side,F6:+x]#2']"
+
+[[checks]]
+name = "raggio_sede_larga_dietro"
+description = "raggio della sede larga del guscio dietro"
+outcome = "superato"
+expected = 9.55
+tolerance = 0.1
+measured = 9.55
+query = "radius body=Guscio dietro faces=['F27:side#[F15:blend(F6:-x|F6:-z#[F6:-y]),F28:top,F6:-x]#2', 'F27:side#[F15:blend(F6:-x|F6:-z#[F6:-y]),F28:top,F6:-x]#1', 'F27:side#[F26:side,F28:bottom]#2', 'F27:side#[F26:side,F28:bottom]#1']"
+
+[[checks]]
+name = "lunghezza_sede_larga"
+description = "distanza tra l'estremità dal lato largo e l'inizio dello scarico largo del guscio davanti"
+outcome = "superato"
+expected = 48.05
+tolerance = 0.1
+measured = 48.05
+query = "distance body=Guscio davanti faces=['F1:+x', 'F32:-x#[F32:-y]']"
+
+[[checks]]
+name = "raggio_gola"
+description = "raggio della gola nella sede larga del guscio davanti"
+outcome = "superato"
+expected = 10.7
+tolerance = 0.1
+measured = 10.7
+query = "radius body=Guscio davanti faces=['F22:side#2', 'F22:side#1']"
+
+[[checks]]
+name = "raggio_gola"
+description = "raggio della gola nella sede larga del guscio dietro"
+outcome = "superato"
+expected = 10.7
+tolerance = 0.1
+measured = 10.7
+query = "radius body=Guscio dietro faces=['F28:side#2', 'F28:side#1']"
+
+[[checks]]
+name = "distanza_gola"
+description = "distanza tra l'estremità dal lato largo e la gola del guscio davanti"
+outcome = "superato"
+expected = 5.95
+tolerance = 0.1
+measured = 5.95
+query = "distance body=Guscio davanti faces=['F1:+x', 'F24:top']"
+
+[[checks]]
+name = "distanza_gola"
+description = "distanza tra l'estremità dal lato largo e la gola del guscio dietro"
+outcome = "superato"
+expected = 5.95
+tolerance = 0.1
+measured = 5.95
+query = "distance body=Guscio dietro faces=['F6:-x', 'F30:top']"
+
+[[checks]]
+name = "lunghezza_gola"
+description = "lunghezza della gola del guscio davanti, smussi compresi"
+outcome = "superato"
+expected = 8.4
+tolerance = 0.1
+measured = 8.4
+query = "distance body=Guscio davanti faces=['F23:bottom', 'F24:top']"
+
+[[checks]]
+name = "lunghezza_gola"
+description = "lunghezza della gola del guscio dietro, smussi compresi"
+outcome = "superato"
+expected = 8.4
+tolerance = 0.1
+measured = 8.4
+query = "distance body=Guscio dietro faces=['F29:bottom', 'F30:top']"
+
+[[checks]]
+name = "larghezza_scarico_stretto"
+description = "larghezza dello scarico lungo la sede stretta del guscio davanti"
+outcome = "superato"
+expected = 16.8
+tolerance = 0.1
+measured = 16.8
+query = "distance body=Guscio davanti faces=['F31:-y', 'F31:+y']"
+
+[[checks]]
+name = "profondita_scarico_stretto"
+description = "profondità dello scarico lungo la sede stretta del guscio davanti"
+outcome = "superato"
+expected = 0.4
+tolerance = 0.1
+measured = 0.4
+query = "distance body=Guscio davanti faces=['F1:-z#[F1:-y]', 'F31:+z#[F31:-y]']"
+
+[[checks]]
+name = "larghezza_scarico_largo"
+description = "larghezza dello scarico lungo la sede larga del guscio davanti"
+outcome = "superato"
+expected = 20.6
+tolerance = 0.1
+measured = 20.6
+query = "distance body=Guscio davanti faces=['F32:-y#[F23:side,F32:-x]', 'F32:+y#[F23:side,F32:-x]']"
+
+[[checks]]
+name = "profondita_scarico_largo"
+description = "profondità dello scarico lungo la sede larga del guscio davanti"
+outcome = "superato"
+expected = 0.8
+tolerance = 0.1
+measured = 0.8
+query = "distance body=Guscio davanti faces=['F1:-z#[F1:-y]', 'F32:+z#[F23:bottom,F23:side,F32:-x,F32:-y]']"
+
+[[checks]]
+name = "larghezza_asola"
+description = "larghezza dell'asola aperta del guscio davanti"
+outcome = "superato"
+expected = 15.7
+tolerance = 0.1
+measured = 15.7
+query = "distance body=Guscio davanti faces=['F16:-y', 'F16:+y']"
+
+[[checks]]
+name = "lunghezza_asola"
+description = "distanza tra l'estremità dal lato stretto e il fondo dell'asola del guscio davanti"
+outcome = "superato"
+expected = 40.85
+tolerance = 0.1
+measured = 40.85
+query = "distance body=Guscio davanti faces=['F1:-x#[F14:blend(F1:+y|F1:-x),F14:blend(F1:+z#[F2:blend(F1:+y|F1:+z)]|F1:-x),F14:blend(F1:-x|F2:blend(F1:+y|F1:+z)),F16:+y]', 'F16:+x']"
+
+[[checks]]
+name = "raggio_asola"
+description = "raggio dei due angoli sul fondo dell'asola"
+outcome = "superato"
+expected = 5.0
+tolerance = 0.1
+measured = 5.0
+query = "radius body=Guscio davanti faces=['F17:blend(F16:+x|F16:+y)', 'F17:blend(F16:+x|F16:-y)']"
+
+[[checks]]
+name = "raggio_spigolo_asola"
+description = "raggio dei due spigoli superiori lunghi dell'asola"
+outcome = "superato"
+expected = 0.8
+tolerance = 0.1
+measured = 0.8
+query = "radius body=Guscio davanti faces=['F18:blend(F16:+y|F1:+z#[F2:blend(F1:+y|F1:+z)])', 'F18:blend(F16:-y|F1:+z#[F2:blend(F1:+z|F1:-y)])']"
+
+[[checks]]
+name = "diametro_fori_viti"
+description = "diametro degli otto fori per le viti del guscio davanti"
+outcome = "superato"
+expected = 4.4
+tolerance = 0.1
+measured = 4.4
+query = "diameter body=Guscio davanti faces=['F61:side#[F1:-z,F62:-z]', 'F53:side#[F1:-z,F54:-z]', 'F53:side#[F53:top,F54:+z]', 'F61:side#[F61:top,F62:+z]', 'F45:side#[F45:top,F46:+z]', 'F45:side#[F1:-z,F46:-z]', 'F37:side#[F37:top,F38:+z]', 'F37:side#[F1:-z,F38:-z]', 'F57:side#[F1:-z,F58:-z]', 'F57:side#[F57:top,F58:+z]', 'F49:side#[F49:top,F50:+z]', 'F49:side#[F1:-z,F50:-z]', 'F41:side#[F41:top,F42:+z]', 'F41:side#[F1:-z,F42:-z]', 'F33:side#[F33:top,F34:+z]', 'F33:side#[F1:-z,F34:-z]']"
+
+[[checks]]
+name = "diametro_fori_viti"
+description = "diametro degli otto fori per le viti del guscio dietro"
+outcome = "superato"
+expected = 4.4
+tolerance = 0.1
+measured = 4.4
+query = "diameter body=Guscio dietro faces=['F35:side', 'F39:side', 'F43:side', 'F47:side', 'F51:side', 'F55:side', 'F59:side', 'F63:side']"
+
+[[checks]]
+name = "interasse_file_viti"
+description = "interasse della prima coppia di fori del guscio davanti"
+outcome = "superato"
+expected = 34.0
+tolerance = 0.1
+measured = 34.0
+query = "distance body=Guscio davanti faces=['F33:side#[F33:top,F34:+z]', 'F37:side#[F37:top,F38:+z]']"
+
+[[checks]]
+name = "interasse_file_viti"
+description = "interasse della prima coppia di fori del guscio dietro"
+outcome = "superato"
+expected = 34.0
+tolerance = 0.1
+measured = 34.0
+query = "distance body=Guscio dietro faces=['F35:side', 'F39:side']"
+
+[[checks]]
+name = "interasse_file_viti"
+description = "interasse della seconda coppia di fori del guscio davanti"
+outcome = "superato"
+expected = 34.0
+tolerance = 0.1
+measured = 34.0
+query = "distance body=Guscio davanti faces=['F41:side#[F41:top,F42:+z]', 'F45:side#[F45:top,F46:+z]']"
+
+[[checks]]
+name = "interasse_file_viti"
+description = "interasse della seconda coppia di fori del guscio dietro"
+outcome = "superato"
+expected = 34.0
+tolerance = 0.1
+measured = 34.0
+query = "distance body=Guscio dietro faces=['F43:side', 'F47:side']"
+
+[[checks]]
+name = "interasse_file_viti"
+description = "interasse della terza coppia di fori del guscio davanti"
+outcome = "superato"
+expected = 34.0
+tolerance = 0.1
+measured = 34.0
+query = "distance body=Guscio davanti faces=['F49:side#[F49:top,F50:+z]', 'F53:side#[F1:-z,F54:-z]']"
+
+[[checks]]
+name = "interasse_file_viti"
+description = "interasse della terza coppia di fori del guscio dietro"
+outcome = "superato"
+expected = 34.0
+tolerance = 0.1
+measured = 34.0
+query = "distance body=Guscio dietro faces=['F51:side', 'F55:side']"
+
+[[checks]]
+name = "interasse_file_viti"
+description = "interasse della quarta coppia di fori del guscio davanti"
+outcome = "superato"
+expected = 34.0
+tolerance = 0.1
+measured = 34.0
+query = "distance body=Guscio davanti faces=['F57:side#[F1:-z,F58:-z]', 'F61:side#[F1:-z,F62:-z]']"
+
+[[checks]]
+name = "interasse_file_viti"
+description = "interasse della quarta coppia di fori del guscio dietro"
+outcome = "superato"
+expected = 34.0
+tolerance = 0.1
+measured = 34.0
+query = "distance body=Guscio dietro faces=['F59:side', 'F63:side']"
+
+[[checks]]
+name = "distanza_vite_prima"
+description = "distanza tra l'estremità dal lato largo e il foro del guscio davanti, prima vite sinistra"
+outcome = "superato"
+expected = 7.05
+tolerance = 0.1
+measured = 7.05
+query = "distance body=Guscio davanti faces=['F1:+x', 'F33:side#[F33:top,F34:+z]']"
+
+[[checks]]
+name = "distanza_vite_prima"
+description = "distanza tra l'estremità dal lato largo e il foro del guscio dietro, prima vite sinistra"
+outcome = "superato"
+expected = 7.05
+tolerance = 0.1
+measured = 7.05
+query = "distance body=Guscio dietro faces=['F6:-x', 'F35:side']"
+
+[[checks]]
+name = "distanza_vite_prima"
+description = "distanza tra l'estremità dal lato largo e il foro del guscio davanti, prima vite destra"
+outcome = "superato"
+expected = 7.05
+tolerance = 0.1
+measured = 7.05
+query = "distance body=Guscio davanti faces=['F1:+x', 'F37:side#[F37:top,F38:+z]']"
+
+[[checks]]
+name = "distanza_vite_prima"
+description = "distanza tra l'estremità dal lato largo e il foro del guscio dietro, prima vite destra"
+outcome = "superato"
+expected = 7.05
+tolerance = 0.1
+measured = 7.05
+query = "distance body=Guscio dietro faces=['F6:-x', 'F39:side']"
+
+[[checks]]
+name = "distanza_vite_seconda"
+description = "distanza tra l'estremità dal lato largo e il foro del guscio davanti, seconda vite sinistra"
+outcome = "superato"
+expected = 24.55
+tolerance = 0.1
+measured = 24.55
+query = "distance body=Guscio davanti faces=['F1:+x', 'F41:side#[F41:top,F42:+z]']"
+
+[[checks]]
+name = "distanza_vite_seconda"
+description = "distanza tra l'estremità dal lato largo e il foro del guscio dietro, seconda vite sinistra"
+outcome = "superato"
+expected = 24.55
+tolerance = 0.1
+measured = 24.55
+query = "distance body=Guscio dietro faces=['F6:-x', 'F43:side']"
+
+[[checks]]
+name = "distanza_vite_seconda"
+description = "distanza tra l'estremità dal lato largo e il foro del guscio davanti, seconda vite destra"
+outcome = "superato"
+expected = 24.55
+tolerance = 0.1
+measured = 24.55
+query = "distance body=Guscio davanti faces=['F1:+x', 'F45:side#[F45:top,F46:+z]']"
+
+[[checks]]
+name = "distanza_vite_seconda"
+description = "distanza tra l'estremità dal lato largo e il foro del guscio dietro, seconda vite destra"
+outcome = "superato"
+expected = 24.55
+tolerance = 0.1
+measured = 24.55
+query = "distance body=Guscio dietro faces=['F6:-x', 'F47:side']"
+
+[[checks]]
+name = "distanza_vite_terza"
+description = "distanza tra l'estremità dal lato largo e il foro del guscio davanti, terza vite sinistra"
+outcome = "superato"
+expected = 61.55
+tolerance = 0.1
+measured = 61.55
+query = "distance body=Guscio davanti faces=['F1:+x', 'F49:side#[F49:top,F50:+z]']"
+
+[[checks]]
+name = "distanza_vite_terza"
+description = "distanza tra l'estremità dal lato largo e il foro del guscio dietro, terza vite sinistra"
+outcome = "superato"
+expected = 61.55
+tolerance = 0.1
+measured = 61.55
+query = "distance body=Guscio dietro faces=['F6:-x', 'F51:side']"
+
+[[checks]]
+name = "distanza_vite_terza"
+description = "distanza tra l'estremità dal lato largo e il foro del guscio davanti, terza vite destra"
+outcome = "superato"
+expected = 61.55
+tolerance = 0.1
+measured = 61.55
+query = "distance body=Guscio davanti faces=['F1:+x', 'F53:side#[F1:-z,F54:-z]']"
+
+[[checks]]
+name = "distanza_vite_terza"
+description = "distanza tra l'estremità dal lato largo e il foro del guscio dietro, terza vite destra"
+outcome = "superato"
+expected = 61.55
+tolerance = 0.1
+measured = 61.55
+query = "distance body=Guscio dietro faces=['F6:-x', 'F55:side']"
+
+[[checks]]
+name = "distanza_vite_quarta"
+description = "distanza tra l'estremità dal lato largo e il foro del guscio davanti, quarta vite sinistra"
+outcome = "superato"
+expected = 103.45
+tolerance = 0.1
+measured = 103.45
+query = "distance body=Guscio davanti faces=['F1:+x', 'F57:side#[F1:-z,F58:-z]']"
+
+[[checks]]
+name = "distanza_vite_quarta"
+description = "distanza tra l'estremità dal lato largo e il foro del guscio dietro, quarta vite sinistra"
+outcome = "superato"
+expected = 103.45
+tolerance = 0.1
+measured = 103.45
+query = "distance body=Guscio dietro faces=['F6:-x', 'F59:side']"
+
+[[checks]]
+name = "distanza_vite_quarta"
+description = "distanza tra l'estremità dal lato largo e il foro del guscio davanti, quarta vite destra"
+outcome = "superato"
+expected = 103.45
+tolerance = 0.1
+measured = 103.45
+query = "distance body=Guscio davanti faces=['F1:+x', 'F61:side#[F1:-z,F62:-z]']"
+
+[[checks]]
+name = "distanza_vite_quarta"
+description = "distanza tra l'estremità dal lato largo e il foro del guscio dietro, quarta vite destra"
+outcome = "superato"
+expected = 103.45
+tolerance = 0.1
+measured = 103.45
+query = "distance body=Guscio dietro faces=['F6:-x', 'F63:side']"
+
+[[checks]]
+name = "profondita_fori_viti"
+description = "profondità del foro del guscio davanti dalla faccia di giunzione, prima vite sinistra"
+outcome = "superato"
+expected = 8.9
+tolerance = 0.1
+measured = 8.9
+query = "distance body=Guscio davanti faces=['F1:-z#[F1:-y]', 'F33:top']"
+
+[[checks]]
+name = "profondita_fori_viti"
+description = "profondità del foro del guscio davanti dalla faccia di giunzione, prima vite destra"
+outcome = "superato"
+expected = 8.9
+tolerance = 0.1
+measured = 8.9
+query = "distance body=Guscio davanti faces=['F1:-z#[F1:-y]', 'F37:top']"
+
+[[checks]]
+name = "profondita_fori_viti"
+description = "profondità del foro del guscio davanti dalla faccia di giunzione, seconda vite sinistra"
+outcome = "superato"
+expected = 8.9
+tolerance = 0.1
+measured = 8.9
+query = "distance body=Guscio davanti faces=['F1:-z#[F1:-y]', 'F41:top']"
+
+[[checks]]
+name = "profondita_fori_viti"
+description = "profondità del foro del guscio davanti dalla faccia di giunzione, seconda vite destra"
+outcome = "superato"
+expected = 8.9
+tolerance = 0.1
+measured = 8.9
+query = "distance body=Guscio davanti faces=['F1:-z#[F1:-y]', 'F45:top']"
+
+[[checks]]
+name = "profondita_fori_viti"
+description = "profondità del foro del guscio davanti dalla faccia di giunzione, terza vite sinistra"
+outcome = "superato"
+expected = 8.9
+tolerance = 0.1
+measured = 8.9
+query = "distance body=Guscio davanti faces=['F1:-z#[F1:-y]', 'F49:top']"
+
+[[checks]]
+name = "profondita_fori_viti"
+description = "profondità del foro del guscio davanti dalla faccia di giunzione, terza vite destra"
+outcome = "superato"
+expected = 8.9
+tolerance = 0.1
+measured = 8.9
+query = "distance body=Guscio davanti faces=['F1:-z#[F1:-y]', 'F53:top']"
+
+[[checks]]
+name = "profondita_fori_viti"
+description = "profondità del foro del guscio davanti dalla faccia di giunzione, quarta vite sinistra"
+outcome = "superato"
+expected = 8.9
+tolerance = 0.1
+measured = 8.9
+query = "distance body=Guscio davanti faces=['F1:-z#[F1:-y]', 'F57:top']"
+
+[[checks]]
+name = "profondita_fori_viti"
+description = "profondità del foro del guscio davanti dalla faccia di giunzione, quarta vite destra"
+outcome = "superato"
+expected = 8.9
+tolerance = 0.1
+measured = 8.9
+query = "distance body=Guscio davanti faces=['F1:-z#[F1:-y]', 'F61:top']"
+
+[[checks]]
+name = "larghezza_tasca_dado"
+description = "larghezza lungo X della tasca per il dado, prima vite sinistra"
+outcome = "superato"
+expected = 7.2
+tolerance = 0.1
+measured = 7.2
+query = "distance body=Guscio davanti faces=['F34:-x', 'F34:+x']"
+
+[[checks]]
+name = "larghezza_tasca_dado"
+description = "larghezza lungo X della tasca per il dado, prima vite destra"
+outcome = "superato"
+expected = 7.2
+tolerance = 0.1
+measured = 7.2
+query = "distance body=Guscio davanti faces=['F38:-x', 'F38:+x']"
+
+[[checks]]
+name = "larghezza_tasca_dado"
+description = "larghezza lungo X della tasca per il dado, seconda vite sinistra"
+outcome = "superato"
+expected = 7.2
+tolerance = 0.1
+measured = 7.2
+query = "distance body=Guscio davanti faces=['F42:-x', 'F42:+x']"
+
+[[checks]]
+name = "larghezza_tasca_dado"
+description = "larghezza lungo X della tasca per il dado, seconda vite destra"
+outcome = "superato"
+expected = 7.2
+tolerance = 0.1
+measured = 7.2
+query = "distance body=Guscio davanti faces=['F46:-x', 'F46:+x']"
+
+[[checks]]
+name = "larghezza_tasca_dado"
+description = "larghezza lungo X della tasca per il dado, terza vite sinistra"
+outcome = "superato"
+expected = 7.2
+tolerance = 0.1
+measured = 7.2
+query = "distance body=Guscio davanti faces=['F50:-x', 'F50:+x']"
+
+[[checks]]
+name = "larghezza_tasca_dado"
+description = "larghezza lungo X della tasca per il dado, terza vite destra"
+outcome = "superato"
+expected = 7.2
+tolerance = 0.1
+measured = 7.2
+query = "distance body=Guscio davanti faces=['F54:-x', 'F54:+x']"
+
+[[checks]]
+name = "larghezza_tasca_dado"
+description = "larghezza lungo X della tasca per il dado, quarta vite sinistra"
+outcome = "superato"
+expected = 7.2
+tolerance = 0.1
+measured = 7.2
+query = "distance body=Guscio davanti faces=['F58:-x', 'F58:+x']"
+
+[[checks]]
+name = "larghezza_tasca_dado"
+description = "larghezza lungo X della tasca per il dado, quarta vite destra"
+outcome = "superato"
+expected = 7.2
+tolerance = 0.1
+measured = 7.2
+query = "distance body=Guscio davanti faces=['F62:-x', 'F62:+x']"
+
+[[checks]]
+name = "altezza_tasca_dado"
+description = "altezza lungo Z della tasca per il dado, prima vite sinistra"
+outcome = "superato"
+expected = 3.4
+tolerance = 0.1
+measured = 3.4
+query = "distance body=Guscio davanti faces=['F34:-z', 'F34:+z']"
+
+[[checks]]
+name = "altezza_tasca_dado"
+description = "altezza lungo Z della tasca per il dado, prima vite destra"
+outcome = "superato"
+expected = 3.4
+tolerance = 0.1
+measured = 3.4
+query = "distance body=Guscio davanti faces=['F38:-z', 'F38:+z']"
+
+[[checks]]
+name = "altezza_tasca_dado"
+description = "altezza lungo Z della tasca per il dado, seconda vite sinistra"
+outcome = "superato"
+expected = 3.4
+tolerance = 0.1
+measured = 3.4
+query = "distance body=Guscio davanti faces=['F42:-z', 'F42:+z']"
+
+[[checks]]
+name = "altezza_tasca_dado"
+description = "altezza lungo Z della tasca per il dado, seconda vite destra"
+outcome = "superato"
+expected = 3.4
+tolerance = 0.1
+measured = 3.4
+query = "distance body=Guscio davanti faces=['F46:-z', 'F46:+z']"
+
+[[checks]]
+name = "altezza_tasca_dado"
+description = "altezza lungo Z della tasca per il dado, terza vite sinistra"
+outcome = "superato"
+expected = 3.4
+tolerance = 0.1
+measured = 3.4
+query = "distance body=Guscio davanti faces=['F50:-z', 'F50:+z']"
+
+[[checks]]
+name = "altezza_tasca_dado"
+description = "altezza lungo Z della tasca per il dado, terza vite destra"
+outcome = "superato"
+expected = 3.4
+tolerance = 0.1
+measured = 3.4
+query = "distance body=Guscio davanti faces=['F54:-z', 'F54:+z']"
+
+[[checks]]
+name = "altezza_tasca_dado"
+description = "altezza lungo Z della tasca per il dado, quarta vite sinistra"
+outcome = "superato"
+expected = 3.4
+tolerance = 0.1
+measured = 3.4
+query = "distance body=Guscio davanti faces=['F58:-z', 'F58:+z']"
+
+[[checks]]
+name = "altezza_tasca_dado"
+description = "altezza lungo Z della tasca per il dado, quarta vite destra"
+outcome = "superato"
+expected = 3.4
+tolerance = 0.1
+measured = 3.4
+query = "distance body=Guscio davanti faces=['F62:-z', 'F62:+z']"
+
+[[checks]]
+name = "quota_tasca_dado"
+description = "distanza tra la faccia di giunzione e il lato inferiore della tasca per il dado, prima vite sinistra"
+outcome = "superato"
+expected = 3.7
+tolerance = 0.1
+measured = 3.7
+query = "distance body=Guscio davanti faces=['F1:-z#[F1:-y]', 'F34:-z']"
+
+[[checks]]
+name = "quota_tasca_dado"
+description = "distanza tra la faccia di giunzione e il lato inferiore della tasca per il dado, prima vite destra"
+outcome = "superato"
+expected = 3.7
+tolerance = 0.1
+measured = 3.7
+query = "distance body=Guscio davanti faces=['F1:-z#[F1:-y]', 'F38:-z']"
+
+[[checks]]
+name = "quota_tasca_dado"
+description = "distanza tra la faccia di giunzione e il lato inferiore della tasca per il dado, seconda vite sinistra"
+outcome = "superato"
+expected = 3.7
+tolerance = 0.1
+measured = 3.7
+query = "distance body=Guscio davanti faces=['F1:-z#[F1:-y]', 'F42:-z']"
+
+[[checks]]
+name = "quota_tasca_dado"
+description = "distanza tra la faccia di giunzione e il lato inferiore della tasca per il dado, seconda vite destra"
+outcome = "superato"
+expected = 3.7
+tolerance = 0.1
+measured = 3.7
+query = "distance body=Guscio davanti faces=['F1:-z#[F1:-y]', 'F46:-z']"
+
+[[checks]]
+name = "quota_tasca_dado"
+description = "distanza tra la faccia di giunzione e il lato inferiore della tasca per il dado, terza vite sinistra"
+outcome = "superato"
+expected = 3.7
+tolerance = 0.1
+measured = 3.7
+query = "distance body=Guscio davanti faces=['F1:-z#[F1:-y]', 'F50:-z']"
+
+[[checks]]
+name = "quota_tasca_dado"
+description = "distanza tra la faccia di giunzione e il lato inferiore della tasca per il dado, terza vite destra"
+outcome = "superato"
+expected = 3.7
+tolerance = 0.1
+measured = 3.7
+query = "distance body=Guscio davanti faces=['F1:-z#[F1:-y]', 'F54:-z']"
+
+[[checks]]
+name = "quota_tasca_dado"
+description = "distanza tra la faccia di giunzione e il lato inferiore della tasca per il dado, quarta vite sinistra"
+outcome = "superato"
+expected = 3.7
+tolerance = 0.1
+measured = 3.7
+query = "distance body=Guscio davanti faces=['F1:-z#[F1:-y]', 'F58:-z']"
+
+[[checks]]
+name = "quota_tasca_dado"
+description = "distanza tra la faccia di giunzione e il lato inferiore della tasca per il dado, quarta vite destra"
+outcome = "superato"
+expected = 3.7
+tolerance = 0.1
+measured = 3.7
+query = "distance body=Guscio davanti faces=['F1:-z#[F1:-y]', 'F62:-z']"
+
+[[checks]]
+name = "profondita_tasca_dado"
+description = "distanza tra il fianco del guscio davanti e il fondo della tasca per il dado, prima vite sinistra"
+outcome = "superato"
+expected = 11.5
+tolerance = 0.1
+measured = 11.5
+query = "distance body=Guscio davanti faces=['F1:+y', 'F34:-y']"
+
+[[checks]]
+name = "profondita_tasca_dado"
+description = "distanza tra il fianco del guscio davanti e il fondo della tasca per il dado, prima vite destra"
+outcome = "superato"
+expected = 11.5
+tolerance = 0.1
+measured = 11.5
+query = "distance body=Guscio davanti faces=['F1:-y', 'F38:+y']"
+
+[[checks]]
+name = "profondita_tasca_dado"
+description = "distanza tra il fianco del guscio davanti e il fondo della tasca per il dado, seconda vite sinistra"
+outcome = "superato"
+expected = 11.5
+tolerance = 0.1
+measured = 11.5
+query = "distance body=Guscio davanti faces=['F1:+y', 'F42:-y']"
+
+[[checks]]
+name = "profondita_tasca_dado"
+description = "distanza tra il fianco del guscio davanti e il fondo della tasca per il dado, seconda vite destra"
+outcome = "superato"
+expected = 11.5
+tolerance = 0.1
+measured = 11.5
+query = "distance body=Guscio davanti faces=['F1:-y', 'F46:+y']"
+
+[[checks]]
+name = "profondita_tasca_dado"
+description = "distanza tra il fianco del guscio davanti e il fondo della tasca per il dado, terza vite sinistra"
+outcome = "superato"
+expected = 11.5
+tolerance = 0.1
+measured = 11.5
+query = "distance body=Guscio davanti faces=['F1:+y', 'F50:-y']"
+
+[[checks]]
+name = "profondita_tasca_dado"
+description = "distanza tra il fianco del guscio davanti e il fondo della tasca per il dado, terza vite destra"
+outcome = "superato"
+expected = 11.5
+tolerance = 0.1
+measured = 11.5
+query = "distance body=Guscio davanti faces=['F1:-y', 'F54:+y']"
+
+[[checks]]
+name = "profondita_tasca_dado"
+description = "distanza tra il fianco del guscio davanti e il fondo della tasca per il dado, quarta vite sinistra"
+outcome = "superato"
+expected = 11.5
+tolerance = 0.1
+measured = 11.5
+query = "distance body=Guscio davanti faces=['F1:+y', 'F58:-y']"
+
+[[checks]]
+name = "profondita_tasca_dado"
+description = "distanza tra il fianco del guscio davanti e il fondo della tasca per il dado, quarta vite destra"
+outcome = "superato"
+expected = 11.5
+tolerance = 0.1
+measured = 11.5
+query = "distance body=Guscio davanti faces=['F1:-y', 'F62:+y']"
+
+[[checks]]
+name = "raggio_tasca_dado"
+description = "raggio degli angoli sul fondo delle otto tasche per i dadi"
+outcome = "superato"
+expected = 1.8
+tolerance = 0.1
+measured = 1.8
+query = "radius body=Guscio davanti faces=['F65:blend(F54:+y|F54:-x)', 'F65:blend(F62:+y|F62:-x)', 'F65:blend(F62:+x|F62:+y)', 'F65:blend(F46:+x|F46:+y)', 'F65:blend(F46:+y|F46:-x)', 'F65:blend(F38:+x|F38:+y)', 'F65:blend(F38:+y|F38:-x)', 'F65:blend(F58:-x|F58:-y)', 'F65:blend(F50:-x|F50:-y)', 'F65:blend(F50:+x|F50:-y)', 'F65:blend(F42:-x|F42:-y)', 'F65:blend(F42:+x|F42:-y)', 'F65:blend(F34:-x|F34:-y)', 'F65:blend(F34:+x|F34:-y)', 'F65:blend(F58:+x|F58:-y)', 'F65:blend(F54:+x|F54:+y)']"
+
+[[checks]]
+name = "diametro_sede_testa"
+description = "diametro delle otto sedi per le teste delle viti del guscio dietro"
+outcome = "superato"
+expected = 9.6
+tolerance = 0.1
+measured = 9.6
+query = "diameter body=Guscio dietro faces=['F36:side', 'F40:side', 'F44:side', 'F48:side', 'F52:side', 'F56:side', 'F60:side', 'F64:side']"
+
+[[checks]]
+name = "quota_sede_testa"
+description = "distanza tra la faccia di giunzione e il fondo della sede per la testa, prima vite sinistra"
+outcome = "superato"
+expected = 6.7
+tolerance = 0.1
+measured = 6.7
+query = "distance body=Guscio dietro faces=['F6:-z#[F6:-y]', 'F36:bottom']"
+
+[[checks]]
+name = "quota_sede_testa"
+description = "distanza tra la faccia di giunzione e il fondo della sede per la testa, prima vite destra"
+outcome = "superato"
+expected = 6.7
+tolerance = 0.1
+measured = 6.7
+query = "distance body=Guscio dietro faces=['F6:-z#[F6:-y]', 'F40:bottom']"
+
+[[checks]]
+name = "quota_sede_testa"
+description = "distanza tra la faccia di giunzione e il fondo della sede per la testa, seconda vite sinistra"
+outcome = "superato"
+expected = 6.7
+tolerance = 0.1
+measured = 6.7
+query = "distance body=Guscio dietro faces=['F6:-z#[F6:-y]', 'F44:bottom']"
+
+[[checks]]
+name = "quota_sede_testa"
+description = "distanza tra la faccia di giunzione e il fondo della sede per la testa, seconda vite destra"
+outcome = "superato"
+expected = 6.7
+tolerance = 0.1
+measured = 6.7
+query = "distance body=Guscio dietro faces=['F6:-z#[F6:-y]', 'F48:bottom']"
+
+[[checks]]
+name = "quota_sede_testa"
+description = "distanza tra la faccia di giunzione e il fondo della sede per la testa, terza vite sinistra"
+outcome = "superato"
+expected = 6.7
+tolerance = 0.1
+measured = 6.7
+query = "distance body=Guscio dietro faces=['F6:-z#[F6:-y]', 'F52:bottom']"
+
+[[checks]]
+name = "quota_sede_testa"
+description = "distanza tra la faccia di giunzione e il fondo della sede per la testa, terza vite destra"
+outcome = "superato"
+expected = 6.7
+tolerance = 0.1
+measured = 6.7
+query = "distance body=Guscio dietro faces=['F6:-z#[F6:-y]', 'F56:bottom']"
+
+[[checks]]
+name = "quota_sede_testa"
+description = "distanza tra la faccia di giunzione e il fondo della sede per la testa, quarta vite sinistra"
+outcome = "superato"
+expected = 6.7
+tolerance = 0.1
+measured = 6.7
+query = "distance body=Guscio dietro faces=['F6:-z#[F6:-y]', 'F60:bottom']"
+
+[[checks]]
+name = "quota_sede_testa"
+description = "distanza tra la faccia di giunzione e il fondo della sede per la testa, quarta vite destra"
+outcome = "superato"
+expected = 6.7
+tolerance = 0.1
+measured = 6.7
+query = "distance body=Guscio dietro faces=['F6:-z#[F6:-y]', 'F64:bottom']"
+
+[[checks]]
+name = "spessore_diaframma"
+description = "spessore del diaframma che chiude il foro del guscio dietro, prima vite sinistra"
+outcome = "superato"
+expected = 0.4
+tolerance = 0.1
+measured = 0.4
+query = "distance body=Guscio dietro faces=['F6:-z#[F6:-y]', 'F35:bottom']"
+
+[[checks]]
+name = "spessore_diaframma"
+description = "spessore del diaframma che chiude il foro del guscio dietro, prima vite destra"
+outcome = "superato"
+expected = 0.4
+tolerance = 0.1
+measured = 0.4
+query = "distance body=Guscio dietro faces=['F6:-z#[F6:-y]', 'F39:bottom']"
+
+[[checks]]
+name = "spessore_diaframma"
+description = "spessore del diaframma che chiude il foro del guscio dietro, seconda vite sinistra"
+outcome = "superato"
+expected = 0.4
+tolerance = 0.1
+measured = 0.4
+query = "distance body=Guscio dietro faces=['F6:-z#[F6:-y]', 'F43:bottom']"
+
+[[checks]]
+name = "spessore_diaframma"
+description = "spessore del diaframma che chiude il foro del guscio dietro, seconda vite destra"
+outcome = "superato"
+expected = 0.4
+tolerance = 0.1
+measured = 0.4
+query = "distance body=Guscio dietro faces=['F6:-z#[F6:-y]', 'F47:bottom']"
+
+[[checks]]
+name = "spessore_diaframma"
+description = "spessore del diaframma che chiude il foro del guscio dietro, terza vite sinistra"
+outcome = "superato"
+expected = 0.4
+tolerance = 0.1
+measured = 0.4
+query = "distance body=Guscio dietro faces=['F6:-z#[F6:-y]', 'F51:bottom']"
+
+[[checks]]
+name = "spessore_diaframma"
+description = "spessore del diaframma che chiude il foro del guscio dietro, terza vite destra"
+outcome = "superato"
+expected = 0.4
+tolerance = 0.1
+measured = 0.4
+query = "distance body=Guscio dietro faces=['F6:-z#[F6:-y]', 'F55:bottom']"
+
+[[checks]]
+name = "spessore_diaframma"
+description = "spessore del diaframma che chiude il foro del guscio dietro, quarta vite sinistra"
+outcome = "superato"
+expected = 0.4
+tolerance = 0.1
+measured = 0.4
+query = "distance body=Guscio dietro faces=['F6:-z#[F6:-y]', 'F59:bottom']"
+
+[[checks]]
+name = "spessore_diaframma"
+description = "spessore del diaframma che chiude il foro del guscio dietro, quarta vite destra"
+outcome = "superato"
+expected = 0.4
+tolerance = 0.1
+measured = 0.4
+query = "distance body=Guscio dietro faces=['F6:-z#[F6:-y]', 'F63:bottom']"
+
+[[checks]]
+name = "raggio_nervature"
+description = "raggio delle due nervature sul dorso del guscio dietro"
+outcome = "superato"
+expected = 2.5
+tolerance = 0.1
+measured = 2.5
+query = "radius body=Guscio dietro faces=['F11:side', 'F10:side']"
+
+[[checks]]
+name = "interasse_nervature"
+description = "interasse delle due nervature sul dorso del guscio dietro"
+outcome = "superato"
+expected = 20.15
+tolerance = 0.1
+measured = 20.15
+query = "distance body=Guscio dietro faces=['F10:side', 'F11:side']"
+
+[[checks]]
+name = "quota_nervature"
+description = "distanza tra la faccia di giunzione e l'asse della nervatura destra"
+outcome = "superato"
+expected = 15.02
+tolerance = 0.1
+measured = 15.02
+query = "distance body=Guscio dietro faces=['F6:-z#[F6:-y]', 'F10:side']"
+
+[[checks]]
+name = "quota_nervature"
+description = "distanza tra la faccia di giunzione e l'asse della nervatura sinistra"
+outcome = "superato"
+expected = 15.02
+tolerance = 0.1
+measured = 15.02
+query = "distance body=Guscio dietro faces=['F6:-z#[F6:-y]', 'F11:side']"
+
+[[checks]]
+name = "raggio_raccordi_dorso"
+description = "raggio dei due raccordi tra dorso curvo e parte piana del guscio davanti"
+outcome = "superato"
+expected = 1.5
+tolerance = 0.1
+measured = 1.5
+query = "radius body=Guscio davanti faces=['F5:blend(F1:+z#[F2:blend(F1:+y|F1:+z)]|F3:side#[F1:+z])', 'F5:blend(F1:+z#[F2:blend(F1:+z|F1:-y)]|F3:side#[F1:+z])']"
+
+[[checks]]
+name = "raggio_raccordi_dorso"
+description = "raggio dei raccordi delle nervature con la parte piana e con il dorso curvo del guscio dietro"
+outcome = "superato"
+expected = 1.5
+tolerance = 0.1
+measured = 1.5
+query = "radius body=Guscio dietro faces=['F13:blend(F10:side|F6:+z#[F7:blend(F6:+z|F6:-y)])#[F15:blend(F13:blend(F10:side|F6:+z#[F7:blend(F6:+z|F6:-y)])|F6:+x)]', 'F13:blend(F10:side|F8:side#[F6:+z])', 'F13:blend(F11:side#[F8:side]|F8:side#[F6:+z])', 'F13:blend(F11:side#[F6:+z]|F6:+z#[F7:blend(F6:+y|F6:+z)])#[F15:blend(F13:blend(F11:side#[F6:+z]|F6:+z#[F7:blend(F6:+y|F6:+z)])|F6:+x)]', 'F13:blend(F11:side#[F6:+z]|F6:+z#[F7:blend(F6:+y|F6:+z)])#[F15:blend(F13:blend(F11:side#[F6:+z]|F6:+z#[F7:blend(F6:+y|F6:+z)])|F6:-x)]', 'F13:blend(F10:side|F6:+z#[F7:blend(F6:+z|F6:-y)])#[F15:blend(F13:blend(F10:side|F6:+z#[F7:blend(F6:+z|F6:-y)])|F6:-x)]', 'F13:blend(F11:side#[F6:+z]|F6:+z#[F7:blend(F6:+y|F6:+z)])#[F15:blend(F13:blend(F11:side#[F6:+z]|F6:+z#[F7:blend(F6:+y|F6:+z)])|F6:+x),F36:side]', 'F13:blend(F10:side|F6:+z#[F7:blend(F6:+z|F6:-y)])#[F15:blend(F13:blend(F10:side|F6:+z#[F7:blend(F6:+z|F6:-y)])|F6:+x),F40:side]', 'F13:blend(F11:side#[F6:+z]|F6:+z#[F7:blend(F6:+y|F6:+z)])#[F15:blend(F13:blend(F11:side#[F6:+z]|F6:+z#[F7:blend(F6:+y|F6:+z)])|F6:+x),F44:side]', 'F13:blend(F10:side|F6:+z#[F7:blend(F6:+z|F6:-y)])#[F15:blend(F13:blend(F10:side|F6:+z#[F7:blend(F6:+z|F6:-y)])|F6:+x),F48:side]', 'F13:blend(F11:side#[F6:+z]|F6:+z#[F7:blend(F6:+y|F6:+z)])#[F15:blend(F13:blend(F11:side#[F6:+z]|F6:+z#[F7:blend(F6:+y|F6:+z)])|F6:+x),F52:side]', 'F13:blend(F10:side|F6:+z#[F7:blend(F6:+z|F6:-y)])#[F15:blend(F13:blend(F10:side|F6:+z#[F7:blend(F6:+z|F6:-y)])|F6:+x),F56:side]']"
+
+[[checks]]
+name = "lunghezza_anima"
+description = "ingombro dell'anima lungo X"
+outcome = "superato"
+expected = 50.05
+tolerance = 0.1
+measured = 50.05
+query = "size body=Anima axis=x"
+
+[[checks]]
+name = "lunghezza_perno_stretto"
+description = "distanza tra l'estremità del perno stretto e la flangia"
+outcome = "superato"
+expected = 22.0
+tolerance = 0.1
+measured = 22.0
+query = "distance body=Anima faces=['F85:top', 'F97:bottom']"
+
+[[checks]]
+name = "spessore_flangia"
+description = "spessore della flangia dell'anima"
+outcome = "superato"
+expected = 3.0
+tolerance = 0.1
+measured = 3.0
+query = "distance body=Anima faces=['F97:bottom', 'F97:top']"
+
+[[checks]]
+name = "raggio_flangia"
+description = "raggio della flangia dell'anima"
+outcome = "superato"
+expected = 8.0
+tolerance = 0.1
+measured = 8.0
+query = "radius body=Anima faces=['F97:side#1', 'F97:side#2']"
+
+[[checks]]
+name = "altezza_asse_anima"
+description = "distanza tra l'asse dell'anima e la faccia piana su cui si stampa"
+outcome = "superato"
+expected = 4.6
+tolerance = 0.1
+measured = 4.6
+query = "distance body=Anima faces=['F99:-z', 'F97:side#1']"
+
+[[checks]]
+name = "raggio_perno_stretto"
+description = "raggio del corpo del perno stretto"
+outcome = "superato"
+expected = 4.85
+tolerance = 0.1
+measured = 4.85
+query = "radius body=Anima faces=['F84:side#[F79:+y@F80.3,F79:-y@F80.2]', 'F84:side#[F79:+y@F80.2,F79:-y@F80.1]', 'F84:side#[F79:+y@F80.1,F79:+y@F80.5]', 'F84:side#[F79:+y,F79:-y@F80.5]', 'F84:side#[F79:+y@F80.1,F79:-y]', 'F84:side#[F79:-y@F80.1,F79:-y@F80.3]']"
+
+[[checks]]
+name = "raggio_costole_strette"
+description = "raggio esterno delle costole del perno stretto"
+outcome = "superato"
+expected = 5.65
+tolerance = 0.1
+measured = 5.65
+query = "radius body=Anima faces=['F81:side#[F79:+y@F80.2,F79:-y@F80.2]', 'F81:side#[F79:+y@F80.1,F79:-y@F80.1]', 'F81:side#[F79:+y@F80.5,F79:-y@F80.5]', 'F81:side#[F79:+y,F79:-y]', 'F81:side#[F79:+y@F80.1]', 'F81:side#[F79:-y@F80.1]']"
+
+[[checks]]
+name = "larghezza_costole_strette"
+description = "larghezza della costola superiore del perno stretto"
+outcome = "superato"
+expected = 2.37
+tolerance = 0.1
+measured = 2.37
+query = "distance body=Anima faces=['F79:+y', 'F79:-y']"
+
+[[checks]]
+name = "raggio_perno_largo"
+description = "raggio del corpo del perno largo"
+outcome = "superato"
+expected = 6.2
+tolerance = 0.1
+measured = 6.2
+query = "radius body=Anima faces=['F93:side#[F88:+y,F88:-y@F89.5]', 'F93:side#[F88:+y@F89.1,F88:-y]', 'F93:side#[F88:+y@F89.2,F88:-y@F89.1]', 'F93:side#[F88:-y@F89.1,F88:-y@F89.3]', 'F93:side#[F88:+y@F89.3,F88:-y@F89.2]', 'F93:side#[F88:+y@F89.1,F88:+y@F89.5]']"
+
+[[checks]]
+name = "raggio_costole_larghe"
+description = "raggio esterno delle costole del perno largo"
+outcome = "superato"
+expected = 7.0
+tolerance = 0.1
+measured = 7.0
+query = "radius body=Anima faces=['F90:side#[F88:+y@F89.1,F88:-y@F89.1]#2', 'F90:side#[F88:-y@F89.5]', 'F90:side#[F88:+y@F89.5]', 'F90:side#[F88:+y,F88:-y]', 'F90:side#[F88:+y@F89.1,F88:-y@F89.1]#1', 'F90:side#[F88:+y@F89.2,F88:-y@F89.2]']"
+
+[[checks]]
+name = "larghezza_costole_larghe"
+description = "larghezza della costola superiore del perno largo"
+outcome = "superato"
+expected = 2.94
+tolerance = 0.1
+measured = 2.94
+query = "distance body=Anima faces=['F88:+y', 'F88:-y']"
+
+[[checks]]
+name = "render"
+description = "il pezzo nei render è quello descritto nelle specifiche"
+outcome = "superato"
+reason = "Tre corpi separati: guscio davanti con asola aperta da un lato e tasche per i dadi sui fianchi, guscio dietro con otto sedi per le viti e due nervature lungo il dorso, anima con due perni a costole di diametro diverso, flangia e faccia piana sotto"
