@@ -1,6 +1,6 @@
 # Technical design — agent-3d-designer
 
-**Target version:** nessuna versione aperta
+**Target version:** v0.2.0
 
 The *how* of the project, one file per topic (`docs/process/docs.md` §2). Requirements are in `docs/requirements/`. Items reference a topic as `design/<topic>` (the file `docs/design/<topic>.md`). Topics grow with the items that introduce or change design choices; relevant decisions with meaningful alternatives go into `docs/adr/`. List the topics with `python3 .agents/tools/backlog.py docs`; read only the files you need.
 
@@ -23,4 +23,4 @@ Add a topic by copying `_TEMPLATE.md` to `<topic>.md` (lowercase kebab-case); sp
 
 ## Open decisions
 
-Nessuna.
+- Vetrina: come ricavare da SolidCraft modello 3D e render di un corpo alla volta, nomi e ordine dei file di una voce con più elementi, opzioni di `showcase-publish` per più foto — `US-012`

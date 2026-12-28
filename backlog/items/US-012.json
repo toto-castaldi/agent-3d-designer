@@ -1,0 +1,45 @@
+{
+  "id": "US-012",
+  "title": "Vetrina con più elementi per sezione e giunto della lampada",
+  "version": "v0.2.0",
+  "epic": "EPIC-003",
+  "type": "User Story",
+  "priority": "P1",
+  "status": "Todo",
+  "dependencies": [
+    "US-011"
+  ],
+  "requirements": [
+    "REQ-PRJ-004",
+    "REQ-DES-001",
+    "REQ-DES-002",
+    "REQ-VER-001",
+    "REQ-NFR-001",
+    "REQ-NFR-002"
+  ],
+  "design_references": [
+    "design/showcase",
+    "design/integrations",
+    "design/security",
+    "AGENTS §8"
+  ],
+  "description": "Come maker voglio che le sezioni Foto, Modello 3D e Render di un pezzo in vetrina contengano più elementi, da scorrere con frecce interne alla sezione, per mostrare bene anche i pezzi in più parti. Il primo è il giunto che ripara una lampada IKEA, ricostruito in SolidCraft dal 3MF già stampato dal maker.",
+  "acceptance_criteria": [
+    "Le frecce che passano da una sezione all'altra non ci sono più: tra Foto, Modello 3D e Render si passa con i pulsanti che ne portano il nome.",
+    "Una sezione con più elementi ne mostra uno alla volta e ha al suo interno le frecce sinistra e destra, che scorrono solo i suoi elementi, con mouse, dita e tastiera; con un solo elemento le frecce non compaiono.",
+    "showcase-publish accetta più foto e ne conserva l'ordine; senza nuove foto restano quelle attuali; tutte sono ridimensionate e senza metadati.",
+    "showcase-publish ricava dal sorgente verificato un modello 3D e un render isometrico per ogni corpo; ogni modello contiene solo il suo corpo e ne ha l'ingombro: provato con SolidCraft reale.",
+    "Ripubblicando una voce, i file di foto o corpi non più presenti vengono rimossi dalla sua cartella.",
+    "showcase-build fallisce, indicando come rimediare, se a una voce manca una sezione o il modello o il render di un corpo.",
+    "Le voci supporto-puckman e casa-libreria-rubick-stands sono rigenerate nel nuovo formato, con le foto attuali.",
+    "Esiste un progetto 3D del giunto della lampada con tre corpi, anima, guscio davanti e guscio dietro, modellati in modo parametrico e non come mesh importata; le misure ricavate dal 3MF sono confermate dal maker nelle specifiche e la verifica è superata.",
+    "L'ingombro di ognuno dei tre corpi coincide con quello della parte corrispondente nel 3MF entro 0,1 mm; ogni altra differenza di forma rispetto al 3MF è scritta in notes.md.",
+    "Il giunto della lampada è in vetrina con tre foto, tre modelli 3D e tre render.",
+    "La skill update-showcase descrive foto multiple ed elementi per corpo ed è provata con Claude Code e con pi, o la prova mancante è dichiarata."
+  ],
+  "remarks": [
+    "Materiale fornito dal maker, fuori dal repository, nella cartella tmp/lampada-ikea della sua home: un 3MF con guscio_dietro, anima e guscio_davanti, e tre immagini.",
+    "Il maker ha scelto di pubblicare tutte e tre le immagini, compresa quella di prodotto della lampada (PE658401.webp), dopo l'avviso sui possibili diritti di terzi.",
+    "Ingombri letti dal 3MF, da confermare nelle specifiche: gusci 113,45 x 48 x 19 mm, anima 50,05 x 15,99 x 12,6 mm."
+  ]
+}

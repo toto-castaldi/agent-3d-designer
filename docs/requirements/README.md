@@ -1,6 +1,6 @@
 # Requirements — agent-3d-designer
 
-**Target version:** nessuna versione aperta
+**Target version:** v0.2.0
 
 **State:** baseline
 
@@ -24,7 +24,16 @@ agent-3d-designer è un ambiente per gestire i propri progetti 3D con l'aiuto di
 
 ## Scope
 
-Nessuna versione è aperta. Ciò che il prodotto fa è descritto dai requisiti; i limiti permanenti sono in `AGENTS.md` §3.
+### In scope for v0.2.0
+
+- Vetrina con più elementi per sezione: più foto, un modello 3D e un render per ogni corpo, frecce interne alla sezione.
+- Primo pezzo con più elementi: il giunto di riparazione di una lampada IKEA, ricostruito come progetto parametrico dal 3MF del maker.
+
+### Out of scope for v0.2.0
+
+- Importazione automatica di mesh o conversione generica da 3MF a modello parametrico: il giunto si ricostruisce con il flusso normale.
+
+I limiti permanenti sono in `AGENTS.md` §3.
 
 ## Areas
 
