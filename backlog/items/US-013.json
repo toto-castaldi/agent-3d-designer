@@ -5,7 +5,8 @@
   "epic": "EPIC-003",
   "type": "User Story",
   "priority": "P1",
-  "status": "Todo",
+  "status": "Done",
+  "branch": "us/US-013-catalogo-griglia-vetrina",
   "dependencies": [
     "US-012"
   ],
@@ -29,5 +30,12 @@
   ],
   "remarks": [
     "Il maker ha scelto il catalogo a griglia come pagina iniziale, rinunciando al pezzo casuale all'arrivo; scartati il pulsante con pannello a tutto schermo e la griglia sotto il pezzo. La ricerca per testo è rimandata."
-  ]
+  ],
+  "outcome": "La pagina iniziale della vetrina è un catalogo a griglia in ordine alfabetico, con miniatura e titolo; ogni pezzo ha una scheda con i collegamenti a tutti i pezzi, al precedente e al successivo. Il ritorno al catalogo ripristina la posizione di scorrimento; con un solo pezzo si vede subito la scheda; senza JavaScript restano catalogo e schede. Miniature da 240 a 480 pixel, scaricate quando servono. Gate superato (239 test) e 16 test di integrazione della vetrina superati. Provato un sito con 33 pezzi, anche con titoli lunghi, in Chrome, Firefox e WebKit a 360 e 1280 px (2 e 5 colonne, nessuno scorrimento orizzontale). Il tocco è simulato e in WebKit la tastiera è provata solo in parte; il flusso agentico non cambia.",
+  "manual_checks": [
+    "Aprire l'anteprima locale da un telefono vero: il catalogo ha due colonne e nessuna scrollbar orizzontale; i pezzi si aprono al tocco e si passa al precedente e al successivo; «Tutti i pezzi» e il tasto indietro riportano al catalogo nella posizione di prima"
+  ],
+  "manual_check_result": "Il maker ha provato l'anteprima locale e ha confermato che è tutto a posto",
+  "changelog": "Changed: la vetrina si apre su un catalogo a griglia di tutti i pezzi, comodo anche da telefono",
+  "closed_at": "2026-12-28"
 }

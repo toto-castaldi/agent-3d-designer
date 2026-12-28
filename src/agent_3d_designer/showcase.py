@@ -27,7 +27,7 @@ VIEWER_FILES = ("model-viewer.min.js", "model-viewer.LICENSE")
 PHOTO_MAX_SIDE = 1600
 # Made by the build from the photo, for the list of the pieces.
 THUMBNAIL_FILE = "thumbnail.jpg"
-THUMBNAIL_MAX_SIDE = 240
+THUMBNAIL_MAX_SIDE = 480
 MAIN_BRANCH = "main"
 
 _GITHUB_URL = re.compile(
@@ -139,7 +139,7 @@ def parse_entry(name: str, content: str) -> Entry:
 def render_page(entries: list[Entry]) -> str:
     """Return the whole page; every text is escaped."""
     articles = []
-    for entry in entries:
+    for index, entry in enumerate(entries):
         paragraphs = "".join(
             f"<p>{html.escape(line.strip())}</p>"
             for line in entry.description.splitlines()
@@ -169,13 +169,24 @@ def render_page(entries: list[Entry]) -> str:
             _SECTION.format(section=section, items="\n".join(items))
             for section, items in (("Foto", photos), ("Modello 3D", models), ("Render", renders))
         )
-        articles.append(_ARTICLE.format(name=name, title=title, text=paragraphs, sections=sections))
+        pager = ""
+        if len(entries) > 1:
+            previous, following = entries[index - 1], entries[(index + 1) % len(entries)]
+            pager = _PAGER.format(
+                previous=html.escape(previous.name),
+                previous_title=html.escape(previous.title),
+                following=html.escape(following.name),
+                following_title=html.escape(following.title),
+            )
+        articles.append(
+            _ARTICLE.format(name=name, title=title, text=paragraphs, sections=sections, pager=pager)
+        )
     if len(entries) > 1:
         links = "\n".join(
             _LINK.format(name=html.escape(entry.name), title=html.escape(entry.title))
             for entry in entries
         )
-        articles.insert(0, f'<nav aria-label="Pezzi in vetrina">\n{links}\n</nav>')
+        articles.insert(0, f'<nav aria-label="Tutti i pezzi">\n{links}\n</nav>')
     content = "\n".join(articles) or "<p>Nessun progetto stampato, per ora.</p>"
     return _PAGE.replace("{{content}}", content)
 
@@ -329,7 +340,7 @@ def _git(root: Path, *args: str) -> str:
 
 
 _LINK = """\
-<a href="#{name}"><img src="{name}/thumbnail.jpg" alt=""><span>{title}</span></a>"""
+<a href="#{name}"><img src="{name}/thumbnail.jpg" loading="lazy" alt=""><span>{title}</span></a>"""
 
 _IMAGE = """\
 <a href="{file}" data-label="{label}"><img src="{file}" loading="lazy" alt="{alt}"></a>"""
@@ -352,8 +363,15 @@ _SECTION = """\
 <p class="caption" aria-live="polite" hidden></p>
 </section>"""
 
+_PAGER = """
+<div class="pager">
+<a href="#">Tutti i pezzi</a>
+<a href="#{previous}" aria-label="Precedente: {previous_title}">&lsaquo; Precedente</a>
+<a href="#{following}" aria-label="Successivo: {following_title}">Successivo &rsaquo;</a>
+</div>"""
+
 _ARTICLE = """\
-<article id="{name}">
+<article id="{name}" aria-label="{title}" tabindex="-1">{pager}
 <div class="gallery" role="group" aria-label="Viste: {title}">
 {sections}
 <div class="views" hidden>
@@ -373,6 +391,7 @@ _PAGE = """\
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Progetti 3D disegnati con un agente AI e stampati.">
 <title>Pezzi stampati</title>
+<script>document.documentElement.className = "js";</script>
 <script type="module" src="model-viewer.min.js"></script>
 <style>
 :root { color-scheme: light dark; --paper: #eef0ee; --ink: #1d2422; --soft: #55605c;
@@ -388,17 +407,18 @@ header { padding-top: 2rem; padding-bottom: 1.5rem; }
 h1 { margin: 0; font-size: clamp(2rem, 6vw, 3rem); line-height: 1;
   letter-spacing: -.035em; }
 header p { max-width: 36rem; margin: .5rem 0 0; color: var(--soft); }
-nav { display: flex; gap: .75rem; overflow-x: auto; padding: 0 0 1.25rem; }
-nav a { flex: 0 1 17rem; min-width: 10.25rem; display: flex; align-items: center; gap: .625rem;
-  padding: .375rem .75rem .375rem .375rem; border: 1px solid var(--line); color: var(--soft);
-  font-size: .9375rem; line-height: 1.25; text-decoration: none; }
-nav a:hover { color: var(--ink); }
-nav a:focus-visible { outline-offset: -3px; }
-nav [aria-current] { border-color: var(--accent); color: var(--ink);
-  box-shadow: inset 0 0 0 1px var(--accent); }
-nav img { flex: none; width: 3.5rem; height: 3.5rem; object-fit: cover; }
-article[hidden] { display: none; }
-article { display: grid; gap: 1.5rem; padding: 2rem 0; border-top: 1px solid var(--line); }
+nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem .75rem;
+  padding: 0 0 2.5rem; }
+nav a { color: var(--ink); font-size: .9375rem; line-height: 1.3; text-decoration: none;
+  overflow-wrap: anywhere; }
+nav a:hover { color: var(--accent); }
+nav img { display: block; width: 100%; aspect-ratio: 1; margin-bottom: .5rem; object-fit: cover;
+  background: var(--stage); }
+nav[hidden], .js article:not([data-open]) { display: none; }
+.pager { display: flex; flex-wrap: wrap; gap: 0 1.25rem; grid-column: 1 / -1; font-size: .9375rem; }
+.pager a { display: flex; align-items: center; min-height: 2.75rem; }
+.pager a:first-child { margin-right: auto; }
+article { display: grid; gap: 1.5rem; padding: 1rem 0 2rem; border-top: 1px solid var(--line); }
 article > * { min-width: 0; }
 section[hidden], .stage button[hidden], .caption[hidden] { display: none; }
 .stage { position: relative; }
@@ -429,12 +449,15 @@ model-viewer { background: var(--stage); cursor: grab; --progress-bar-height: 0;
 h2 { margin: 0 0 .75rem; font-size: 1.75rem; line-height: 1.2; letter-spacing: -.015em; }
 article p { max-width: 38rem; margin: 0 0 1rem; }
 a { color: var(--accent); }
-a:focus-visible, button:focus-visible, model-viewer:focus-visible {
+a:focus-visible, button:focus-visible, model-viewer:focus-visible, article:focus-visible {
   outline: 3px solid var(--accent); outline-offset: 3px; }
 footer { padding-top: .5rem; padding-bottom: 3rem;
   color: var(--soft); font-size: .9375rem; }
+@media (min-width: 40rem) {
+  nav { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 1.75rem 1.25rem; }
+}
 @media (min-width: 48rem) {
-  article { grid-template-columns: 3fr 2fr; gap: 2.5rem; padding: 2.5rem 0; }
+  article { grid-template-columns: 3fr 2fr; gap: 1.5rem 2.5rem; padding: 1rem 0 2.5rem; }
 }
 </style>
 </head>
@@ -498,20 +521,39 @@ for (const gallery of document.querySelectorAll(".gallery")) {
 }
 
 const pieces = [...restart.keys()];
-// Its link must not scroll the page: the list has to stay in sight.
+// The browser must not scroll to an article: it is always shown from the top of the page.
 for (const piece of pieces) piece.style.scrollMarginTop = "100vh";
+const catalog = document.querySelector("nav");
+// Where the visitor left the catalog. Stored, because opening a photo leaves the page.
+const POSITION = "catalog-position";
+const savePosition = () => {
+  if (!catalog || catalog.hidden) return;
+  try { sessionStorage.setItem(POSITION, scrollY); } catch { /* Storage can be disabled. */ }
+};
+const savedPosition = () => {
+  try { return Number(sessionStorage.getItem(POSITION)); } catch { return 0; }
+};
+let opened;
 const choose = () => {
-  const wanted = pieces.find((piece) => piece.id === location.hash.slice(1));
-  const chosen = wanted ?? pieces[Math.floor(Math.random() * pieces.length)];
-  for (const piece of pieces) piece.hidden = piece !== chosen;
-  for (const link of document.querySelectorAll("nav a")) {
-    if (link.hash.slice(1) === chosen.id) link.setAttribute("aria-current", "true");
-    else link.removeAttribute("aria-current");
-  }
-  restart.get(chosen)();
+  const previous = opened;
+  opened = pieces.find((piece) => piece.id === location.hash.slice(1));
+  if (!catalog) opened = pieces[0];
+  for (const piece of pieces) piece.toggleAttribute("data-open", piece === opened);
+  if (catalog) catalog.hidden = Boolean(opened);
+  if (opened) restart.get(opened)();
+  scrollTo(0, opened ? 0 : savedPosition());
+  return previous;
 };
 if (pieces.length) {
-  addEventListener("hashchange", choose);
+  history.scrollRestoration = "manual";
+  addEventListener("pagehide", savePosition);
+  addEventListener("hashchange", () => {
+    savePosition();
+    const previous = choose();
+    // The link just used is now hidden: keep the keyboard where the visitor is.
+    const target = opened ?? catalog?.querySelector(`a[href="#${CSS.escape(previous?.id ?? "")}"]`);
+    target?.focus({ preventScroll: true });
+  });
   choose();
 }
 </script>

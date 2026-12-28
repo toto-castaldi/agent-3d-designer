@@ -146,19 +146,39 @@ def test_page_loads_nothing_from_other_sites() -> None:
     assert not [url for url in re.findall(r'src="([^"]*)"', page) if "//" in url]
 
 
-def test_page_lets_choose_among_several_entries() -> None:
-    entries = [entry(name) for name in ("uno", "due")]
+def test_catalog_links_every_entry_in_order() -> None:
+    names = ["uno", "due", "tre"]
 
-    page = showcase.render_page(entries)
+    page = showcase.render_page([entry(name) for name in names])
 
-    for name in ("uno", "due"):
-        assert f'<a href="#{name}"><img src="{name}/thumbnail.jpg"' in page
-        assert f'<article id="{name}">' in page
-    assert "<nav" not in showcase.render_page(entries[:1])
+    (catalog,) = re.findall(r"<nav.*?</nav>", page, re.DOTALL)
+    assert re.findall(r'<a href="#([^"]*)"', catalog) == names
+    assert re.findall(r'src="([^"]*)" loading="lazy"', catalog) == [
+        f"{name}/thumbnail.jpg" for name in names
+    ]
+    assert re.findall(r'<article id="([^"]*)"', page) == names
+
+
+def test_every_entry_leads_to_the_catalog_and_to_its_neighbours() -> None:
+    page = showcase.render_page([entry(name) for name in ("uno", "due", "tre")])
+
+    pagers = re.findall(r'<div class="pager">(.*?)</div>', page, re.DOTALL)
+    assert [re.findall(r'href="#([^"]*)"', pager) for pager in pagers] == [
+        ["", "tre", "due"],
+        ["", "uno", "tre"],
+        ["", "due", "uno"],
+    ]
+
+
+def test_single_entry_has_no_catalog() -> None:
+    page = showcase.render_page([entry()])
+
+    assert "<nav" not in page
+    assert '<div class="pager">' not in page
 
 
 def test_thumbnail_is_small() -> None:
-    data = showcase.web_photo(phone_photo(), showcase.THUMBNAIL_MAX_SIDE)
+    data = showcase.web_photo(phone_photo((1600, 800)), showcase.THUMBNAIL_MAX_SIDE)
 
     with Image.open(io.BytesIO(data)) as image:
-        assert image.size == (120, 240)
+        assert image.size == (240, 480)
