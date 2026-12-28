@@ -48,6 +48,7 @@
   "manual_checks": [
     "Aprire l'anteprima locale: in Foto, Modello 3D e Render del giunto le frecce interne scorrono i tre elementi, il guscio dietro ha i fori passanti, tra le sezioni si passa solo con i pulsanti, i modelli si ruotano e si ingrandiscono; gli altri due pezzi restano completi"
   ],
+  "manual_check_result": "Il maker ha provato l'anteprima locale con il guscio dietro aggiornato e ha confermato che la prova è riuscita",
   "changelog": "Added: nella vetrina ogni pezzo può avere più foto e mostra un modello 3D e un render per ogni corpo, da scorrere con le frecce",
   "closed_at": "2026-12-28"
 }
