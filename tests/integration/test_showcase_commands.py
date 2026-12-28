@@ -19,6 +19,14 @@ pytestmark = pytest.mark.integration
 COMMAND = Path(sys.executable).with_name("agent-3d")
 GITHUB = "git@github.com:Some-Maker/copy.git"
 ENTRY = "showcase/some-maker/staffa"
+FILES = [
+    "entry.toml",
+    "model-1.glb",
+    "model-2.glb",
+    "photo-1.jpg",
+    "render-1.jpg",
+    "render-2.jpg",
+]
 SPECS = """\
 unit = "mm"
 description = "piastra e perno"
@@ -120,9 +128,7 @@ def test_publish_pushes_one_commit_with_only_the_entry(
     assert result.returncode == 0, result.stderr
     assert git(origin, "rev-list", "--count", "main") == "2"
     changed = git(origin, "diff", "--name-only", "main~1", "main").split()
-    assert changed == [
-        f"{ENTRY}/{name}" for name in ("entry.toml", "model.glb", "photo.jpg", "render.jpg")
-    ]
+    assert changed == [f"{ENTRY}/{name}" for name in FILES]
     assert git(copy, "status", "--porcelain") == ""
 
 
@@ -136,6 +142,48 @@ def test_second_publication_updates_the_same_entry(copy: Path, origin: Path, pho
     again = publish(copy, description="Testo nuovo.")
     assert again.returncode == 0 and "nessun commit" in again.stdout
     assert git(origin, "rev-list", "--count", "main") == "3"
+
+
+def test_photos_keep_their_order_and_the_extra_ones_are_removed(copy: Path, tmp_path: Path) -> None:
+    photos = []
+    for name, size in (("b", (40, 30)), ("a", (30, 40)), ("c", (20, 20))):
+        photos.append(tmp_path / f"{name}.png")
+        Image.new("RGB", size, "red").save(photos[-1])
+
+    def sizes() -> list[tuple[int, int]]:
+        found = []
+        for path in sorted((copy / ENTRY).glob("photo*.jpg")):
+            with Image.open(path) as image:
+                found.append(image.size)
+        return found
+
+    several = [arg for photo in photos for arg in ("--photo", str(photo))]
+    assert publish(copy, *several).returncode == 0
+    assert sizes() == [(40, 30), (30, 40), (20, 20)]
+
+    assert publish(copy, description="Testo nuovo.").returncode == 0
+    assert sizes() == [(40, 30), (30, 40), (20, 20)]
+
+    assert publish(copy, "--photo", str(photos[1])).returncode == 0
+    assert sizes() == [(30, 40)]
+    assert git(copy, "status", "--porcelain") == ""
+
+
+def test_an_entry_in_the_old_format_keeps_its_photo(copy: Path, photo: Path) -> None:
+    entry = copy / ENTRY
+    entry.mkdir(parents=True)
+    (entry / "entry.toml").write_text('title = "Staffa"\ndescription = "Una staffa."\n')
+    for name in ("render.jpg", "model.glb", "photo.jpg"):
+        (entry / name).write_bytes(name.encode())
+    git(copy, "add", "--all")
+    git(copy, "commit", "-m", "old entry")
+    git(copy, "push")
+
+    result = publish(copy)
+
+    assert result.returncode == 0, result.stderr
+    assert sorted(path.name for path in entry.iterdir()) == FILES
+    assert (entry / "photo-1.jpg").read_bytes() == b"photo.jpg"
 
 
 def test_new_entry_needs_a_photo(copy: Path) -> None:
@@ -186,28 +234,30 @@ def test_site_shows_only_the_entries_of_its_owner(copy: Path, photo: Path, tmp_p
 
     viewer = ["model-viewer.LICENSE", "model-viewer.min.js"]
     assert sorted(path.name for path in own.iterdir()) == ["index.html", *viewer, "staffa"]
-    views = ["model.glb", "photo.jpg", "render.jpg", "thumbnail.jpg"]
+    views = [*FILES[1:], "thumbnail.jpg"]
     assert sorted(path.name for path in (own / "staffa").iterdir()) == views
     assert sorted(path.name for path in other.iterdir()) == ["index.html", *viewer]
 
 
-def test_published_model_has_every_body_and_the_size_of_the_source(copy: Path, photo: Path) -> None:
+def test_each_published_model_is_one_body_with_its_own_size(copy: Path, photo: Path) -> None:
     assert publish(copy, "--photo", str(photo)).returncode == 0
 
-    data = (copy / ENTRY / "model.glb").read_bytes()
-    (length,) = struct.unpack_from("<I", data, 12)
-    content = json.loads(data[20 : 20 + length])
-    assert len(content["meshes"]) == 2
-    boxes = [
-        content["accessors"][primitive["attributes"]["POSITION"]]
-        for mesh in content["meshes"]
-        for primitive in mesh["primitives"]
-    ]
-    size = [
-        max(box["max"][axis] for box in boxes) - min(box["min"][axis] for box in boxes)
-        for axis in range(3)
-    ]
-    assert size == pytest.approx([60, 30, 24], abs=0.01)
+    for number, expected in ((1, [60, 30, 4]), (2, [5, 5, 10])):
+        data = (copy / ENTRY / f"model-{number}.glb").read_bytes()
+        (length,) = struct.unpack_from("<I", data, 12)
+        content = json.loads(data[20 : 20 + length])
+        assert len(content["meshes"]) == 1
+        boxes = [
+            content["accessors"][primitive["attributes"]["POSITION"]]
+            for primitive in content["meshes"][0]["primitives"]
+        ]
+        size = [
+            max(box["max"][axis] for box in boxes) - min(box["min"][axis] for box in boxes)
+            for axis in range(3)
+        ]
+        assert size == pytest.approx(expected, abs=0.01)
+    renders = [(copy / ENTRY / f"render-{number}.jpg").read_bytes() for number in (1, 2)]
+    assert renders[0] != renders[1]
 
 
 def test_publish_refuses_a_project_that_is_not_verified(copy: Path, photo: Path) -> None:
@@ -222,12 +272,14 @@ def test_publish_refuses_a_project_that_is_not_verified(copy: Path, photo: Path)
     assert not (copy / "showcase").exists()
 
 
-@pytest.mark.parametrize("view", ["photo.jpg", "render.jpg", "model.glb"])
+@pytest.mark.parametrize("view", ["photo-1.jpg", "render-2.jpg", "model-2.glb"])
 def test_site_refuses_an_entry_without_a_view(copy: Path, tmp_path: Path, view: str) -> None:
     entry = copy / ENTRY
     entry.mkdir(parents=True)
-    (entry / "entry.toml").write_text('title = "Staffa"\ndescription = "Una staffa."\n')
-    for name in {"photo.jpg", "render.jpg", "model.glb"} - {view}:
+    (entry / "entry.toml").write_text(
+        'title = "Staffa"\ndescription = "Una staffa."\nphotos = 1\nbodies = ["A", "B"]\n'
+    )
+    for name in {*FILES[1:]} - {view}:
         (entry / name).write_bytes(b"x")
 
     result = run(copy, "showcase-build", str(tmp_path / "site"))
@@ -257,5 +309,5 @@ def test_updates_from_the_original_do_not_conflict(
     git(copy, "merge", "--no-edit", "upstream/main")
 
     assert git(copy, "status", "--porcelain") == ""
-    assert (copy / ENTRY / "photo.jpg").is_file()
+    assert (copy / ENTRY / "photo-1.jpg").is_file()
     assert git(upstream, "rev-parse", "HEAD") == before

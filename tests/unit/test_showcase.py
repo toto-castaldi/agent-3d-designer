@@ -6,6 +6,7 @@ from PIL import Image
 
 from agent_3d_designer import showcase
 from agent_3d_designer.errors import Agent3dError
+from agent_3d_designer.showcase import Entry
 
 ORIENTATION, GPS, MAKE = 0x0112, 0x8825, 0x010F
 
@@ -81,38 +82,72 @@ def test_other_services_are_refused(url: str) -> None:
         showcase.owner_from_url(url)
 
 
+def entry(name: str = "pezzo", photos: int = 1, bodies: tuple[str, ...] = ("Uno",)) -> Entry:
+    return Entry(name, f"Pezzo {name}", "Testo", photos, bodies)
+
+
 def test_entry_survives_writing_and_reading() -> None:
-    title, description = 'Il "supporto" \\ più bello', "Prima riga.\nSeconda: 20°."
+    original = Entry("pezzo", 'Il "più" \\ bello', "Prima riga.\nSeconda: 20°.", 2, ("A", 'B"'))
 
-    entry = showcase.parse_entry("pezzo", showcase.format_entry(f" {title} ", description))
-
-    assert entry == showcase.Entry("pezzo", title, description)
+    assert showcase.parse_entry("pezzo", showcase.format_entry(original)) == original
 
 
 def test_empty_text_is_refused() -> None:
     with pytest.raises(Agent3dError, match="vuoti"):
-        showcase.format_entry("Titolo", "  ")
+        showcase.check_text("Titolo", "  ")
+
+
+@pytest.mark.parametrize(
+    "content",
+    ["", "photos = 0\nbodies = ['A']", "photos = 1\nbodies = []", "photos = true\nbodies = ['A']"],
+)
+def test_entry_without_photos_or_bodies_says_how_to_fix_it(content: str) -> None:
+    with pytest.raises(Agent3dError, match="showcase-publish"):
+        showcase.parse_entry("pezzo", f"title = 'T'\ndescription = 'D'\n{content}")
 
 
 def test_page_shows_entries_with_escaped_text() -> None:
-    page = showcase.render_page([showcase.Entry("pezzo", "A & B", "<script>x</script>\n\nDue")])
+    page = showcase.render_page(
+        [Entry("pezzo", "A & B", "<script>x</script>\n\nDue", 1, ("<b>", "Due"))]
+    )
 
-    for view in ("photo.jpg", "render.jpg", "model.glb"):
-        assert f'src="pezzo/{view}"' in page
     assert "<h2>A &amp; B</h2>" in page
-    assert "<script>x" not in page
+    assert "<script>x" not in page and "<b>" not in page
     assert "<p>Due</p>" in page
 
 
+def test_every_item_is_in_its_section() -> None:
+    page = showcase.render_page([entry(photos=3, bodies=("Anima", "Guscio"))])
+
+    sections = re.findall(r'<section aria-label="([^"]*)">(.*?)</section>', page, re.DOTALL)
+    assert [name for name, _ in sections] == ["Foto", "Modello 3D", "Render"]
+    items = [re.findall(r'(?<= )src="([^"]*)"', content) for _, content in sections]
+    assert items == [
+        ["pezzo/photo-1.jpg", "pezzo/photo-2.jpg", "pezzo/photo-3.jpg"],
+        ["pezzo/model-1.glb", "pezzo/model-2.glb"],
+        ["pezzo/render-1.jpg", "pezzo/render-2.jpg"],
+    ]
+    for _, content in sections[1:]:
+        assert re.findall(r'data-label="([^"]*)"', content) == ["Anima", "Guscio"]
+
+
+def test_arrows_are_only_inside_the_sections() -> None:
+    page = showcase.render_page([entry()])
+
+    outside = re.sub(r"<section.*?</section>", "", page, flags=re.DOTALL)
+    assert page.count('data-step="1" aria-label') == 3
+    assert 'data-step="1" aria-label' not in outside
+
+
 def test_page_loads_nothing_from_other_sites() -> None:
-    page = showcase.render_page([showcase.Entry("pezzo", "Titolo", "Testo")])
+    page = showcase.render_page([entry()])
 
     assert "camera-controls" in page
     assert not [url for url in re.findall(r'src="([^"]*)"', page) if "//" in url]
 
 
 def test_page_lets_choose_among_several_entries() -> None:
-    entries = [showcase.Entry(name, f"Pezzo {name}", "Testo") for name in ("uno", "due")]
+    entries = [entry(name) for name in ("uno", "due")]
 
     page = showcase.render_page(entries)
 

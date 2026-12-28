@@ -216,22 +216,24 @@ def count_bodies(source: Path) -> int:
 
 
 def render(source: Path, image: Path, view: str) -> None:
-    """Draw a view of a source model. SolidCraft also draws broken models: check them before."""
+    """Draw a view of a source model or of a STEP file.
+
+    SolidCraft also draws broken models: check them before.
+    """
     _run("snapshot", "--in", str(source), "--out", str(image), "--view", view)
 
 
 def export_body(source: Path, body: str, file: Path, chord: float | None) -> None:
-    """Write a body in the format of the extension; `chord`, in millimetres, is for meshes."""
+    """Write a body in the format of the extension.
+
+    `chord`, in millimetres, is for meshes: without it SolidCraft uses its own, which is light
+    enough for a browser and not meant for printing.
+    """
     params: dict[str, Any] = {"path": str(file), "bodies": [body]}
     if chord is not None:
         # Shaping the triangles too would take much longer, for the same accuracy.
         params |= {"chord": chord, "curved_faces": "chord"}
     _run_json("exec", "--in", str(source), "file.export", json.dumps(params))
-
-
-def export_viewer_model(source: Path, file: Path) -> None:
-    """Write every body in one GLB, light enough for a browser: it is not for printing."""
-    _run_json("exec", "--in", str(source), "file.export", json.dumps({"path": str(file)}))
 
 
 def _optional_float(value: Any) -> float | None:

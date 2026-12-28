@@ -23,4 +23,4 @@ Add a topic by copying `_TEMPLATE.md` to `<topic>.md` (lowercase kebab-case); sp
 
 ## Open decisions
 
-- Vetrina: come ricavare da SolidCraft modello 3D e render di un corpo alla volta, nomi e ordine dei file di una voce con più elementi, opzioni di `showcase-publish` per più foto — `US-012`
+Nessuna.
