@@ -1,0 +1,4 @@
+title = "Supporto per Tomy Tricky Traps"
+description = "Un supporto da libreria per esporre in piedi un vecchio gioco elettromeccanico Tomy Tricky Traps.\nIl gioco appoggia in un canale a fondo dritto e sta inclinato all'indietro di 20 gradi. Il labbro davanti lo trattiene senza coprire il tasto PUSH, e due nervature dietro irrigidiscono lo schienale.\nLa finestra nello schienale risparmia materiale e ha i lati alti inclinati a 45 gradi, così il pezzo si stampa in piedi senza supporti."
+photos = 1
+bodies = ["Body1"]
