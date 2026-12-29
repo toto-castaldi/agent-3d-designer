@@ -21,6 +21,12 @@ showcase/<account>/<progetto>/
 - Il GLB lo scrive SolidCraft con la sua precisione predefinita: pesa pochi kilobyte e serve solo a guardare il pezzo. Non è un export per la stampa e non sta in `exports/`.
 - `entry.toml` dice quali file servono: se ne manca uno, o se la voce non indica foto e corpi, `showcase-build` si ferma e dice di ripubblicarla. La ripubblicazione toglie i file non più usati e, senza nuove foto, conserva quelle presenti, compresa `photo.jpg` delle voci con una sola foto senza numero.
 
+## Foto sintetiche
+
+Una foto può essere un'immagine fotorealistica preparata dall'agente con Blender, senza finestra e con uno script Python scritto per quel pezzo. Per la vetrina è una foto come le altre: passa da `--photo`, e il sito non la distingue. Lo dice la descrizione, che indica quale immagine è sintetica; almeno una foto resta una fotografia vera della stampa. Né `showcase-publish` né `showcase-build` controllano questi due punti: se ne occupa la skill.
+
+Il pezzo viene dagli STL di `exports/`, quindi dal modello verificato; l'oggetto su cui è montato è ricostruito da foto e misure e può contenere stime. Script, scena e immagine a piena risoluzione restano fuori dal repository. Blender non è una dipendenza del pacchetto: nessun comando `agent-3d` lo usa e il workflow non ne ha bisogno.
+
 ## Modello 3D nel browser
 
 La pagina usa il componente [`model-viewer`](https://modelviewer.dev/) 4.4.0 (licenza Apache 2.0), copiato senza modifiche, salvo il riferimento alla source map, in `src/agent_3d_designer/assets/` e servito dal sito stesso: niente CDN e niente librerie da compilare. Gestisce rotazione e ingrandimento con mouse, dita e tastiera. Per aggiornarlo si sostituiscono `model-viewer.min.js` e la licenza con quelli del pacchetto npm `@google/model-viewer`. Il componente scaricherebbe decodificatori esterni solo per modelli compressi, che SolidCraft non produce.
