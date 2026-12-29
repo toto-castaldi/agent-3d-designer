@@ -3,8 +3,8 @@
 passed = true
 
 [fingerprints]
-specs = "sha256:3c29b12c048a1a24f4a60a37bf577e241a96581656c95b6506ba884c3f4d5984"
-source = "sha256:c322c94c595a788158a04d998c5ab33332e5560bf53282b7fcf86c220abacaa2"
+specs = "sha256:32cee5dd092db7ff30437cf8bf6529e6a751f99a4b2e95e4db58fd64798d38f7"
+source = "sha256:3c11d717f485239d0d454a43d975d11bd43422201c28538851896b7c7b7b5291"
 
 [[checks]]
 name = "solido"
@@ -23,21 +23,21 @@ query = "size axis=x"
 
 [[checks]]
 name = "profondita"
-description = "ingombro lungo Y, dalla faccia esterna della piastra alla punta del braccio posteriore"
+description = "ingombro lungo Z, dalla faccia esterna della piastra alla punta del braccio posteriore"
 outcome = "superato"
 expected = 49.0
 tolerance = 0.3
 measured = 49.0
-query = "size axis=y"
+query = "size axis=z"
 
 [[checks]]
 name = "altezza_piastra"
-description = "ingombro lungo Z"
+description = "ingombro lungo Y"
 outcome = "superato"
 expected = 34.0
 tolerance = 0.3
 measured = 34.0
-query = "size axis=z"
+query = "size axis=y"
 
 [[checks]]
 name = "spessore_piastra"
@@ -234,4 +234,4 @@ query = "radius faces=['F29:blend(F22:side:l3|F22:side:l4)', 'F29:blend(F22:side
 name = "render"
 description = "il pezzo nei render è quello descritto nelle specifiche"
 outcome = "superato"
-reason = "piastra con tratto alto smussato, braccio anteriore corto e dritto, braccio posteriore con gomito arrotondato, piega verso l'interno e punta con un foro a bordi arrotondati, due spalle ai lati, bracci centrati sulla piastra; nessuna parte mancante o staccata"
+reason = "Gancio in piedi: piastra orizzontale in basso, braccio anteriore corto e dritto, braccio posteriore più lungo che piega verso l'interno con la punta forata in alto, due spalle alla base del braccio posteriore; bracci centrati e più stretti della piastra."

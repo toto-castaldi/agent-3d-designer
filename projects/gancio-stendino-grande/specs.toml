@@ -1,7 +1,7 @@
 # Specifiche del progetto 3D. Lunghezze in millimetri, angoli in gradi.
 
 unit = "mm"
-description = "Gancio che appende uno stendino a parete a un gancio metallico, ricostruito dal modello FreeCAD del maker (gancio-stendino-grande) e riconosciuto nella foto dei due pezzi montati. Una piastra passa sotto il profilo dello stendino e due bracci lo stringono ai lati: quello anteriore è corto e dritto; quello posteriore è più lungo, piega verso l'interno e finisce con una punta forata in cui entra il gancio metallico. I bracci sono più stretti della piastra e centrati sulla sua altezza; il foro è centrato sulla larghezza del braccio. Alla base del braccio posteriore la piastra sale con due spalle, una per lato. Quote senza misura propria, perché non si misurano con i controlli disponibili, che seguono altre quote: smussi a 45 gradi tra il tratto alto della piastra e il braccio anteriore, e tra la spalla superiore (lato +Z) e il braccio posteriore, pari a metà del gradino tra piastra e bracci; smusso a 45 gradi della spalla inferiore (lato -Z), pari allo spessore della piastra; spigolo interno del braccio posteriore, dove comincia la faccia inclinata, distante dall'asse del foro quanto lo spessore del braccio posteriore; bordi arrotondati del foro, con il raggio degli spigoli della piastra all'esterno e quello degli spigoli della punta forata all'interno."
+description = "Gancio che appende uno stendino a parete a un gancio metallico, ricostruito dal modello FreeCAD del maker (gancio-stendino-grande) e riconosciuto nella foto dei due pezzi montati. Una piastra passa sotto il profilo dello stendino e due bracci lo stringono ai lati: quello anteriore è corto e dritto; quello posteriore è più lungo, piega verso l'interno e finisce con una punta forata in cui entra il gancio metallico. I bracci sono più stretti della piastra e centrati sulla sua altezza; il foro è centrato sulla larghezza del braccio. Alla base del braccio posteriore la piastra sale con due spalle, una per lato. Quote senza misura propria, perché non si misurano con i controlli disponibili, che seguono altre quote: smussi a 45 gradi tra il tratto alto della piastra e il braccio anteriore, e tra la spalla superiore (lato -Y) e il braccio posteriore, pari a metà del gradino tra piastra e bracci; smusso a 45 gradi della spalla inferiore (lato +Y), pari allo spessore della piastra; spigolo interno del braccio posteriore, dove comincia la faccia inclinata, distante dall'asse del foro quanto lo spessore del braccio posteriore; bordi arrotondati del foro, con il raggio degli spigoli della piastra all'esterno e quello degli spigoli della punta forata all'interno."
 
 # Misure necessarie ancora da chiedere al maker: che cosa serve sapere, mai un valore.
 [missing]
@@ -48,11 +48,11 @@ check = "ingombro lungo X"
 measure = "lunghezza"
 
 [[criteria]]
-check = "ingombro lungo Y, dalla faccia esterna della piastra alla punta del braccio posteriore"
+check = "ingombro lungo Z, dalla faccia esterna della piastra alla punta del braccio posteriore"
 measure = "profondita"
 
 [[criteria]]
-check = "ingombro lungo Z"
+check = "ingombro lungo Y"
 measure = "altezza_piastra"
 
 [[criteria]]
@@ -141,5 +141,5 @@ measure = "raccordo_punta_anteriore"
 
 # Scritta da agent-3d confirm-specs: non modificarla a mano.
 [confirmation]
-date = 2026-12-28
-fingerprint = "sha256:3c29b12c048a1a24f4a60a37bf577e241a96581656c95b6506ba884c3f4d5984"
+date = 2026-12-29
+fingerprint = "sha256:32cee5dd092db7ff30437cf8bf6529e6a751f99a4b2e95e4db58fd64798d38f7"

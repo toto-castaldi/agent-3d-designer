@@ -8,15 +8,15 @@ axis = "x"
 
 [[checks]]
 measure = "profondita"
-check = "ingombro lungo Y, dalla faccia esterna della piastra alla punta del braccio posteriore"
+check = "ingombro lungo Z, dalla faccia esterna della piastra alla punta del braccio posteriore"
 query = "size"
-axis = "y"
+axis = "z"
 
 [[checks]]
 measure = "altezza_piastra"
-check = "ingombro lungo Z"
+check = "ingombro lungo Y"
 query = "size"
-axis = "z"
+axis = "y"
 
 [[checks]]
 measure = "spessore_piastra"
