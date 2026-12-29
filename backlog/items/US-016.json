@@ -5,7 +5,8 @@
   "epic": "EPIC-002",
   "type": "User Story",
   "priority": "P1",
-  "status": "Todo",
+  "status": "In Progress",
+  "branch": "us/US-016-aggiornamento-automatico-strumenti",
   "dependencies": [
     "TEC-003"
   ],
