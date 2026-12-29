@@ -1,0 +1,35 @@
+{
+  "id": "US-016",
+  "title": "Aggiornamento automatico di SolidCraft e Blender all'avvio",
+  "version": "v0.2.0",
+  "epic": "EPIC-002",
+  "type": "User Story",
+  "priority": "P1",
+  "status": "Todo",
+  "dependencies": [
+    "TEC-003"
+  ],
+  "requirements": [
+    "REQ-NFR-005",
+    "REQ-NFR-004",
+    "REQ-NFR-001"
+  ],
+  "design_references": [
+    "design/integrations",
+    "design/configuration",
+    "design/security",
+    "ADR-001"
+  ],
+  "description": "Come maker voglio che all'avvio dell'agente SolidCraft e Blender siano controllati e aggiornati da soli, così da lavorare sempre con versioni recenti e funzionanti.",
+  "acceptance_criteria": [
+    "All'avvio di Claude Code e di pi parte il controllo di SolidCraft e Blender; l'avvio non aspetta rete, download o test.",
+    "Una nuova versione stabile di SolidCraft è scaricata a parte, provata con i test di integrazione in una copia isolata del repository e adottata solo se passano; se falliscono resta in uso la precedente e la stessa versione non viene riprovata a ogni avvio.",
+    "Se Blender è installato e ne esiste una versione stabile più recente, viene installata accanto a quella attuale e un collegamento senza numero di versione punta alla nuova.",
+    "Si installa solo da fonti ufficiali e solo se lo SHA-256 pubblicato corrisponde; versioni di prova escluse, nessuna versione precedente cancellata, nessun uso di sudo.",
+    "Senza rete, con un download interrotto o con due sessioni avviate insieme non si rompe nulla: le versioni in uso restano funzionanti e un solo aggiornamento lavora alla volta.",
+    "L'agente riceve e riferisce lo stato: in corso, aggiornato, non adottato con il motivo; se tutto è aggiornato non dice nulla.",
+    "check-cad, comandi e server MCP accettano la versione dichiarata nel repository o quella adottata su questo computer; nessun file versionato cambia.",
+    "L'automatismo si può disattivare e lanciare a mano; README, guida e design lo descrivono.",
+    "La prova reale con l'ultima SolidCraft stabile è eseguita e il suo esito è riportato."
+  ]
+}
