@@ -24,7 +24,7 @@ Slicing, stampa, disegni 2D, assiemi complessi e un'interfaccia grafica propria 
 - [uv](https://docs.astral.sh/uv/) e Python 3.12 (se manca, lo scarica uv)
 - Claude Code o pi
 - SolidCraft 0.73.0, l'unica versione supportata: si installa come descritto sotto
-- [Blender](https://www.blender.org/download/), facoltativo: serve solo all'agente per creare foto sintetiche dei pezzi per la vetrina. Il comando `blender` deve essere nel `PATH`; provato con la 5.2.6
+- [Blender](https://www.blender.org/download/), facoltativo: serve solo all'agente per creare foto sintetiche dei pezzi per la vetrina. Il comando `blender` deve essere nel `PATH`; provato con la 5.2.6 e la 5.3.1
 
 ## Preparazione
 
