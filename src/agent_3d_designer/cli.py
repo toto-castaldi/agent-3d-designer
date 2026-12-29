@@ -15,6 +15,7 @@ from agent_3d_designer import (
     solidcraft,
     specs,
     status,
+    updates,
     verification,
 )
 from agent_3d_designer.errors import Agent3dError
@@ -143,6 +144,24 @@ def _check_cad(args: argparse.Namespace) -> None:
     print(f"SolidCraft {solidcraft.check_version()}: versione supportata.")
 
 
+def _update_tools(args: argparse.Namespace) -> None:
+    root = projects.find_repository(Path.cwd())
+    folder = solidcraft.state_folder()
+    if args.enabled is not None:
+        updates.set_enabled(folder, args.enabled)
+        print(f"Aggiornamento all'avvio {'attivato' if args.enabled else 'disattivato'}.")
+    elif args.startup:
+        messages = updates.start_session(root, folder)
+        if messages:
+            is_hook = args.startup == "claude-hook"
+            print(updates.claude_hook_output(messages) if is_hook else "\n".join(messages))
+    else:
+        if args.retry:
+            updates.forget_rejected(folder)
+        if not updates.update_all(root, folder, updates.log_line):
+            print("Un altro aggiornamento è già in corso.")
+
+
 def _mcp(args: argparse.Namespace) -> None:
     root = projects.find_repository(Path.cwd())
     project = active_project.get_active_project(root)
@@ -238,6 +257,25 @@ def build_parser() -> argparse.ArgumentParser:
 
     check_cad = commands.add_parser("check-cad", help="controlla la versione di SolidCraft")
     check_cad.set_defaults(run=_check_cad)
+
+    update = commands.add_parser(
+        "update-tools",
+        help="aggiorna SolidCraft, se supera i test di integrazione, e Blender",
+    )
+    how = update.add_mutually_exclusive_group()
+    how.add_argument(
+        "--startup",
+        choices=("text", "claude-hook"),
+        help="usato all'avvio degli agenti: dà gli avvisi e lavora in background",
+    )
+    how.add_argument("--retry", action="store_true", help="riprova anche le versioni non adottate")
+    how.add_argument(
+        "--enable", dest="enabled", action="store_true", help="riattiva l'aggiornamento all'avvio"
+    )
+    how.add_argument(
+        "--disable", dest="enabled", action="store_false", help="disattiva quello all'avvio"
+    )
+    update.set_defaults(run=_update_tools, enabled=None)
 
     mcp = commands.add_parser(
         "mcp", help="avvia SolidCraft per l'agente, limitato al progetto attivo"

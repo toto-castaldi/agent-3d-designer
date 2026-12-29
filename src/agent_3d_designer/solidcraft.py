@@ -14,6 +14,9 @@ from agent_3d_designer.errors import Agent3dError
 
 SUPPORTED_VERSION = "0.73.0"
 EXECUTABLE = "solidcraft-cli"
+# Folder of the state of this computer, shared by all the clones.
+STATE_NAME = "agent-3d-designer"
+ADOPTED_FILE = "solidcraft-adopted"
 VERSION_TIMEOUT_SECONDS = 30
 COMMAND_TIMEOUT_SECONDS = 300
 # The finest mesh that the CLI accepts to write.
@@ -150,14 +153,38 @@ def read_version_output() -> str:
     return _run("--version", timeout=VERSION_TIMEOUT_SECONDS, hint=f" {INSTALL_HINT}")
 
 
-def check_version(read_output: Callable[[], str] = read_version_output) -> str:
-    """Return the installed version, or fail if it is not the supported one."""
+def state_folder() -> Path:
+    """Return the folder of the state of this computer, which may not exist yet."""
+    base = os.environ.get("XDG_STATE_HOME", "")
+    return (Path(base) if base else Path.home() / ".local/state") / STATE_NAME
+
+
+def adopted_versions() -> list[str]:
+    """Return the versions that passed the integration tests on this computer."""
+    try:
+        return (state_folder() / ADOPTED_FILE).read_text(encoding="utf-8").split()
+    except (OSError, UnicodeDecodeError):
+        return []
+
+
+def adopt_version(folder: Path, version: str) -> None:
+    """Accept `version` on this computer, besides the supported one."""
+    folder.mkdir(parents=True, exist_ok=True)
+    with (folder / ADOPTED_FILE).open("a", encoding="utf-8") as file:
+        file.write(f"{version}\n")
+
+
+def check_version(
+    read_output: Callable[[], str] = read_version_output,
+    read_adopted: Callable[[], list[str]] = adopted_versions,
+) -> str:
+    """Return the installed version, or fail if it is neither the supported one nor adopted."""
     output = read_output().strip()
     match = re.fullmatch(rf"{re.escape(EXECUTABLE)} (\S+)", output)
     if match is None:
         raise Agent3dError(f"Versione di SolidCraft non riconosciuta: {output!r}. {INSTALL_HINT}")
     installed = match.group(1)
-    if installed != SUPPORTED_VERSION:
+    if installed != SUPPORTED_VERSION and installed not in read_adopted():
         raise Agent3dError(
             f"SolidCraft {installed} non è supportato: serve la {SUPPORTED_VERSION}. {INSTALL_HINT}"
         )

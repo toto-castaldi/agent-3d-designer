@@ -15,7 +15,7 @@ def test_supported_version_is_accepted() -> None:
 @pytest.mark.parametrize("version", ["0.72.1", "0.73.1", "0.73.0-rc1", "1.0.0"])
 def test_different_version_is_reported_with_both_versions(version: str) -> None:
     with pytest.raises(Agent3dError) as error:
-        solidcraft.check_version(lambda: f"solidcraft-cli {version}\n")
+        solidcraft.check_version(lambda: f"solidcraft-cli {version}\n", lambda: ["0.76.0"])
 
     assert version in str(error.value)
     assert "serve la 0.73.0" in str(error.value)

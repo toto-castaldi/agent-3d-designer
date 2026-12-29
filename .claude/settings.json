@@ -8,6 +8,11 @@
             "type": "command",
             "command": "python3 \"$CLAUDE_PROJECT_DIR/.agents/tools/backlog.py\" template-check --format claude-hook",
             "timeout": 15
+          },
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && uv run --quiet agent-3d update-tools --startup claude-hook 2>/dev/null || true",
+            "timeout": 15
           }
         ]
       }
