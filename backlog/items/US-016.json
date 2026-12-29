@@ -5,7 +5,7 @@
   "epic": "EPIC-002",
   "type": "User Story",
   "priority": "P1",
-  "status": "In Progress",
+  "status": "Done",
   "branch": "us/US-016-aggiornamento-automatico-strumenti",
   "dependencies": [
     "TEC-003"
@@ -33,5 +33,8 @@
     "check-cad, comandi e server MCP accettano la versione dichiarata nel repository o quella adottata su questo computer; nessun file versionato cambia.",
     "L'automatismo si può disattivare e lanciare a mano; README, guida e design lo descrivono.",
     "La prova reale con l'ultima SolidCraft stabile è eseguita e il suo esito è riportato."
-  ]
+  ],
+  "outcome": "Comando agent-3d update-tools, avviato in background dall'hook SessionStart di Claude Code e da un'estensione di pi. SolidCraft è scaricato a parte, controllato con lo SHA-256 e adottato solo se passano i test di integrazione in un clone temporaneo; Blender è installato accanto alla versione attuale, con un collegamento senza numero. Prova reale: SolidCraft aggiornato dalla 0.73.0 alla 0.76.0 in 2 min 48 s con tutti i 98 test di integrazione superati; i 7 progetti presenti superano check-model con la 0.76.0. Avvio provato con pi e con il comando dell'hook di Claude Code (0,3 s), non in una nuova sessione di Claude Code. Blender era già all'ultima versione, 5.3.1: creato il collegamento, il download è provato solo con archivi finti.",
+  "changelog": "Added: aggiornamento automatico di SolidCraft e Blender all'avvio dell'agente; SolidCraft cambia versione solo se supera i test di integrazione",
+  "closed_at": "2026-12-29"
 }
