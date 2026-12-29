@@ -5,7 +5,8 @@
   "epic": "EPIC-003",
   "type": "User Story",
   "priority": "P2",
-  "status": "Todo",
+  "status": "Done",
+  "branch": "us/US-015-foto-sintetiche-blender",
   "dependencies": [
     "US-012"
   ],
@@ -24,5 +25,8 @@
     "README e guida indicano Blender come prerequisito facoltativo, necessario solo per le foto sintetiche.",
     "Il design della vetrina descrive le foto sintetiche; scene e render non entrano nel repository, salvo l'immagine preparata per il web.",
     "Seguendo la skill si ottiene con Blender un render che usa gli export di un progetto; la prova con pi è fatta oppure dichiarata mancante."
-  ]
+  ],
+  "outcome": "La skill update-showcase descrive come creare con Blender una foto sintetica: controllo di blender, geometria dagli STL verificati, scena da script fuori dal repository, anteprime dei contatti prima del render finale, dichiarazione nella descrizione e almeno una foto vera. Se Blender manca l'agente avvisa e si ferma. Aggiornati requisito, design, README e guida. Prove: Claude Code con Blender 5.2.6 portabile, render dei rialzi per tavolo dagli export del progetto; pi in una copia isolata senza Blender, in sola lettura: trova la skill, segnala che Blender manca e si ferma. Non provato: un render completo guidato da pi. Gate superato (242 test); nessun codice modificato, quindi le prove di integrazione con SolidCraft non sono state rieseguite.",
+  "changelog": "Added: l'agente può creare con Blender, se installato, foto sintetiche dei pezzi in uso per la vetrina",
+  "closed_at": "2026-12-29"
 }

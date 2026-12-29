@@ -24,6 +24,7 @@ Slicing, stampa, disegni 2D, assiemi complessi e un'interfaccia grafica propria 
 - [uv](https://docs.astral.sh/uv/) e Python 3.12 (se manca, lo scarica uv)
 - Claude Code o pi
 - SolidCraft 0.73.0, l'unica versione supportata: si installa come descritto sotto
+- [Blender](https://www.blender.org/download/), facoltativo: serve solo all'agente per creare foto sintetiche dei pezzi per la vetrina. Il comando `blender` deve essere nel `PATH`; provato con la 5.2.6 e la 5.3.1
 
 ## Preparazione
 
@@ -136,7 +137,7 @@ uv run agent-3d showcase-publish staffa-mensola --photo ~/foto/staffa.jpg --phot
 uv run agent-3d showcase-build /tmp/vetrina   # facoltativo: genera il sito in locale
 ```
 
-Il primo richiede un progetto con la verifica superata: riduce le foto, ne toglie i metadati, ricava dal sorgente modello 3D e render di ogni corpo, poi fa commit e push su `main`; il sito si aggiorna in qualche minuto. Per attivarla in una propria copia vedi la [guida](docs/guide.md#6-vetrina-dei-pezzi-stampati-facoltativa).
+Il primo richiede un progetto con la verifica superata: riduce le foto, ne toglie i metadati, ricava dal sorgente modello 3D e render di ogni corpo, poi fa commit e push su `main`; il sito si aggiorna in qualche minuto. Se vuoi mostrare il pezzo in uso, chiedi all'agente una foto sintetica: la crea con Blender, se è installato, e la descrizione la dichiara come tale; almeno una foto vera della stampa serve comunque. Per attivare la vetrina in una propria copia vedi la [guida](docs/guide.md#6-vetrina-dei-pezzi-stampati-facoltativa).
 
 ## Uso con un agente
 

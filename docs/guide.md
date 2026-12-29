@@ -14,7 +14,7 @@ La copia è un normale repository git con due remote:
 - Un agente già configurato: Claude Code o pi.
 - Un account su un servizio git, per esempio GitHub, con l'accesso da riga di comando funzionante.
 
-SolidCraft si installa al punto 3.
+SolidCraft si installa al punto 3. [Blender](https://www.blender.org/download/) è facoltativo: serve solo per le foto sintetiche della vetrina (punto 6).
 
 ## 2. Creare la propria copia
 
@@ -115,7 +115,7 @@ Se la tua copia è su GitHub, puoi pubblicare un sito con foto, render, modello 
 1. nel tuo repository apri **Settings → Pages** e in **Source** scegli **GitHub Actions**;
 2. nella scheda **Actions**, se richiesto, abilita i workflow.
 
-Poi, da `main` senza modifiche in sospeso, chiedi all'agente: «aggiungi mia-piastra alla vetrina con la foto ~/foto/piastra.jpg». L'agente fa commit e push sul tuo `origin`; il sito è su `https://TUO-NOME.github.io/mio-agent-3d/`. Le foto sono ridotte e private dei metadati, posizione compresa. Puoi indicare più foto, nell'ordine in cui mostrarle. Modelli 3D e render, uno per ogni corpo, sono ricavati dal progetto, che deve avere la verifica superata: anche la geometria del pezzo diventa pubblica.
+Poi, da `main` senza modifiche in sospeso, chiedi all'agente: «aggiungi mia-piastra alla vetrina con la foto ~/foto/piastra.jpg». L'agente fa commit e push sul tuo `origin`; il sito è su `https://TUO-NOME.github.io/mio-agent-3d/`. Le foto sono ridotte e private dei metadati, posizione compresa. Puoi indicare più foto, nell'ordine in cui mostrarle; almeno una deve essere una fotografia vera della stampa. Con Blender installato puoi anche chiedere una foto sintetica del pezzo in uso, per esempio montato sul suo oggetto. Modelli 3D e render, uno per ogni corpo, sono ricavati dal progetto, che deve avere la verifica superata: anche la geometria del pezzo diventa pubblica.
 
 Se un aggiornamento dell'ambiente aggiunge contenuti alla vetrina, il workflow può chiedere di ripubblicare le voci già presenti: chiedi all'agente di aggiornarle, le foto restano quelle.
 
