@@ -23,7 +23,7 @@ Slicing, stampa, disegni 2D, assiemi complessi e un'interfaccia grafica propria 
 - Linux
 - [uv](https://docs.astral.sh/uv/) e Python 3.12 (se manca, lo scarica uv)
 - Claude Code o pi
-- SolidCraft 0.73.0, l'unica versione supportata: si installa come descritto sotto
+- SolidCraft 0.73.0, la versione dichiarata dal progetto, o una più recente adottata dall'[aggiornamento automatico](#aggiornamento-automatico): si installa come descritto sotto
 - [Blender](https://www.blender.org/download/), facoltativo: serve solo all'agente per creare foto sintetiche dei pezzi per la vetrina. Il comando `blender` deve essere nel `PATH`; provato con la 5.2.6 e la 5.3.1
 
 ## Preparazione
@@ -63,7 +63,24 @@ ln -sfn $O/cli/solidcraft-cli ~/.local/bin/solidcraft-cli
 uv run agent-3d check-cad
 ```
 
-Il comando segnala se SolidCraft manca o ha una versione diversa.
+Il comando segnala se SolidCraft manca o ha una versione né dichiarata né adottata.
+
+### Aggiornamento automatico
+
+A ogni avvio di Claude Code o pi l'ambiente controlla in background se esistono versioni stabili più recenti; l'agente si può usare subito.
+
+- **SolidCraft:** la nuova versione è scaricata a parte e provata con i test di integrazione, in una copia temporanea del repository. Se li supera diventa quella in uso, altrimenti resta la precedente. Se manca, è installata la versione dichiarata.
+- **Blender:** se è installato da un archivio in una cartella `blender-X.Y.Z-linux-x64` scrivibile, la nuova versione è messa accanto. Il collegamento `blender`, nella stessa cartella che le contiene, punta sempre all'ultima: metti quello nel `PATH`, per esempio `~/programs/blender`.
+
+Le versioni precedenti restano sul disco: ognuna occupa alcune centinaia di MB e puoi cancellarla a mano. L'esito compare all'avvio successivo; dopo un aggiornamento di SolidCraft riconnetti il server MCP `solidcraft`. Programmi installati in altri modi, per esempio con snap, non sono toccati.
+
+```bash
+uv run agent-3d update-tools             # controlla e aggiorna adesso
+uv run agent-3d update-tools --retry     # riprova anche le versioni non adottate
+uv run agent-3d update-tools --disable   # disattiva il controllo all'avvio; --enable lo riattiva
+```
+
+Il registro dell'ultimo controllo all'avvio è `~/.local/state/agent-3d-designer/updates.log`. Per tornare a una versione precedente di SolidCraft disattiva il controllo e fai puntare di nuovo `~/.local/bin/solidcraft-cli` alla sua cartella in `~/.local/opt/`.
 
 ## Creare un progetto 3D
 

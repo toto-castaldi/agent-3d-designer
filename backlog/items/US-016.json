@@ -19,7 +19,8 @@
     "design/integrations",
     "design/configuration",
     "design/security",
-    "ADR-001"
+    "ADR-001",
+    "ADR-002"
   ],
   "description": "Come maker voglio che all'avvio dell'agente SolidCraft e Blender siano controllati e aggiornati da soli, così da lavorare sempre con versioni recenti e funzionanti.",
   "acceptance_criteria": [

@@ -40,7 +40,7 @@ SolidCraft si installa al punto 3. [Blender](https://www.blender.org/download/) 
    uv run agent-3d check-cad
    ```
 
-Se `check-cad` segnala che SolidCraft manca o ha un'altra versione, risolvi prima di proseguire.
+Se `check-cad` segnala che SolidCraft manca o ha un'altra versione, risolvi prima di proseguire. Da qui in poi SolidCraft e Blender si aggiornano da soli all'avvio dell'agente: vedi [Aggiornamento automatico](../README.md#aggiornamento-automatico) nel README, anche per disattivarlo.
 
 ## 4. Il primo progetto
 

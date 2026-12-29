@@ -10,3 +10,4 @@ Use an ADR for a decision with relevant alternatives or long-term consequences t
 | ADR | Title | State | Item |
 | --- | ----- | ----- | ---- |
 | [ADR-001](ADR-001-solidcraft-come-cad.md) | SolidCraft come CAD, via MCP e CLI | Accepted | SPIKE-001 |
+| [ADR-002](ADR-002-aggiornamento-automatico.md) | Aggiornamento automatico di SolidCraft e Blender | Accepted | US-016 |
