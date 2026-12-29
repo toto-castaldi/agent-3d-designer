@@ -1,0 +1,235 @@
+# Scritto da agent-3d verify e review-renders: non modificarlo a mano.
+# Misure in mm; angoli, con unit = "deg", in gradi.
+passed = true
+
+[fingerprints]
+specs = "sha256:1a47b2c2f64063f824a6e28e12122a054eea66bea8920df967e4150248e709c6"
+source = "sha256:39b3426d91a1e396de222bae2a24ce7845bfb009f3c2e9d3f48fee61b4e832aa"
+
+[[checks]]
+name = "solido"
+description = "tutti i corpi sono solidi chiusi"
+outcome = "superato"
+reason = "corpi: 2"
+
+[[checks]]
+name = "altezza"
+description = "ingombro del rialzo laterale lungo Z"
+outcome = "superato"
+expected = 85.0
+tolerance = 0.3
+measured = 85.0
+query = "size body=Rialzo laterale axis=z"
+
+[[checks]]
+name = "altezza"
+description = "ingombro del rialzo centrale lungo Z"
+outcome = "superato"
+expected = 85.0
+tolerance = 0.3
+measured = 85.0
+query = "size body=Rialzo centrale axis=z"
+
+[[checks]]
+name = "larghezza_base"
+description = "ingombro del rialzo laterale lungo X"
+outcome = "superato"
+expected = 70.0
+tolerance = 0.3
+measured = 70.0
+query = "size body=Rialzo laterale axis=x"
+
+[[checks]]
+name = "larghezza_base"
+description = "ingombro del rialzo centrale lungo Y"
+outcome = "superato"
+expected = 70.0
+tolerance = 0.3
+measured = 70.0
+query = "size body=Rialzo centrale axis=y"
+
+[[checks]]
+name = "lunghezza_base_laterale"
+description = "ingombro del rialzo laterale lungo Y"
+outcome = "superato"
+expected = 80.0
+tolerance = 0.3
+measured = 80.0
+query = "size body=Rialzo laterale axis=y"
+
+[[checks]]
+name = "lunghezza_base_centrale"
+description = "ingombro del rialzo centrale lungo X"
+outcome = "superato"
+expected = 210.0
+tolerance = 0.3
+measured = 210.0
+query = "size body=Rialzo centrale axis=x"
+
+[[checks]]
+name = "larghezza_colonna"
+description = "larghezza della colonna del rialzo laterale"
+outcome = "superato"
+expected = 27.0
+tolerance = 0.3
+measured = 27.0
+query = "distance body=Rialzo laterale faces=['F4:-x', 'F4:+x']"
+
+[[checks]]
+name = "larghezza_colonna"
+description = "larghezza della colonna del rialzo centrale"
+outcome = "superato"
+expected = 27.0
+tolerance = 0.3
+measured = 27.0
+query = "distance body=Rialzo centrale faces=['F10:-y#[F10:-x,F9:side:l4]', 'F10:+y#[F10:-x,F9:side:l4]']"
+
+[[checks]]
+name = "lunghezza_colonna_laterale"
+description = "lunghezza della colonna del rialzo laterale"
+outcome = "superato"
+expected = 65.0
+tolerance = 0.3
+measured = 65.0
+query = "distance body=Rialzo laterale faces=['F4:-y', 'F4:+y']"
+
+[[checks]]
+name = "spessore_pareti"
+description = "spessore della parete lunga della tasca del rialzo laterale, lato +X"
+outcome = "superato"
+expected = 3.0
+tolerance = 0.3
+measured = 3.0
+query = "distance body=Rialzo laterale faces=['F4:+x', 'F5:+x']"
+
+[[checks]]
+name = "spessore_pareti"
+description = "spessore della parete lunga della tasca del rialzo laterale, lato -X"
+outcome = "superato"
+expected = 3.0
+tolerance = 0.3
+measured = 3.0
+query = "distance body=Rialzo laterale faces=['F4:-x', 'F5:-x']"
+
+[[checks]]
+name = "spessore_pareti"
+description = "spessore della parete corta della tasca del rialzo laterale, lato +Y"
+outcome = "superato"
+expected = 3.0
+tolerance = 0.3
+measured = 3.0
+query = "distance body=Rialzo laterale faces=['F4:+y', 'F5:+y']"
+
+[[checks]]
+name = "spessore_pareti"
+description = "spessore della parete corta della tasca del rialzo laterale, lato -Y"
+outcome = "superato"
+expected = 3.0
+tolerance = 0.3
+measured = 3.0
+query = "distance body=Rialzo laterale faces=['F4:-y', 'F5:-y']"
+
+[[checks]]
+name = "spessore_pareti"
+description = "spessore della parete della tasca sinistra del rialzo centrale, lato -Y"
+outcome = "superato"
+expected = 3.0
+tolerance = 0.3
+measured = 3.0
+query = "distance body=Rialzo centrale faces=['F10:-y#[F10:-x,F9:side:l4]', 'F12:-y']"
+
+[[checks]]
+name = "spessore_pareti"
+description = "spessore della parete della tasca sinistra del rialzo centrale, lato +Y"
+outcome = "superato"
+expected = 3.0
+tolerance = 0.3
+measured = 3.0
+query = "distance body=Rialzo centrale faces=['F10:+y#[F10:-x,F9:side:l4]', 'F12:+y']"
+
+[[checks]]
+name = "spessore_pareti"
+description = "spessore della parete della tasca destra del rialzo centrale, lato -Y"
+outcome = "superato"
+expected = 3.0
+tolerance = 0.3
+measured = 3.0
+query = "distance body=Rialzo centrale faces=['F10:-y#[F10:-x,F9:side:l4]', 'F13:-y']"
+
+[[checks]]
+name = "spessore_pareti"
+description = "spessore della parete della tasca destra del rialzo centrale, lato +Y"
+outcome = "superato"
+expected = 3.0
+tolerance = 0.3
+measured = 3.0
+query = "distance body=Rialzo centrale faces=['F10:+y#[F10:-x,F9:side:l4]', 'F13:+y']"
+
+[[checks]]
+name = "quota_appoggio"
+description = "altezza da terra del fondo della sede del piedino, nel rialzo laterale"
+outcome = "superato"
+expected = 50.0
+tolerance = 0.3
+measured = 50.0
+query = "distance body=Rialzo laterale faces=['F3:start', 'F6:bottom']"
+
+[[checks]]
+name = "quota_appoggio"
+description = "altezza da terra del fondo della tasca sinistra, nel rialzo centrale"
+outcome = "superato"
+expected = 50.0
+tolerance = 0.3
+measured = 50.0
+query = "distance body=Rialzo centrale faces=['F9:start', 'F10:+z#[F10:-x,F9:side:l4]']"
+
+[[checks]]
+name = "quota_appoggio"
+description = "altezza da terra del fondo della tasca destra, nel rialzo centrale"
+outcome = "superato"
+expected = 50.0
+tolerance = 0.3
+measured = 50.0
+query = "distance body=Rialzo centrale faces=['F9:start', 'F10:+z#[F10:+x,F9:side:l2]']"
+
+[[checks]]
+name = "profondita_tasca_laterale"
+description = "profondità della tasca del rialzo laterale, dalla cima al fondo"
+outcome = "superato"
+expected = 29.5
+tolerance = 0.3
+measured = 29.5
+query = "distance body=Rialzo laterale faces=['F4:+z', 'F5:-z']"
+
+[[checks]]
+name = "diametro_sede_piedino"
+description = "diametro della sede tonda del piedino"
+outcome = "superato"
+expected = 15.0
+tolerance = 0.3
+measured = 15.0
+query = "diameter body=Rialzo laterale faces=['F6:side']"
+
+[[checks]]
+name = "lunghezza_pareti_centrale"
+description = "distanza tra le estremità delle pareti del rialzo centrale, sopra il piano di appoggio"
+outcome = "superato"
+expected = 150.0
+tolerance = 0.3
+measured = 150.0
+query = "distance body=Rialzo centrale faces=['F11:-x#[F10:-y,F12:-y]', 'F11:+x#[F10:-y,F13:-y]']"
+
+[[checks]]
+name = "lunghezza_tratto_pieno"
+description = "distanza tra le due tasche del rialzo centrale"
+outcome = "superato"
+expected = 76.0
+tolerance = 0.3
+measured = 76.0
+query = "distance body=Rialzo centrale faces=['F12:+x', 'F13:-x']"
+
+[[checks]]
+name = "render"
+description = "il pezzo nei render è quello descritto nelle specifiche"
+outcome = "superato"
+reason = "Due corpi separati: il laterale con colonna, tasca rettangolare aperta in alto, sede tonda sul fondo e base a piramide; il centrale con due tasche alle estremità aperte verso l'esterno, tratto pieno al centro, ripiani più bassi ai lati e base a piramide. Il quadratino visibile dall'alto nel laterale è uno schizzo di costruzione, non geometria."

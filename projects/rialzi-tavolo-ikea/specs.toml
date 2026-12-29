@@ -1,0 +1,135 @@
+# Specifiche del progetto 3D. Lunghezze in millimetri, angoli in gradi.
+
+unit = "mm"
+description = "Rialzi per un tavolo pieghevole da esterni IKEA ÄPPLARÖ (modello 20/77/133x62), ricostruiti dagli STL del maker e riconosciuti nella foto del tavolo. Alzano il tavolo di quanto è alto il piano di appoggio delle gambe. Due corpi distinti. Il rialzo laterale regge una gamba mobile: una colonna rettangolare con una tasca aperta in alto, in cui entra la gamba, e sul fondo della tasca una sede tonda per il piedino. Il rialzo centrale regge insieme le due gambe di un'estremità della parte fissa: una colonna lunga, con due tasche alle estremità divise da un tratto pieno; le tasche sono aperte in alto e verso l'esterno, e oltre le pareti laterali il loro fondo prosegue come ripiano fino al filo della base. Ogni pezzo è simmetrico e si allarga in basso con una piramide a base rettangolare, unita alla colonna. Quote senza misura propria, che seguono altre quote: il vertice teorico delle due piramidi è al centro del pezzo, alla quota della cima (altezza), quindi l'inclinazione delle facce dipende da base e altezza; la colonna centrale è lunga quanto la base fino al piano di appoggio; la tasca laterale è la colonna meno le due pareti."
+
+# Misure necessarie ancora da chiedere al maker: che cosa serve sapere, mai un valore.
+[missing]
+
+# La sezione delle gambe del tavolo non è nota: le tasche riprendono quelle dei pezzi stampati.
+[object]
+
+# Misure del pezzo, lette dagli STL originali del maker; tolerance è lo scarto ammesso (±).
+[measures]
+altezza = { value = 85.0, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+larghezza_base = { value = 70.0, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+lunghezza_base_laterale = { value = 80.0, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+lunghezza_base_centrale = { value = 210.0, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+larghezza_colonna = { value = 27.0, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+lunghezza_colonna_laterale = { value = 65.0, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+spessore_pareti = { value = 3.0, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+quota_appoggio = { value = 50.0, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+profondita_tasca_laterale = { value = 29.5, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+diametro_sede_piedino = { value = 15.0, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+lunghezza_pareti_centrale = { value = 150.0, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+lunghezza_tratto_pieno = { value = 76.0, tolerance = 0.3, tolerance_reason = "tolleranza proposta dall'agente e accettata dal maker, come negli altri progetti" }
+
+# Misure proposte dall'agente e accettate dal maker, con il motivo.
+[assumptions]
+
+[printing]
+constraints = ["materiale ABS, come nel 3MF originale", "stampante Bambu Lab P1S", "ugello 0.4 mm", "senza supporti, base sul piatto, come nel 3MF originale", "6 pareti e riempimento al 25%, come nel 3MF originale"]
+no_constraints = false
+
+# Criteri di verifica
+
+[[criteria]]
+check = "ingombro del rialzo laterale lungo Z"
+measure = "altezza"
+
+[[criteria]]
+check = "ingombro del rialzo centrale lungo Z"
+measure = "altezza"
+
+[[criteria]]
+check = "ingombro del rialzo laterale lungo X"
+measure = "larghezza_base"
+
+[[criteria]]
+check = "ingombro del rialzo centrale lungo Y"
+measure = "larghezza_base"
+
+[[criteria]]
+check = "ingombro del rialzo laterale lungo Y"
+measure = "lunghezza_base_laterale"
+
+[[criteria]]
+check = "ingombro del rialzo centrale lungo X"
+measure = "lunghezza_base_centrale"
+
+[[criteria]]
+check = "larghezza della colonna del rialzo laterale"
+measure = "larghezza_colonna"
+
+[[criteria]]
+check = "larghezza della colonna del rialzo centrale"
+measure = "larghezza_colonna"
+
+[[criteria]]
+check = "lunghezza della colonna del rialzo laterale"
+measure = "lunghezza_colonna_laterale"
+
+[[criteria]]
+check = "spessore della parete lunga della tasca del rialzo laterale, lato +X"
+measure = "spessore_pareti"
+
+[[criteria]]
+check = "spessore della parete lunga della tasca del rialzo laterale, lato -X"
+measure = "spessore_pareti"
+
+[[criteria]]
+check = "spessore della parete corta della tasca del rialzo laterale, lato +Y"
+measure = "spessore_pareti"
+
+[[criteria]]
+check = "spessore della parete corta della tasca del rialzo laterale, lato -Y"
+measure = "spessore_pareti"
+
+[[criteria]]
+check = "spessore della parete della tasca sinistra del rialzo centrale, lato -Y"
+measure = "spessore_pareti"
+
+[[criteria]]
+check = "spessore della parete della tasca sinistra del rialzo centrale, lato +Y"
+measure = "spessore_pareti"
+
+[[criteria]]
+check = "spessore della parete della tasca destra del rialzo centrale, lato -Y"
+measure = "spessore_pareti"
+
+[[criteria]]
+check = "spessore della parete della tasca destra del rialzo centrale, lato +Y"
+measure = "spessore_pareti"
+
+[[criteria]]
+check = "altezza da terra del fondo della sede del piedino, nel rialzo laterale"
+measure = "quota_appoggio"
+
+[[criteria]]
+check = "altezza da terra del fondo della tasca sinistra, nel rialzo centrale"
+measure = "quota_appoggio"
+
+[[criteria]]
+check = "altezza da terra del fondo della tasca destra, nel rialzo centrale"
+measure = "quota_appoggio"
+
+[[criteria]]
+check = "profondità della tasca del rialzo laterale, dalla cima al fondo"
+measure = "profondita_tasca_laterale"
+
+[[criteria]]
+check = "diametro della sede tonda del piedino"
+measure = "diametro_sede_piedino"
+
+[[criteria]]
+check = "distanza tra le estremità delle pareti del rialzo centrale, sopra il piano di appoggio"
+measure = "lunghezza_pareti_centrale"
+
+[[criteria]]
+check = "distanza tra le due tasche del rialzo centrale"
+measure = "lunghezza_tratto_pieno"
+
+# Scritta da agent-3d confirm-specs: non modificarla a mano.
+[confirmation]
+date = 2026-12-29
+fingerprint = "sha256:1a47b2c2f64063f824a6e28e12122a054eea66bea8920df967e4150248e709c6"

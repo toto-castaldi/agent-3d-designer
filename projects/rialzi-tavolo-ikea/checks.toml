@@ -1,0 +1,169 @@
+# Come si misura sul modello ogni criterio di specs.toml.
+
+[[checks]]
+measure = "altezza"
+check = "ingombro del rialzo laterale lungo Z"
+body = "Rialzo laterale"
+query = "size"
+axis = "z"
+
+[[checks]]
+measure = "altezza"
+check = "ingombro del rialzo centrale lungo Z"
+body = "Rialzo centrale"
+query = "size"
+axis = "z"
+
+[[checks]]
+measure = "larghezza_base"
+check = "ingombro del rialzo laterale lungo X"
+body = "Rialzo laterale"
+query = "size"
+axis = "x"
+
+[[checks]]
+measure = "larghezza_base"
+check = "ingombro del rialzo centrale lungo Y"
+body = "Rialzo centrale"
+query = "size"
+axis = "y"
+
+[[checks]]
+measure = "lunghezza_base_laterale"
+check = "ingombro del rialzo laterale lungo Y"
+body = "Rialzo laterale"
+query = "size"
+axis = "y"
+
+[[checks]]
+measure = "lunghezza_base_centrale"
+check = "ingombro del rialzo centrale lungo X"
+body = "Rialzo centrale"
+query = "size"
+axis = "x"
+
+[[checks]]
+measure = "larghezza_colonna"
+check = "larghezza della colonna del rialzo laterale"
+body = "Rialzo laterale"
+query = "distance"
+faces = ["F4:-x", "F4:+x"]
+
+[[checks]]
+measure = "larghezza_colonna"
+check = "larghezza della colonna del rialzo centrale"
+body = "Rialzo centrale"
+query = "distance"
+faces = ["F10:-y#[F10:-x,F9:side:l4]", "F10:+y#[F10:-x,F9:side:l4]"]
+
+[[checks]]
+measure = "lunghezza_colonna_laterale"
+check = "lunghezza della colonna del rialzo laterale"
+body = "Rialzo laterale"
+query = "distance"
+faces = ["F4:-y", "F4:+y"]
+
+[[checks]]
+measure = "spessore_pareti"
+check = "spessore della parete lunga della tasca del rialzo laterale, lato +X"
+body = "Rialzo laterale"
+query = "distance"
+faces = ["F4:+x", "F5:+x"]
+
+[[checks]]
+measure = "spessore_pareti"
+check = "spessore della parete lunga della tasca del rialzo laterale, lato -X"
+body = "Rialzo laterale"
+query = "distance"
+faces = ["F4:-x", "F5:-x"]
+
+[[checks]]
+measure = "spessore_pareti"
+check = "spessore della parete corta della tasca del rialzo laterale, lato +Y"
+body = "Rialzo laterale"
+query = "distance"
+faces = ["F4:+y", "F5:+y"]
+
+[[checks]]
+measure = "spessore_pareti"
+check = "spessore della parete corta della tasca del rialzo laterale, lato -Y"
+body = "Rialzo laterale"
+query = "distance"
+faces = ["F4:-y", "F5:-y"]
+
+[[checks]]
+measure = "spessore_pareti"
+check = "spessore della parete della tasca sinistra del rialzo centrale, lato -Y"
+body = "Rialzo centrale"
+query = "distance"
+faces = ["F10:-y#[F10:-x,F9:side:l4]", "F12:-y"]
+
+[[checks]]
+measure = "spessore_pareti"
+check = "spessore della parete della tasca sinistra del rialzo centrale, lato +Y"
+body = "Rialzo centrale"
+query = "distance"
+faces = ["F10:+y#[F10:-x,F9:side:l4]", "F12:+y"]
+
+[[checks]]
+measure = "spessore_pareti"
+check = "spessore della parete della tasca destra del rialzo centrale, lato -Y"
+body = "Rialzo centrale"
+query = "distance"
+faces = ["F10:-y#[F10:-x,F9:side:l4]", "F13:-y"]
+
+[[checks]]
+measure = "spessore_pareti"
+check = "spessore della parete della tasca destra del rialzo centrale, lato +Y"
+body = "Rialzo centrale"
+query = "distance"
+faces = ["F10:+y#[F10:-x,F9:side:l4]", "F13:+y"]
+
+[[checks]]
+measure = "quota_appoggio"
+check = "altezza da terra del fondo della sede del piedino, nel rialzo laterale"
+body = "Rialzo laterale"
+query = "distance"
+faces = ["F3:start", "F6:bottom"]
+
+[[checks]]
+measure = "quota_appoggio"
+check = "altezza da terra del fondo della tasca sinistra, nel rialzo centrale"
+body = "Rialzo centrale"
+query = "distance"
+faces = ["F9:start", "F10:+z#[F10:-x,F9:side:l4]"]
+
+[[checks]]
+measure = "quota_appoggio"
+check = "altezza da terra del fondo della tasca destra, nel rialzo centrale"
+body = "Rialzo centrale"
+query = "distance"
+faces = ["F9:start", "F10:+z#[F10:+x,F9:side:l2]"]
+
+[[checks]]
+measure = "profondita_tasca_laterale"
+check = "profondità della tasca del rialzo laterale, dalla cima al fondo"
+body = "Rialzo laterale"
+query = "distance"
+faces = ["F4:+z", "F5:-z"]
+
+[[checks]]
+measure = "diametro_sede_piedino"
+check = "diametro della sede tonda del piedino"
+body = "Rialzo laterale"
+query = "diameter"
+faces = ["F6:side"]
+
+[[checks]]
+measure = "lunghezza_pareti_centrale"
+check = "distanza tra le estremità delle pareti del rialzo centrale, sopra il piano di appoggio"
+body = "Rialzo centrale"
+query = "distance"
+faces = ["F11:-x#[F10:-y,F12:-y]", "F11:+x#[F10:-y,F13:-y]"]
+
+[[checks]]
+measure = "lunghezza_tratto_pieno"
+check = "distanza tra le due tasche del rialzo centrale"
+body = "Rialzo centrale"
+query = "distance"
+faces = ["F12:+x", "F13:-x"]
