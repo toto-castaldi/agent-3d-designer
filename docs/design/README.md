@@ -11,7 +11,7 @@ Add a topic by copying `_TEMPLATE.md` to `<topic>.md` (lowercase kebab-case); sp
 | Decision | Choice | Rationale |
 | -------- | ------ | --------- |
 | Forma del prodotto | Repository agentico: istruzioni, skill, script e progetti | Nessuna interfaccia da costruire; il maker lavora già con un agente |
-| CAD | SolidCraft 0.73.0, via MCP per gli agenti e CLI per gli script (`ADR-001`) | CAD 3D parametrico open source, provato senza finestra con Claude Code e pi; CADCraft è orientato al 2D |
+| CAD | SolidCraft 0.73.0 o una versione successiva adottata dopo i test, via MCP per gli agenti e CLI per gli script (`ADR-001`) | CAD 3D parametrico open source, provato senza finestra con Claude Code e pi; CADCraft è orientato al 2D |
 | Posizione dei progetti | `projects/<nome>/` nello stesso repository | Progetti e strumenti versionati insieme; ogni maker ha la propria copia |
 | Copie dei maker | Clone con l'originale come remote `upstream`, aggiornato con `git merge` (`design/configuration`) | Funziona con ogni servizio git e con repository privati; la storia comune evita conflitti |
 | Specifiche | Un solo file `specs.toml` per progetto (`design/data-model`) | Leggibile dal maker e dagli script senza dipendenze aggiuntive |

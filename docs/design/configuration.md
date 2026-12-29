@@ -6,11 +6,12 @@
 - ruff, mypy (`strict` su `src/` e `tests/`) e pytest sono configurati in `pyproject.toml`; ruff esclude `.agents/`, `.claude/` e `.pi/`, che contengono i file del template, e i file Markdown.
 - Esecuzione locale su Linux, senza container; altri sistemi operativi non sono verificati.
 - Pillow è l'unica dipendenza di esecuzione: prepara foto e render della vetrina.
-- SolidCraft è un prerequisito esterno: la versione supportata è in `docs/design/integrations.md`; `agent-3d check-cad` la controlla.
-- Blender è un prerequisito esterno facoltativo, usato solo dall'agente per le foto sintetiche della vetrina (`docs/design/showcase.md`); nessuna versione è imposta e nessun comando lo controlla. Provato con la 5.2.6 e la 5.3.1.
+- SolidCraft è un prerequisito esterno: le versioni accettate sono in `docs/design/integrations.md`; `agent-3d check-cad` le controlla.
+- Blender è un prerequisito esterno facoltativo, usato solo dall'agente per le foto sintetiche della vetrina (`docs/design/showcase.md`); nessuna versione è imposta. L'aggiornamento automatico di entrambi è in `docs/design/integrations.md`. Provato con la 5.2.6 e la 5.3.1.
 - Un solo comando, `agent-3d`, con un sottocomando per funzione: `src/agent_3d_designer/cli.py` interpreta gli argomenti, la logica sta in moduli separati. Gli errori previsti derivano da `Agent3dError`.
 - Il progetto attivo è il nome scritto in `.active-project`, alla radice del repository, ignorato da git perché vale per la singola copia.
 - La configurazione degli agenti è versionata, compresi i server MCP in `.mcp.json` e `.pi/mcp.json`; le impostazioni personali restano nei file locali ignorati da git.
+- Lo stato dell'aggiornamento automatico è fuori dal repository, in `~/.local/state/agent-3d-designer/`, perché i programmi sono comuni a tutti i cloni.
 - Nessuna variabile d'ambiente è richiesta. Se ne serve una, si aggiunge `.env.example`.
 
 I comandi del gate sono in `AGENTS.md` §6.
