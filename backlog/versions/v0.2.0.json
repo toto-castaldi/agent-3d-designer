@@ -4,6 +4,7 @@
   "state": "Open",
   "scope_changes": [
     "2026-12-28: Aggiunto US-013: catalogo a griglia della vetrina al posto della fila di pezzi in alto, concordato con il maker.",
-    "2026-12-28: Aggiunta US-014: licenza d'uso non commerciale del materiale, concordata con il maker."
+    "2026-12-28: Aggiunta US-014: licenza d'uso non commerciale del materiale, concordata con il maker.",
+    "2026-12-29: Aggiunta la user story sulle foto sintetiche con Blender nella vetrina, concordata con il maker"
   ]
 }

@@ -30,6 +30,7 @@ agent-3d-designer è un ambiente per gestire i propri progetti 3D con l'aiuto di
 - Primo pezzo con più elementi: il giunto di riparazione di una lampada IKEA, ricostruito come progetto parametrico dal 3MF del maker.
 - Catalogo a griglia della vetrina, al posto della fila di pezzi in alto, adatto al telefono e a decine di pezzi.
 - Licenza d'uso del materiale: libero per scopi non commerciali, con accordo per quelli commerciali, indicata nel repository, nel README e nella vetrina.
+- Foto sintetiche della vetrina: immagini fotorealistiche del pezzo ambientato, preparate dall'agente con Blender e dichiarate come tali.
 
 ### Out of scope for v0.2.0
 

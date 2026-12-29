@@ -1,0 +1,28 @@
+{
+  "id": "US-015",
+  "title": "Foto sintetiche con Blender nella vetrina",
+  "version": "v0.2.0",
+  "epic": "EPIC-003",
+  "type": "User Story",
+  "priority": "P2",
+  "status": "Todo",
+  "dependencies": [
+    "US-012"
+  ],
+  "requirements": [
+    "REQ-PRJ-004"
+  ],
+  "design_references": [
+    "design/showcase",
+    "design/configuration"
+  ],
+  "description": "Come maker voglio che l'agente possa creare con Blender una foto sintetica di un pezzo, per esempio montato sul suo oggetto, così da mostrarne l'uso nella vetrina anche quando non ho una foto adatta.",
+  "acceptance_criteria": [
+    "La skill update-showcase dice quando proporre una foto sintetica e come farla con Blender da riga di comando: geometria dagli export verificati, misure dell'oggetto da fonti o foto, anteprima controllata prima del render finale.",
+    "La skill chiede di dichiarare nella descrizione quale immagine è sintetica e mantiene l'obbligo di almeno una foto vera del pezzo stampato.",
+    "Se Blender manca, la skill dice all'agente di avvisare il maker e di non scaricarlo né installarlo da solo.",
+    "README e guida indicano Blender come prerequisito facoltativo, necessario solo per le foto sintetiche.",
+    "Il design della vetrina descrive le foto sintetiche; scene e render non entrano nel repository, salvo l'immagine preparata per il web.",
+    "Seguendo la skill si ottiene con Blender un render che usa gli export di un progetto; la prova con pi è fatta oppure dichiarata mancante."
+  ]
+}
